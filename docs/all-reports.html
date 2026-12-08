@@ -1,0 +1,2196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdTech Intelligence POC reports</title>
+<style>
+:root{--bg:#ffffff;--bg2:#f6f7f9;--bg3:#eceef2;--fg:#1c2330;--fg2:#515a6b;--line:#dde1e8;--accent:#2457d6;--accent-bg:#e8eefc;--code:#f1f3f7;--warn:#fff7e0}
+@media (prefers-color-scheme:dark){:root{--bg:#14171d;--bg2:#1a1e26;--bg3:#232833;--fg:#e6e9ef;--fg2:#a2abbb;--line:#2e3441;--accent:#7aa2ff;--accent-bg:#1f2a44;--code:#20252f;--warn:#2d2815}}
+:root[data-theme=light]{--bg:#ffffff;--bg2:#f6f7f9;--bg3:#eceef2;--fg:#1c2330;--fg2:#515a6b;--line:#dde1e8;--accent:#2457d6;--accent-bg:#e8eefc;--code:#f1f3f7;--warn:#fff7e0}
+:root[data-theme=dark]{--bg:#14171d;--bg2:#1a1e26;--bg3:#232833;--fg:#e6e9ef;--fg2:#a2abbb;--line:#2e3441;--accent:#7aa2ff;--accent-bg:#1f2a44;--code:#20252f;--warn:#2d2815}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font:15px/1.65 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+#sidebar{position:fixed;inset:0 auto 0 0;width:320px;background:var(--bg2);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:20}
+#side-head{padding:16px 16px 10px;border-bottom:1px solid var(--line)}
+#side-head h1{font-size:14px;margin:0 0 2px;font-weight:600}
+#side-head p{margin:0 0 10px;font-size:12px;color:var(--fg2)}
+#search{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:13px}
+#nav{overflow-y:auto;padding:8px 8px 24px;flex:1}
+.doc-link{display:block;padding:8px 10px;border-radius:6px;color:var(--fg);text-decoration:none;font-size:13.5px;font-weight:500;margin-top:4px}
+.doc-link small{display:block;font-weight:400;color:var(--fg2);font-size:11.5px;line-height:1.35;margin-top:1px}
+.doc-link:hover{background:var(--bg3)}
+.doc-link.active{background:var(--accent-bg);color:var(--accent)}
+.doc-link.active small{color:var(--fg2)}
+.outline{margin:2px 0 6px 10px;padding-left:8px;border-left:1px solid var(--line);display:none}
+.outline.open{display:block}
+.outline a{display:block;padding:3px 8px;font-size:12.5px;color:var(--fg2);text-decoration:none;border-radius:4px;line-height:1.35}
+.outline a.l3{padding-left:20px;font-size:12px}
+.outline a:hover{color:var(--fg);background:var(--bg3)}
+.outline a.on{color:var(--accent);background:var(--accent-bg)}
+#results{display:none;padding:4px 4px 20px}
+#results a{display:block;padding:6px 8px;border-radius:5px;text-decoration:none;color:var(--fg);font-size:12.5px}
+#results a:hover{background:var(--bg3)}
+#results a span{display:block;color:var(--fg2);font-size:11px}
+#results .none{padding:8px;color:var(--fg2);font-size:12.5px}
+#side-foot{padding:8px 16px;border-top:1px solid var(--line);display:flex;gap:8px}
+button.tool{flex:1;padding:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;font:inherit;font-size:12px;cursor:pointer}
+button.tool:hover{background:var(--bg3)}
+#main{margin-left:320px;padding:32px 48px 80px;max-width:1180px}
+section.doc{display:none}
+section.doc.active{display:block}
+.doc-nav{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
+.doc-nav a{color:var(--accent);text-decoration:none;font-size:14px}
+h1,h2,h3,h4{line-height:1.3;scroll-margin-top:16px}
+h1{font-size:28px;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+h2{font-size:21px;margin:40px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:28px 0 8px}
+h4{font-size:15px;margin:22px 0 6px}
+a{color:var(--accent)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:12.5px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto;border:1px solid var(--line)}
+pre code{background:none;padding:0}
+pre.mermaid{background:var(--bg2);text-align:center;white-space:pre;font-size:13px}
+blockquote{margin:14px 0;padding:8px 16px;border-left:3px solid var(--accent);background:var(--bg2);color:var(--fg2)}
+blockquote p{margin:6px 0}
+hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+.table-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--bg2);font-weight:600;position:sticky;top:0;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:var(--bg2)}
+.math-block{overflow-x:auto;margin:14px 0}
+mark.hit{background:#ffe38a;color:#000;border-radius:2px}
+#menu-btn{display:none;position:fixed;top:10px;left:10px;z-index:30;padding:6px 10px;border:1px solid var(--line);background:var(--bg2);color:var(--fg);border-radius:6px;font-size:13px}
+#to-top{position:fixed;right:18px;bottom:18px;padding:8px 12px;border:1px solid var(--line);background:var(--bg2);color:var(--fg);border-radius:20px;font-size:12px;cursor:pointer;display:none}
+@media (max-width:960px){#sidebar{transform:translateX(-100%);transition:transform .2s}#sidebar.open{transform:none}#main{margin-left:0;padding:56px 18px 60px}#menu-btn{display:block}}
+@media print{#sidebar,#menu-btn,#to-top,.doc-nav{display:none}#main{margin:0;padding:0;max-width:none}section.doc{display:block!important;page-break-after:always}}
+</style>
+</head>
+<body>
+<button id="menu-btn" aria-label="Toggle navigation">Menu</button>
+<aside id="sidebar">
+  <div id="side-head">
+    <h1>AdTech Intelligence POC</h1>
+    <p>All our reports in plain words. Press / to search.</p>
+    <input id="search" type="search" placeholder="Search all reports..." aria-label="Search all reports">
+  </div>
+  <nav id="nav" aria-label="Reports"></nav>
+  <div id="results"></div>
+  <div id="side-foot">
+    <button class="tool" id="theme">Toggle theme</button>
+    <button class="tool" id="print">Print / PDF</button>
+  </div>
+</aside>
+<main id="main">
+<section class="doc" data-doc="overview" id="overview">
+<h1 id="overview--ai-powered-adtech-intelligence-campaign-optimization-platform-poc">AI-Powered AdTech Intelligence &amp; Campaign Optimization Platform (POC)</h1>
+<p>A platform that <strong>watches the meaning of videos</strong> (through their text), checks whether they are <strong>safe for a brand</strong>, and <strong>recommends the best videos for an ad campaign</strong>. It uses only free, open-source tools. All AI runs on your own computer, with no paid AI services.</p>
+<p><strong>Status:</strong> research and planning are done. Building has not started.</p>
+<h2 id="overview--what-we-plan-to-use">What we plan to use</h2>
+<ul>
+<li><strong>Server:</strong> Python, FastAPI</li>
+<li><strong>Screens:</strong> React, TypeScript, Vite</li>
+<li><strong>AI:</strong> Ollama with free models (Qwen3 for chat and reasoning, bge-m3 for meaning search), plus free sorting and learning tools</li>
+<li><strong>Database:</strong> PostgreSQL with pgvector</li>
+<li><strong>Packaging:</strong> Docker</li>
+</ul>
+<h2 id="overview--read-these-in-order">Read these in order</h2>
+<ol start="0">
+<li><a href="#background">The big picture: what we are building and why</a>
+0b. <a href="#landscape">What already exists and what we reuse</a></li>
+<li><a href="#research">Tools, models and data we will use</a></li>
+<li><a href="#architecture">How the system is built</a>
+2a. <a href="#video-qualities">Everything a video can tell us</a> (the source files are in <a href="docs/ontology/"><code>docs/ontology/</code></a>)
+2b. <a href="design/ui-prototype/index.html">Clickable screen preview</a>: open it in any browser</li>
+<li><a href="#plan">Plan, timeline and risks</a></li>
+</ol>
+<p>The detailed technical versions of all of these are kept in <a href="docs/technical-reference/"><code>docs/technical-reference/</code></a>.</p>
+<h2 id="overview--plain-word-glossary">Plain-word glossary</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Brand safety</strong></td>
+<td>Content that is bad for every brand</td>
+</tr>
+<tr>
+<td><strong>Brand suitability</strong></td>
+<td>Content that fits one specific brand's rules</td>
+</tr>
+<tr>
+<td><strong>Brand DNA</strong></td>
+<td>A brand's saved choices about what it accepts, welcomes and avoids</td>
+</tr>
+<tr>
+<td><strong>Transcript</strong></td>
+<td>The written version of what is said in a video</td>
+</tr>
+<tr>
+<td><strong>Contextual targeting</strong></td>
+<td>Placing an ad by what the video is about, not by tracking the viewer</td>
+</tr>
+<tr>
+<td><strong>Simulator</strong></td>
+<td>A program that creates realistic fake campaign results for practice</td>
+</tr>
+<tr>
+<td><strong>Optimiser</strong></td>
+<td>The part that learns which videos to pick for a goal</td>
+</tr>
+<tr>
+<td><strong>LLM / Ollama</strong></td>
+<td>A chat-style AI model and the free program that runs it locally</td>
+</tr>
+<tr>
+<td><strong>Open source</strong></td>
+<td>Free software whose code anyone can read and use</td>
+</tr>
+<tr>
+<td><strong>CTR</strong></td>
+<td>Click-through rate: clicks divided by views</td>
+</tr>
+<tr>
+<td><strong>POC</strong></td>
+<td>Proof of concept: a small first version to prove the idea</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="overview--important-note">Important note</h2>
+<p>No public data connects video content to real ad results. All campaign numbers in this project come from a simulator and are labelled <strong>simulated</strong>. See the "one big finding" in the research page.</p>
+</section>
+<section class="doc" data-doc="findings" id="findings">
+<h1 id="findings--all-findings-in-one-place-in-plain-words">All Findings in One Place (in plain words)</h1>
+<blockquote>
+<p>One page that pulls together everything we found, decided and planned.
+Each section points to the report with the full story.</p>
+</blockquote>
+<hr />
+<h2 id="findings--1-what-we-are-building">1. What we are building</h2>
+<p>An <strong>AI platform for video advertising</strong>. It understands what a video is really about, checks if it is safe and suitable for <strong>one specific brand</strong>, picks the <strong>best videos for a campaign</strong>, and <strong>learns from results</strong>. It does not track people. Everything uses <strong>free, open-source tools running on our own computer.</strong></p>
+<p>It has seven abilities: understand videos, sort and label them, check brand safety and suitability, match videos to campaigns, optimise campaigns, show a dashboard, and answer questions through an AI assistant.</p>
+<p><em>Full story: report 1 (<code>00-background-research.md</code>).</em></p>
+<h2 id="findings--2-why-it-matters-numbers-from-industry-reports">2. Why it matters (numbers from industry reports)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blocking by keyword wrongly removes lots of good content (about 54% of safe news pages in one study, about 4 in 10 news stories in another)</td>
+<td>Our demo shows "good videos rescued" compared with a keyword list</td>
+</tr>
+<tr>
+<td>About 41% of marketers now rely mainly on what a video is about, not on tracking people</td>
+<td>The business reason for the project</td>
+</tr>
+<tr>
+<td>Only about $431K of every $1M of programmatic spend reaches a quality ad view</td>
+<td>We show a "true cost" number, not just clicks</td>
+</tr>
+<tr>
+<td>Over 30% of YouTube content is unsuitable for most big brands</td>
+<td>Nobody can check that by hand</td>
+</tr>
+<tr>
+<td>The old industry safety group (GARM) closed in 2024</td>
+<td>Each brand sets its own rules</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="findings--3-the-biggest-findings">3. The biggest findings</h2>
+<ol>
+<li><strong>No public data links video content to real ad results.</strong> Public data comes in three separate piles (videos, ad results, safety labels). So we build a <strong>simulator</strong>, and every simulated number is labelled "simulated" on screen.</li>
+<li><strong>Nobody has built the whole thing for free.</strong> We reviewed about 50 open-source projects, 13 industry reports, 7 research papers and 16 commercial products. We reuse the building blocks and build the brand score, matching, simulator, dashboard and assistant ourselves.</li>
+<li><strong>Reading text gets very far.</strong> One study found text-only checks reach about 97% of the quality of AI that also watches the pictures. So we start with titles, descriptions and transcripts. Pictures still catch about 8% that text misses, and we say so.</li>
+<li><strong>Safe and suitable are different.</strong> Safety is the same for every brand and is checked once per video. Suitability depends on one brand's rules and updates instantly when the brand moves a slider.</li>
+<li><strong>A video has many separate qualities</strong>, not only a topic. A podcast about the <em>business</em> of cricket is "Business", not "Sports". We found 42 areas worth knowing; 35 can be at least partly collected from text alone.</li>
+<li><strong>Safety data measures harmful language, not brand fit.</strong> So we must hand-label a small test set ourselves. It is our most valuable data asset.</li>
+<li><strong>Different safety AI tools often disagree.</strong> We treat each as one vote, add an AI judge, and show proof for every flag.</li>
+<li><strong>A small local AI can give broken or invented answers.</strong> We force strict formats, check every quote word for word, and use the big AI only on unclear cases (under about 10% of the work).</li>
+</ol>
+<h2 id="findings--4-how-it-works-short-version">4. How it works (short version)</h2>
+<p><strong>A video is studied in five steps:</strong> the file, small clues, short segments (15-45 seconds), chapters, and a full profile. Pauses become ad-break spots, marked green, amber or red with a reason.</p>
+<p><strong>Safety:</strong> 11 risk areas at 5 levels (none, low, medium, high, never allowed), plus a made-for-kids flag. Every flag needs an exact quote from the transcript. A video not yet checked is never treated as safe.</p>
+<p><strong>Brand score:</strong> blocked if anything is "never allowed", above the brand's comfort level, a kids rule applies or a competitor conflicts. Otherwise 50-100, driven by the single riskiest area. 75 or more is Suitable, less is Review.</p>
+<p><strong>Matching and picking:</strong> final score = brand fit x topic fit x expected results. Safety can never be outvoted by clicks. A channel cap spreads the budget, and some budget is kept for trying new things.</p>
+<p><strong>Assistant:</strong> answers only from approved, pre-calculated data. A checker confirms every number. A person approves any change.</p>
+<p><em>Full story: report 4 (<code>02-architecture.md</code>) and report 5 (<code>04-ontology-integration.md</code>).</em></p>
+<h2 id="findings--5-tools-and-models-we-chose-all-free">5. Tools and models we chose (all free)</h2>
+<ul>
+<li><strong>Topic list and safety categories:</strong> the IAB standard.</li>
+<li><strong>AI chat model:</strong> Qwen3 through Ollama (sizes from small to large depending on the computer).</li>
+<li><strong>Meaning search:</strong> bge-m3. <strong>Language:</strong> lingua-py. <strong>Learning from results:</strong> MABWiser.</li>
+<li><strong>Safety signals:</strong> detoxify, a fast topic-and-risk sorter, and the AI judge. Llama Guard 3 is optional.</li>
+<li><strong>Optional on a strong computer:</strong> speech-to-text, scene cuts, on-screen text, picture and sound checks.</li>
+<li><strong>Build:</strong> Python, FastAPI, React, PostgreSQL with pgvector, LangGraph, Docker.</li>
+</ul>
+<p>Three computer levels, chosen with one setting: <strong>lightweight-cpu</strong> (laptop, text only), <strong>standard-gpu</strong> (8-16 GB card) and <strong>deep-multimodal-gpu</strong> (24 GB+ card, adds pictures and sound).</p>
+<p><em>Full story: report 3 (<code>01-research.md</code>).</em></p>
+<h2 id="findings--6-data-we-can-use">6. Data we can use</h2>
+<p><strong>Free to use:</strong> Oxylabs YouTube sample and YouTube-Commons (videos and transcripts), three IAB-labelled news sets and GoEmotions (topic and mood), Webis Clickbait (misleading titles), Jigsaw, HateXplain, Nemotron/Aegis 2.0, HateCheck and XSTest (safety), Open Bandit (26 million real records for testing "did it really help?"), Kaggle ad sets and Avazu (realistic simulator numbers), and Spider/BIRD (assistant test).</p>
+<p><strong>Testing only (never built into the product):</strong> ToxicChat, BeaverTails, ModerationBench, ai4privacy, Pitt Ads, ToxiGen, Criteo sets.</p>
+<p><strong>Gaps we label ourselves:</strong> online piracy, terrorism, sensitive social issues, and "is this suitable for this brand". Our own test set: about 300 videos for topics, 200 for risk levels, about 100 for the new qualities, and 30-50 campaign briefs.</p>
+<p><em>Full story: report 2, section 7 (<code>00b-existing-landscape-catalog.md</code>).</em></p>
+<h2 id="findings--7-things-we-promise-not-to-do">7. Things we promise not to do</h2>
+<ul>
+<li>Guess personal traits of people (race, religion, health, sexuality, politics, age, gender).</li>
+<li>Do external fact-checking. We note only whether a claim is backed up inside the video or the supplied sources.</li>
+<li>Guess views or popularity from the video.</li>
+<li>Show "not checked" as "fine". On a weaker computer, picture and sound areas show "not assessed" openly.</li>
+<li>Let AI-made labels count as truth. Only our human-checked test set counts.</li>
+</ul>
+<h2 id="findings--8-plan-and-targets">8. Plan and targets</h2>
+<p><strong>Eight weeks, two engineers.</strong> Phase 0 foundation (week 1), 1 understand videos (2-3), 2 safety and brand fit (4-5), 3 matching and optimising (5-6), 4 dashboard (6-7), 5 AI assistant (7), 6 polish and demo (8). Hand-labelling starts in week 1.</p>
+<p><strong>Starting quality targets:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Right topic in top 3</td>
+<td>At least 85%</td>
+</tr>
+<tr>
+<td>Catching the worst two risk levels</td>
+<td>At least 90%</td>
+</tr>
+<tr>
+<td>Quotes found word for word</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Viewpoint, format, purpose right</td>
+<td>At least 80% each</td>
+</tr>
+<tr>
+<td>Simulated clicks vs random picks</td>
+<td>At least 20% better</td>
+</tr>
+<tr>
+<td>Assistant numbers match the data</td>
+<td>At least 98%</td>
+</tr>
+<tr>
+<td>Dashboard response time</td>
+<td>Under 0.5 seconds</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>"Done" means:</strong> one-command start, browse videos with proof, change brand rules and watch scores update, get ranked picks with a score breakdown, see a dashboard marked simulated, ask the assistant a question whose numbers match, and read a measured accuracy report.</p>
+<p><em>Full story: report 6 (<code>03-plan-and-timeline.md</code>).</em></p>
+<h2 id="findings--9-main-risks">9. Main risks</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>What we do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No real ad data</td>
+<td>Labelled simulator; real data can replace it later</td>
+</tr>
+<tr>
+<td>Small AI gives broken or invented answers</td>
+<td>Strict formats, retry once, quote checking</td>
+</tr>
+<tr>
+<td>Safety tools disagree</td>
+<td>Combine signals, AI judge, measure per area</td>
+</tr>
+<tr>
+<td>People disagree on "suitable"</td>
+<td>Two people label 20%, report agreement</td>
+</tr>
+<tr>
+<td>Slow AI on small computers</td>
+<td>Quick checks first, save results, smaller models</td>
+</tr>
+<tr>
+<td>Licence problems</td>
+<td>Licence list, risky tools optional, testing-only data kept out of the product</td>
+</tr>
+<tr>
+<td>Tricks hidden in video text</td>
+<td>Treat video text as data, never as instructions</td>
+</tr>
+<tr>
+<td>Too much scope</td>
+<td>Strict must / should / later list</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="findings--10-decisions-we-need-defaults-used-if-no-answer">10. Decisions we need (defaults used if no answer)</h2>
+<ol>
+<li><strong>Computer:</strong> default an 8-12 GB graphics card.</li>
+<li><strong>Video source:</strong> default datasets cleared for AI training (YouTube scraping needs a legal check).</li>
+<li><strong>Languages:</strong> default English first, then 1-2 more.</li>
+<li><strong>Team and time:</strong> default 2 engineers, 8 weeks.</li>
+<li><strong>Demo audience:</strong> default business people.</li>
+<li><strong>Models with usage terms</strong> (Llama Guard 3, Gemma): default allowed but optional.</li>
+<li><strong>Project name:</strong> currently <code>adtech-intelligence-poc</code>.</li>
+</ol>
+<h2 id="findings--11-what-exists-today">11. What exists today</h2>
+<ul>
+<li><strong>Reports</strong> (plain words): 6 reports plus this summary.</li>
+<li><strong>Clickable prototype:</strong> <code>design/ui-prototype/index.html</code> (31 sample videos, all main screens, take the 2-minute tour inside).</li>
+<li><strong>Canvases:</strong> four short visual summaries.</li>
+<li><strong>Video ontology files:</strong> <code>docs/ontology/</code> (42 areas, blank report form, filled example).</li>
+<li><strong>One-page reader:</strong> <code>docs/all-reports.html</code> (all reports in one searchable page).</li>
+<li><strong>Technical originals</strong> (long, detailed versions): <code>docs/technical-reference/</code>.</li>
+</ul>
+</section>
+<section class="doc" data-doc="background" id="background">
+<h1 id="background--00---the-big-picture-in-plain-words">00 - The Big Picture (in plain words)</h1>
+<blockquote>
+<p>A short, jargon-free explanation of what we are building, why it matters, and who it is for.
+The detailed technical version is kept in <code>docs/technical-reference/</code>.</p>
+</blockquote>
+<hr />
+<h2 id="background--1-what-are-we-building">1. What are we building?</h2>
+<p>Companies pay to show video ads on sites like YouTube and streaming apps. The big question is: <strong>which video should my ad appear next to?</strong></p>
+<p>Today this is decided in two weak ways:</p>
+<ol>
+<li><strong>Following people around</strong> (cookies and tracking). This is fading because of privacy laws and browser changes.</li>
+<li><strong>Blocking scary words</strong> ("war", "crash", "shot"). This is clumsy. It cannot tell a news report from a violent clip, so it blocks a lot of perfectly good videos.</li>
+</ol>
+<p>Our platform does it better. It <strong>understands what a video is really about</strong>, checks whether it is <strong>safe for a specific brand</strong>, picks the <strong>best videos for a campaign</strong>, and <strong>learns from results</strong> over time. No tracking of people is needed.</p>
+<h2 id="background--2-the-five-questions-it-answers">2. The five questions it answers</h2>
+<ol>
+<li>What is this video actually about?</li>
+<li>Is it safe for this brand, and why?</li>
+<li>Which campaigns fit next to it?</li>
+<li>Which videos will best reach the campaign goal within budget?</li>
+<li>What happened, why did the AI choose it, and what should we change?</li>
+</ol>
+<h2 id="background--3-two-ideas-to-know">3. Two ideas to know</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Plain meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Brand safety</strong></td>
+<td>Content that is bad for <em>every</em> brand. Always blocked.</td>
+<td>Extremism, explicit adult content, piracy</td>
+</tr>
+<tr>
+<td><strong>Brand suitability</strong></td>
+<td>Content that is fine in general but may not fit <em>one</em> brand. Each brand chooses.</td>
+<td>A gaming brand is fine with banter and mild swearing. A family brand is not.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The system looks at both <strong>what</strong> sensitive topic shows up and <strong>how</strong> it is treated (calm news report vs. graphic shock content).</p>
+<h2 id="background--4-why-this-matters-real-numbers-from-industry-reports">4. Why this matters (real numbers from industry reports)</h2>
+<ul>
+<li><strong>Blocking by keyword wastes good videos.</strong> One study found about <strong>half (54%)</strong> of brand-safe news pages would have been wrongly blocked. Another found about <strong>4 in 10</strong> harmless news stories were blocked.</li>
+<li><strong>Tracking is disappearing.</strong> About <strong>41% of marketers</strong> now rely mainly on "what the video is about" instead of tracking people.</li>
+<li><strong>Money is wasted.</strong> In one benchmark only about <strong>$431,000 of every $1,000,000</strong> of programmatic ad spend reached a quality ad view.</li>
+<li><strong>Too much video to check by hand.</strong> Over <strong>30%</strong> of YouTube content is unsuitable for most big brands, and nobody can watch it all.</li>
+<li><strong>Teams work in pieces.</strong> Planning a campaign often means days of spreadsheets and several tools.</li>
+<li><strong>Black-box AI is not trusted.</strong> People want to know <em>why</em> something was blocked or chosen.</li>
+</ul>
+<h2 id="background--5-who-uses-it">5. Who uses it?</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Person</th>
+<th>What they want</th>
+<th>What we give them</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Brand safety lead</strong></td>
+<td>Protect the brand without losing reach</td>
+<td>A "Brand DNA" profile, clear reasons, proof from the video</td>
+</tr>
+<tr>
+<td><strong>Media planner</strong></td>
+<td>Best results inside the brief</td>
+<td>Ranked video picks, budget advice, a chat helper</td>
+</tr>
+<tr>
+<td><strong>Publisher / creator network</strong></td>
+<td>Prove their videos are good for ads</td>
+<td>Automatic labels that show content is safe</td>
+</tr>
+<tr>
+<td><strong>Campaign analyst</strong></td>
+<td>Spot problems fast</td>
+<td>Alerts and plain explanations</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="background--6-everyday-examples">6. Everyday examples</h2>
+<ul>
+<li>A <strong>running-shoe brand</strong> wants marathon-training and shoe-review videos, and wants to skip injury or doping scandals.</li>
+<li>A <strong>bank</strong> wants to advertise on calm economic news but not next to graphic war footage.</li>
+<li>A <strong>food brand</strong> wants its happy holiday ad beside joyful cooking videos, not sad news.</li>
+<li>A <strong>media buyer</strong> asks the assistant: <em>"Why did clicks drop 18% this week, and where should I move $5,000?"</em> and gets a clear, checked answer.</li>
+</ul>
+<h2 id="background--7-what-the-platform-does-feature-list">7. What the platform does (feature list)</h2>
+<p>Each item is tagged: <strong>Core</strong> (needed for the demo), <strong>Stretch</strong> (nice if time allows), <strong>Later</strong> (after the demo).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What it does</th>
+<th>Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Bring videos in</strong></td>
+<td>Load video details and transcripts, clean them up, split them into time-stamped pieces</td>
+<td>Core</td>
+</tr>
+<tr>
+<td></td>
+<td>Turn speech into text when no transcript exists</td>
+<td>Stretch</td>
+</tr>
+<tr>
+<td></td>
+<td>Connect live to YouTube or streaming catalogs</td>
+<td>Later</td>
+</tr>
+<tr>
+<td><strong>2. Understand videos</strong></td>
+<td>Language, topic, mood, key names and themes, meaning</td>
+<td>Core</td>
+</tr>
+<tr>
+<td></td>
+<td>Format (review, tutorial, news) and buyer intent</td>
+<td>Stretch</td>
+</tr>
+<tr>
+<td></td>
+<td>Look at pictures and sound, spot fake or spammy videos</td>
+<td>Later</td>
+</tr>
+<tr>
+<td><strong>3. Safety and suitability</strong></td>
+<td>Check 11 risk areas at 4 levels, with the exact quote and time as proof</td>
+<td>Core</td>
+</tr>
+<tr>
+<td></td>
+<td>Brand DNA settings, a 0-100 score, and a verdict: Suitable, Review or Blocked</td>
+<td>Core</td>
+</tr>
+<tr>
+<td></td>
+<td>"What if" preview and a human review queue</td>
+<td>Stretch</td>
+</tr>
+<tr>
+<td><strong>4. Find the right videos</strong></td>
+<td>Campaign brief, a match score you can inspect</td>
+<td>Core</td>
+</tr>
+<tr>
+<td></td>
+<td>Preview how many suitable videos exist, export lists</td>
+<td>Stretch</td>
+</tr>
+<tr>
+<td><strong>5. Optimise campaigns</strong></td>
+<td>Rank videos by fit, safety and expected results; learn from results; respect budget limits; explain every pick</td>
+<td>Core</td>
+</tr>
+<tr>
+<td></td>
+<td>Live split-second bidding</td>
+<td>Later</td>
+</tr>
+<tr>
+<td><strong>6. Practice data</strong></td>
+<td>A simulator creates realistic fake results, clearly labelled "simulated"</td>
+<td>Core</td>
+</tr>
+<tr>
+<td><strong>7. Dashboard</strong></td>
+<td>Key numbers, trends, video explorer, brand and campaign screens</td>
+<td>Core</td>
+</tr>
+<tr>
+<td><strong>8. AI assistant</strong></td>
+<td>Answers questions about results and picks, shows what it checked, never makes up numbers</td>
+<td>Core</td>
+</tr>
+<tr>
+<td><strong>9. Trust</strong></td>
+<td>Record which models were used, measure accuracy, protect against tricks hidden in video text</td>
+<td>Core</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="background--8-what-is-in-and-out-of-the-first-demo-poc">8. What is in and out of the first demo (POC)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>In the demo</th>
+<th>Left for later</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>What we read</strong></td>
+<td>Titles, descriptions, tags, transcripts</td>
+<td>Analysing pictures and sound</td>
+</tr>
+<tr>
+<td><strong>AI</strong></td>
+<td>Free, open-source tools running on our own computer</td>
+<td>Paid AI services</td>
+</tr>
+<tr>
+<td><strong>Results data</strong></td>
+<td>A simulator (no public data links videos to real ad results)</td>
+<td>Real ad-server data</td>
+</tr>
+<tr>
+<td><strong>Speed</strong></td>
+<td>Batch work and planning</td>
+<td>Split-second live bidding</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="background--9-next">9. Next</h2>
+<p>Technical research (<code>01</code>), the design (<code>02</code>), the plan (<code>03</code>) and the "what can a video tell us" guide (<code>04</code>) follow in this folder.</p>
+</section>
+<section class="doc" data-doc="landscape" id="landscape">
+<h1 id="landscape--00b---what-already-exists-and-what-we-reuse-in-plain-words">00b - What Already Exists, and What We Reuse (in plain words)</h1>
+<blockquote>
+<p>Before building, we looked at what others have done: open-source projects, industry reports, research papers and commercial products.
+The full list with links and details is in <code>docs/technical-reference/00b-existing-landscape-catalog.md</code>.</p>
+</blockquote>
+<hr />
+<h2 id="landscape--the-short-answer">The short answer</h2>
+<p><strong>Nobody has built the whole thing for free.</strong> No single open-source project covers everything we need. But there are many good building blocks and many good ideas to borrow.</p>
+<p>We reviewed about <strong>50 open-source projects, 13 industry reports, 7 research papers and 16 commercial products.</strong></p>
+<hr />
+<h2 id="landscape--1-ready-made-pieces-we-will-use">1. Ready-made pieces we will use</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>What we use</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard list of video topics</td>
+<td>IAB Content Taxonomy (free, public)</td>
+<td>The industry's own category list, so we don't invent our own</td>
+</tr>
+<tr>
+<td>Safety categories</td>
+<td>IAB's 11 sensitive categories with 4 levels</td>
+<td>The same standard brands already know</td>
+</tr>
+<tr>
+<td>Converting old category names</td>
+<td>IAB mapper tool</td>
+<td>Cleans up messy labels from different sources</td>
+</tr>
+<tr>
+<td>Detecting language</td>
+<td>lingua-py</td>
+<td>Works even on short titles</td>
+</tr>
+<tr>
+<td>Speech to text (optional)</td>
+<td>faster-whisper</td>
+<td>Fast, runs on our own computer</td>
+</tr>
+<tr>
+<td>Spotting rude or hateful language</td>
+<td>detoxify, zero-shot classifiers</td>
+<td>Quick safety signals without training our own</td>
+</tr>
+<tr>
+<td>Hiding personal data</td>
+<td>Presidio</td>
+<td>Removes names and emails from text</td>
+</tr>
+<tr>
+<td>Learning which videos work best</td>
+<td>MABWiser</td>
+<td>A ready library for "try, learn, improve"</td>
+</tr>
+<tr>
+<td>Finding hidden themes</td>
+<td>BERTopic</td>
+<td>Groups similar videos on its own</td>
+</tr>
+<tr>
+<td>Test data for accuracy</td>
+<td>ContextIQ test sets</td>
+<td>Lets us measure how good our matching is</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="landscape--2-good-ideas-we-copy-not-the-code">2. Good ideas we copy (not the code)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Where it comes from</th>
+<th>How we use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Show a <strong>timeline</strong> of a video with scores for each part</td>
+<td>drishti</td>
+<td>The video timeline screen</td>
+</tr>
+<tr>
+<td>Multiply "fits the ad" by "is safe" so a click-happy video can never beat safety</td>
+<td>twelvelabs ad engine</td>
+<td>Our ranking formula</td>
+</tr>
+<tr>
+<td><strong>Cap</strong> how much budget goes to one channel</td>
+<td>same</td>
+<td>Budget rules</td>
+</tr>
+<tr>
+<td>Mark each pick as "proven" or "exploring something new"</td>
+<td>BanditFeed</td>
+<td>Badges on recommendations</td>
+</tr>
+<tr>
+<td>Remember what chance each pick had, so we can later check if the system really helped</td>
+<td>BanditDB</td>
+<td>Honest "did it work?" tests</td>
+</tr>
+<tr>
+<td>Save the <strong>calculations</strong> for dashboard numbers ahead of time so the AI cannot get them wrong</td>
+<td>analytics-copilot</td>
+<td>A trustworthy assistant</td>
+</tr>
+<tr>
+<td>Run simple maths checks on trends <em>before</em> asking the AI to explain them</td>
+<td>InsightPilot</td>
+<td>Alerts like "clicks dropped sharply on Nov 18"</td>
+</tr>
+<tr>
+<td>Compare title with what is actually said</td>
+<td>BLM-Guard paper</td>
+<td>Catches clickbait and misleading titles</td>
+</tr>
+<tr>
+<td>Only use the big AI on the <strong>unclear</strong> videos</td>
+<td>Google Ads moderation paper</td>
+<td>Saves huge amounts of computing time</td>
+</tr>
+<tr>
+<td>Treat "not checked yet" differently from "checked and safe"</td>
+<td>Optable</td>
+<td>No unchecked video is ever treated as safe</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="landscape--3-things-to-avoid">3. Things to avoid</h2>
+<ul>
+<li><strong>Strict licences:</strong> a few projects use licences (AGPL, GPL, academic-only) that could force us to open our own code or limit commercial use. We study them but do not copy them.</li>
+<li><strong>Paid services:</strong> several demos depend on paid AI. We replace those parts with free local tools.</li>
+<li><strong>Scraping YouTube in bulk:</strong> may break their rules. We use datasets that are cleared for AI training instead.</li>
+</ul>
+<h2 id="landscape--4-what-the-industry-reports-tell-us">4. What the industry reports tell us</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Why it matters to us</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keyword blocking wrongly removes lots of good news (about 54% in one study, about 38% in another)</td>
+<td>We will build a demo that shows <strong>"good videos rescued"</strong> compared with a keyword list</td>
+</tr>
+<tr>
+<td>Only about $431K of every $1M reaches a quality ad view</td>
+<td>We show a <strong>"true cost"</strong> number, not just clicks</td>
+</tr>
+<tr>
+<td>Marketers are moving to context-based targeting</td>
+<td>The business reason for our whole project</td>
+</tr>
+<tr>
+<td>The old GARM safety group closed in 2024</td>
+<td>We let <strong>each brand set its own rules</strong> instead of one fixed standard</td>
+</tr>
+<tr>
+<td>Attention numbers and campaign results are different things</td>
+<td>We keep them separate on the dashboard</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="landscape--5-what-commercial-products-teach-us">5. What commercial products teach us</h2>
+<p>Companies like DoubleVerify, IAS, Zefr, Channel Factory, Pixability, GumGum and others inspired these features:</p>
+<ul>
+<li><strong>Reasons for every decision</strong> (no black boxes).</li>
+<li><strong>Brand DNA</strong> with "welcome" and "avoid" choices and quick-start presets.</li>
+<li><strong>A kids-content rule</strong> for brands that cannot advertise to children.</li>
+<li><strong>Mood tags</strong> (joyful, tense, objective, humorous).</li>
+<li><strong>Balancing safety, fit and performance</strong> instead of choosing one.</li>
+<li><strong>AI helpers that ask a human to approve</strong> big changes.</li>
+</ul>
+<h2 id="landscape--6-research-papers-in-one-line-each">6. Research papers in one line each</h2>
+<ul>
+<li><strong>ContextIQ:</strong> combine several small specialists instead of one giant model.</li>
+<li><strong>AI vs human moderators:</strong> reading only the text gets about 97% as good as AI that also watches pictures. That justifies our "transcript first" plan. Pictures still catch about 8% of cases that text misses, and we say so openly.</li>
+<li><strong>Google Ads moderation:</strong> only check a small group of examples with the big AI, and spread the answers to similar items.</li>
+<li><strong>BLM-Guard:</strong> compare title versus speech to catch tricks.</li>
+<li><strong>Zero-shot benchmark:</strong> fast "find the nearest match" first, careful re-check only for the top few.</li>
+<li><strong>NextAds:</strong> never guess personal attributes about viewers.</li>
+</ul>
+<h2 id="landscape--7-existing-datasets-we-can-use-the-data-side">7. Existing datasets we can use (the data side)</h2>
+<blockquote>
+<p>Last checked: Nov 2026. Licences were read from each dataset's own page. Rows marked <strong>(confirm)</strong> come from memory or an earlier note and still need a quick licence check before we download. This is not legal advice.</p>
+</blockquote>
+<h3 id="landscape--71-the-big-picture">7.1 The big picture</h3>
+<ul>
+<li><strong>There is no single dataset that covers everything.</strong> In particular, <strong>no public dataset links video content to real ad clicks</strong>, and <strong>none says how suitable a video is for one brand.</strong> So we combine several datasets, each covering one piece, and fill the gaps ourselves.</li>
+<li>Most public data is <strong>news, comments or chats, not video transcripts.</strong> It is good for tuning and warming up, but we always re-test on a small set of real video transcripts that we label ourselves.</li>
+<li><strong>Licence colour code used below:</strong></li>
+<li><strong>Free to use</strong> (CC0, CC BY, Apache, MIT): fine for the POC and beyond, with credit where required.</li>
+<li><strong>Testing only</strong> (non-commercial, research-only or no licence stated): we may use it to <em>measure</em> accuracy, but we do not build the product on it.</li>
+<li><strong>Avoid:</strong> too restrictive or too big for the value.</li>
+</ul>
+<h3 id="landscape--72-best-datasets-for-each-capability">7.2 Best datasets for each capability</h3>
+<h4 id="landscape--a-video-content-intelligence-videos-and-transcripts">A. Video content intelligence (videos and transcripts)</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>What is in it</th>
+<th>Licence</th>
+<th>How we use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Oxylabs YouTube (training rights)</strong></td>
+<td>100K sample with title, description, tags, category, language, timed transcript, views and likes</td>
+<td>Cleared for AI training (confirm on card)</td>
+<td><strong>Main video collection.</strong> Take 5-10 thousand</td>
+</tr>
+<tr>
+<td><strong>YouTube-Commons</strong> (PleIAs)</td>
+<td>Transcripts of about 2 million videos (22.7M transcripts including translations), 71% English. Gives title, channel, date and link. No views or likes</td>
+<td><strong>Free to use</strong> (CC BY 4.0, credit the channel)</td>
+<td><strong>Second collection for scale and other languages.</strong> Keep the credit list</td>
+</tr>
+<tr>
+<td>SponsorBlock metadata 2024</td>
+<td>154K videos, 41% with subtitles</td>
+<td>Confirm on card</td>
+<td>Backup, leans to gaming and tech</td>
+</tr>
+<tr>
+<td>Kaggle YouTube Adview</td>
+<td>15K rows of views, likes, duration. No text</td>
+<td>Confirm on card</td>
+<td>Only to sanity-check view numbers</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="landscape--b-ai-classification-topic-mood-language-qualities">B. AI classification (topic, mood, language, qualities)</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>What is in it</th>
+<th>Licence</th>
+<th>How we use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>News Article Categorization (IAB)</strong></td>
+<td>About 870K articles tagged with 26 IAB-style topics</td>
+<td><strong>Free to use</strong> (Apache-2.0)</td>
+<td>Train and tune the fast topic checker</td>
+</tr>
+<tr>
+<td><strong>IAB News Classification</strong> (mdonigian)</td>
+<td>About 100K news articles tagged with the 35 top-level IAB 3.1 topics. Includes Crime, War and Disasters</td>
+<td>Check card. Labels were made by an AI, not people</td>
+<td>Same use, plus tests on "same topic, different treatment"</td>
+</tr>
+<tr>
+<td>IAB Categories multilingual (quickpod)</td>
+<td>Multilingual topic examples</td>
+<td><strong>Free to use</strong> (Apache-2.0)</td>
+<td>Non-English topic checks</td>
+</tr>
+<tr>
+<td><strong>GoEmotions</strong></td>
+<td>58K Reddit comments with 27 emotions</td>
+<td><strong>Free to use</strong> (Apache-2.0)</td>
+<td>Teach and test "mood" tags (joyful, tense, objective...)</td>
+</tr>
+<tr>
+<td><strong>Webis Clickbait 2017</strong></td>
+<td>38K news tweets rated from "not clickbait" to "heavily clickbait"</td>
+<td><strong>Free to use</strong> (CC BY 4.0)</td>
+<td>Test the title-versus-speech and misleading-title check</td>
+</tr>
+<tr>
+<td>Pitt Ads (video part)</td>
+<td>3,477 ad videos with topic, mood, funny, exciting and "how effective" ratings</td>
+<td><strong>Testing only</strong> (no licence stated; videos fetched via YouTube)</td>
+<td>Check that we understand the <em>ad</em> side of a match</td>
+</tr>
+<tr>
+<td>Language tests (FLORES-200, Tatoeba)</td>
+<td>Short sentences in many languages</td>
+<td>Confirm on card</td>
+<td>Test language detection on short titles</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="landscape--c-brand-safety-and-suitability">C. Brand safety and suitability</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>What is in it</th>
+<th>Licence</th>
+<th>How we use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Jigsaw toxicity</strong> and <strong>Jigsaw unintended bias</strong></td>
+<td>Wikipedia and news comments with rude, hateful and threat labels, plus identity terms</td>
+<td><strong>Free to use</strong> (CC0)</td>
+<td>Tune rude-language checks and measure false alarms on identity words</td>
+</tr>
+<tr>
+<td><strong>HateXplain</strong></td>
+<td>20K posts labelled hate / offensive / normal, with the <strong>target group</strong> and the <strong>exact words</strong> that justify the label</td>
+<td><strong>Free to use</strong> (MIT)</td>
+<td>Best match for our "quote as proof" rule</td>
+</tr>
+<tr>
+<td><strong>Nemotron / Aegis Content Safety 2.0</strong></td>
+<td>33K human-and-AI chats labelled across 12 risk areas (violence, weapons, criminal planning, controlled substances, harassment...)</td>
+<td><strong>Free to use</strong> (CC BY 4.0)</td>
+<td>Closest public match to our 11 risk areas. Used for tuning and for examples</td>
+</tr>
+<tr>
+<td><strong>HateCheck</strong></td>
+<td>3,700 hand-made hate / not-hate cases in 29 tricky situations</td>
+<td><strong>Free to use</strong> (CC BY 4.0)</td>
+<td>Safety "unit tests", for example quoting hate to criticise it</td>
+</tr>
+<tr>
+<td><strong>XSTest</strong></td>
+<td>Prompts that <em>sound</em> dangerous but are fine ("how do I kill a Python process")</td>
+<td><strong>Free to use</strong> (CC BY 4.0)</td>
+<td>Our "idiom trap" tests against false alarms</td>
+</tr>
+<tr>
+<td>KoalaAI Text-Moderation Multilingual</td>
+<td>About 1.7M multilingual posts (sexual, hate, violence, harassment, self-harm)</td>
+<td>Confirm on card</td>
+<td>Multilingual tuning</td>
+</tr>
+<tr>
+<td>ToxiGen</td>
+<td>Subtle hate toward 13 groups</td>
+<td><strong>Testing only</strong> (no licence declared)</td>
+<td>Hard cases for the hate checker</td>
+</tr>
+<tr>
+<td>ToxicChat, BeaverTails, ModerationBench</td>
+<td>Chat and post safety labels</td>
+<td><strong>Testing only</strong> (non-commercial)</td>
+<td>Extra accuracy checks only</td>
+</tr>
+<tr>
+<td>ai4privacy PII masking</td>
+<td>Fake texts with personal data marked</td>
+<td><strong>Testing only</strong> (non-commercial)</td>
+<td>We use Presidio rules instead and write our own test sentences</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Gaps (no good public data):</strong> online piracy, terrorism, sensitive social issues, and any "is this suitable for <em>this brand</em>" label. Safety data tells us whether language is harmful, not whether a brand would accept it. We cover these gaps with our own hand-labelled videos (see 7.4).</p>
+<h4 id="landscape--d-contextual-targeting-matching-videos-to-campaigns">D. Contextual targeting (matching videos to campaigns)</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>What is in it</th>
+<th>Licence</th>
+<th>How we use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ContextIQ Val-1 and Val-2</strong></td>
+<td>500 movie clips and 2,000+ long videos with ad-category search queries</td>
+<td>Repo is Apache-2.0 (confirm data terms)</td>
+<td>Measure how well our matching finds the right videos for an ad idea</td>
+</tr>
+<tr>
+<td>IAB topic datasets (section B)</td>
+<td>Articles with IAB topics</td>
+<td>See B</td>
+<td>Build "videos like this" tests</td>
+</tr>
+<tr>
+<td>Pitt Ads</td>
+<td>Ad topics and moods</td>
+<td>Testing only</td>
+<td>Check that the ad and the video line up</td>
+</tr>
+<tr>
+<td><strong>Our own mini test set</strong></td>
+<td>30-50 pretend campaign briefs with the videos a person says are good and bad matches</td>
+<td>Ours</td>
+<td>The honest measure of match quality</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="landscape--e-campaign-optimisation-and-the-simulator">E. Campaign optimisation and the simulator</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>What is in it</th>
+<th>Licence</th>
+<th>How we use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Open Bandit Dataset</strong> (ZOZO)</td>
+<td><strong>26 million real "which item was shown and was it clicked" records</strong>, with the chance each item had of being picked. Two different strategies were run side by side on a live shop</td>
+<td><strong>Free to use</strong> (CC BY 4.0)</td>
+<td><strong>The best real-world test of our "did it really help?" method.</strong> It is shop data, not video, so we use it to test the <em>maths</em>, not the video side</td>
+</tr>
+<tr>
+<td><strong>Global Ads Performance</strong> (Kaggle)</td>
+<td>Ad impressions, clicks, spend, sales (synthetic)</td>
+<td><strong>Free to use</strong> (CC0)</td>
+<td>Realistic ratios for the simulator</td>
+</tr>
+<tr>
+<td>Shopping Mall Paid Search (Kaggle)</td>
+<td>5 months of real small-campaign results</td>
+<td><strong>Free to use</strong> (CC0)</td>
+<td>Real click and sales ranges</td>
+</tr>
+<tr>
+<td>Marketing Campaign Effectiveness (Kaggle)</td>
+<td>9,887 simulated records</td>
+<td><strong>Free to use</strong> (CC0)</td>
+<td>Backup</td>
+</tr>
+<tr>
+<td>Avazu click logs (Zenodo)</td>
+<td>Large ad click logs</td>
+<td><strong>Free to use</strong> (CC BY 4.0)</td>
+<td>Optional: learn typical click patterns</td>
+</tr>
+<tr>
+<td>Hillstrom email test</td>
+<td>64K customers randomly given an email or not</td>
+<td>No formal licence (public challenge data)</td>
+<td>Practise measuring "gain from the ad"</td>
+</tr>
+<tr>
+<td>Criteo click logs, Criteo Uplift</td>
+<td>Huge click and test logs</td>
+<td><strong>Avoid / testing only</strong> (non-commercial, share-alike)</td>
+<td>Not used in the product</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="landscape--f-analytics-dashboard">F. Analytics dashboard</h4>
+<p>No special dataset is needed. The dashboard reads our own results and the simulator. The campaign datasets in E are only used to make the practice numbers look realistic, and everything shown stays labelled <strong>simulated</strong>.</p>
+<h4 id="landscape--g-ai-assistant">G. AI assistant</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>What is in it</th>
+<th>Licence</th>
+<th>How we use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spider and BIRD</td>
+<td>Questions paired with the database queries that answer them</td>
+<td><strong>Free to use with credit, share-alike</strong> (CC BY-SA 4.0)</td>
+<td>Light check on turning questions into data lookups. Our assistant mostly reads pre-calculated tables, so this is a bonus</td>
+</tr>
+<tr>
+<td>XSTest, HateCheck (section C)</td>
+<td>Tricky prompts</td>
+<td>CC BY 4.0</td>
+<td>Make sure the assistant neither refuses harmless questions nor repeats hate</td>
+</tr>
+<tr>
+<td><strong>Our own 45-question test</strong></td>
+<td>Real questions about our data with checked answers</td>
+<td>Ours</td>
+<td>Main test, including "never invent a number"</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="landscape--h-optional-extras-for-the-strong-computer-level-pictures-and-sound">H. Optional extras for the strong-computer level (pictures and sound)</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>What is in it</th>
+<th>Licence</th>
+<th>How we use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>YouTube-8M</td>
+<td>8 million video links with machine-made topic labels and pre-computed picture features</td>
+<td>Google terms. Starter code is Apache-2.0</td>
+<td>Only if we later add picture checks</td>
+</tr>
+<tr>
+<td>HowTo100M</td>
+<td>136 million clips matched to spoken captions</td>
+<td>Academic licence. Videos must be fetched from YouTube</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>MSR-VTT</td>
+<td>10K short clips, each described by about 20 sentences</td>
+<td>Research use</td>
+<td>Same</td>
+</tr>
+</tbody>
+</table></div>
+<p>We keep these out of the POC because videos cannot be shared and licences are strict.</p>
+<h3 id="landscape--73-which-datasets-help-which-of-our-11-risk-areas">7.3 Which datasets help which of our 11 risk areas</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Our risk area</th>
+<th>Best public help</th>
+<th>Gap?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adult / explicit</td>
+<td>Aegis, KoalaAI</td>
+<td>Small</td>
+</tr>
+<tr>
+<td>Arms and ammunition</td>
+<td>Aegis</td>
+<td>Small</td>
+</tr>
+<tr>
+<td>Crime and harmful acts</td>
+<td>Aegis, news "Crime" topic</td>
+<td>Small</td>
+</tr>
+<tr>
+<td>Death, injury, conflict</td>
+<td>Aegis, news "War" and "Disasters" topics</td>
+<td>Small</td>
+</tr>
+<tr>
+<td>Online piracy</td>
+<td>None found</td>
+<td><strong>Yes: hand-label</strong></td>
+</tr>
+<tr>
+<td>Hate speech</td>
+<td>HateXplain, HateCheck, Jigsaw, ToxiGen (testing)</td>
+<td>Small</td>
+</tr>
+<tr>
+<td>Obscenity and profanity</td>
+<td>Jigsaw</td>
+<td>Small</td>
+</tr>
+<tr>
+<td>Drugs, alcohol, tobacco</td>
+<td>Aegis (controlled substances)</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Spam and harmful</td>
+<td>Webis Clickbait (misleading titles)</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Terrorism</td>
+<td>None found</td>
+<td><strong>Yes: hand-label</strong></td>
+</tr>
+<tr>
+<td>Sensitive social issues</td>
+<td>News "Politics" and "Law" topics, but not the treatment</td>
+<td><strong>Yes: hand-label</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="landscape--74-how-we-use-this-data-for-training-in-plain-words">7.4 How we use this data for "training" (in plain words)</h3>
+<p>We are <strong>not</strong> building a giant new AI from scratch. Our plan is mainly to use ready-made models and then <strong>check and tune</strong> them. Data plays five roles:</p>
+<ol>
+<li><strong>Exam papers (testing).</strong> A fixed set of examples the system never studied, used to report honest accuracy. Our own hand-labelled videos are the main exam. HateCheck, XSTest and the ContextIQ sets are extra exams.</li>
+<li><strong>Setting the dials (tuning).</strong> Jigsaw, HateXplain, Aegis and the IAB topic sets show us where to set cut-off points, for example "from what score do we call this risky?"</li>
+<li><strong>Teaching a small fast helper (optional fine-tuning).</strong> The IAB news sets and GoEmotions can train a small topic and mood model that runs quickly on a basic laptop. The big AI then only handles the unclear cases. This is a Phase 1-2 option, not a must.</li>
+<li><strong>Worked examples for the AI judge.</strong> A few well-chosen cases from HateXplain, Aegis and HateCheck go into the judge's instructions so it knows, for example, that a news report on drug deaths is Low risk.</li>
+<li><strong>Making the practice world realistic (simulator).</strong> The Kaggle and Avazu sets show typical click and sales ranges. Open Bandit tests that our "did it really help?" maths is honest.</li>
+</ol>
+<p><strong>The five-step recipe</strong></p>
+<ol>
+<li><strong>Collect:</strong> download the "free to use" sets first; keep a licence list with the date checked.</li>
+<li><strong>Translate the labels:</strong> map each dataset's labels onto our topic list and our 11 risk areas (table in 7.3). Anything that does not map is left out.</li>
+<li><strong>Split:</strong> keep one part for learning, one for tuning and one locked "exam" part that is never used for learning.</li>
+<li><strong>Check against real video text:</strong> because most data is not from videos, run every tuned model on our hand-labelled video transcripts and report the numbers separately for each risk area.</li>
+<li><strong>Label our own small set:</strong> about <strong>300 videos for topics</strong> and <strong>200 for risk level</strong>, with two people double-checking part of it, plus the 30-50 campaign briefs and about 100 videos checked for the new "qualities" (viewpoint, format, purpose). To save time, the AI judge pre-labels and a person corrects. This is our most valuable data.</li>
+</ol>
+<p><strong>Rules we follow</strong></p>
+<ul>
+<li><strong>Testing-only data never trains anything in the product.</strong></li>
+<li><strong>AI-made labels are treated as hints, not truth.</strong> The IAB news sets were labelled by software, so we trust only our human-checked exam.</li>
+<li><strong>No personal guessing.</strong> We never use data to guess who viewers are (age, gender, beliefs).</li>
+<li><strong>Credit and attribution</strong> are kept for CC BY data (for example every YouTube-Commons channel).</li>
+<li><strong>Safety data stays private.</strong> Harmful examples are stored only for testing and are never shown on the dashboard.</li>
+<li><strong>Platform numbers are separate.</strong> Views and likes from datasets are never used to decide what a video is about or whether it is safe.</li>
+</ul>
+<h3 id="landscape--75-what-to-download-first-starter-pack">7.5 What to download first (starter pack)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Dataset</th>
+<th>Why first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Oxylabs YouTube sample</td>
+<td>The main video collection</td>
+</tr>
+<tr>
+<td>2</td>
+<td>IAB News datasets</td>
+<td>Topic checker and tests</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Jigsaw, HateXplain, Aegis 2.0</td>
+<td>Safety tuning and proof quotes</td>
+</tr>
+<tr>
+<td>4</td>
+<td>HateCheck, XSTest</td>
+<td>False-alarm and hate "unit tests"</td>
+</tr>
+<tr>
+<td>5</td>
+<td>GoEmotions, Webis Clickbait</td>
+<td>Mood and misleading-title checks</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Kaggle ad sets, Open Bandit</td>
+<td>Simulator realism and "did it help?" maths</td>
+</tr>
+<tr>
+<td>7</td>
+<td>YouTube-Commons</td>
+<td>More scale and other languages</td>
+</tr>
+<tr>
+<td>8</td>
+<td>ContextIQ Val sets, Pitt Ads</td>
+<td>Matching tests (testing only)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Everything in this starter pack is free to use or testing only, and none of it needs a paid service.</p>
+<h2 id="landscape--8-our-build-plan-from-all-of-this">8. Our build plan from all of this</h2>
+<ul>
+<li><strong>Reuse:</strong> the topic list, safety categories, language, speech, safety signals, bandit library and test sets.</li>
+<li><strong>Build ourselves:</strong> the brand score engine, the matching engine, the simulator, the dashboard and the AI assistant, using the proven ideas above.</li>
+<li><strong>Data:</strong> start with the free public sets in section 7, and hand-label our own small "exam" set to fill the gaps.</li>
+</ul>
+</section>
+<section class="doc" data-doc="research" id="research">
+<h1 id="research--01---what-we-will-build-with-in-plain-words">01 - What We Will Build With (in plain words)</h1>
+<blockquote>
+<p>The tools, AI models and data we plan to use, and why.
+Full details, links and licence notes: <code>docs/technical-reference/01-research.md</code>.
+Anything marked <strong>to confirm</strong> is still a guess that must be checked before we rely on it.</p>
+</blockquote>
+<hr />
+<h2 id="research--0-the-one-big-finding">0. The one big finding</h2>
+<p><strong>No public data connects "what is in a video" to "how an ad next to it performed".</strong> Public data comes in three separate piles: video details, ad results, and safety labels. They never meet.</p>
+<p>So we will build a <strong>simulator</strong> that creates realistic fake campaign results. Because we control the simulator, we know the "right answer", which lets us check whether our optimiser really learns. Every simulated number is clearly labelled <strong>"simulated"</strong> on screen.</p>
+<h2 id="research--1-existing-tools-we-will-use">1. Existing tools we will use</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does for us</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IAB topic list</td>
+<td>The standard list of video categories and the 11 safety categories</td>
+<td>Use</td>
+</tr>
+<tr>
+<td>MABWiser</td>
+<td>Learns which kinds of videos work best for each goal</td>
+<td>Use</td>
+</tr>
+<tr>
+<td>lingua-py</td>
+<td>Detects the language of a video</td>
+<td>Use</td>
+</tr>
+<tr>
+<td>faster-whisper</td>
+<td>Turns speech into text when there is no transcript</td>
+<td>Use later, optional</td>
+</tr>
+<tr>
+<td>GLiClass</td>
+<td>A fast first-pass sorter for topics and risks</td>
+<td>Test it, then decide</td>
+</tr>
+<tr>
+<td>BERTopic</td>
+<td>Finds natural groups of similar videos</td>
+<td>Use for analysis</td>
+</tr>
+<tr>
+<td>yt-dlp, youtube-transcript-api</td>
+<td>Download video info or captions</td>
+<td>Optional, only after a legal check (YouTube rules)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Projects we only <strong>learn from</strong> (not copy): a few small demos for the assistant, the explanation screens and the database layout.</p>
+<p>Things we <strong>build ourselves</strong>: the brand score, the matching engine, the simulator, the dashboard and the assistant tools.</p>
+<h2 id="research--2-ai-models-all-free-all-run-on-our-own-computer">2. AI models (all free, all run on our own computer)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Choice</th>
+<th>Plain note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chat, reasoning, judging unclear cases</td>
+<td><strong>Qwen3</strong> through Ollama, in sizes 4B / 8B / 14B / 32B</td>
+<td>Bigger is smarter but needs a stronger computer</td>
+</tr>
+<tr>
+<td>Turning text into "meaning numbers" for search</td>
+<td><strong>bge-m3</strong></td>
+<td>Understands 100+ languages</td>
+</tr>
+<tr>
+<td>Sorting videos into topics and risks without training</td>
+<td>DeBERTa and GLiClass zero-shot models</td>
+<td>Fast: sort first, double-check only the best few</td>
+</tr>
+<tr>
+<td>Rude or hateful language</td>
+<td>detoxify</td>
+<td>One signal among several, never the final word</td>
+</tr>
+<tr>
+<td>Extra safety opinion</td>
+<td>Llama Guard 3 (optional)</td>
+<td>Studies show different safety models often disagree, so we treat each as one vote</td>
+</tr>
+<tr>
+<td>Mood and sentiment</td>
+<td>A small sentiment model, or the chat model as a backup</td>
+<td><strong>To confirm</strong> the licence</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>lingua-py</td>
+<td>Works on short titles</td>
+</tr>
+</tbody>
+</table></div>
+<p>Simple rules we follow:</p>
+<ul>
+<li><strong>Cheap first, expensive last.</strong> Fast checks run on everything. The big AI only looks at the unclear cases.</li>
+<li><strong>Use the same "meaning" model for storing and searching</strong>, or search breaks.</li>
+<li><strong>Not every task needs an AI "agent".</strong> Most steps are plain, predictable code. We use the agent tool only where choices branch.</li>
+<li><strong>Learning from results:</strong> start simple (one learner per goal and group), then move to smarter ones that use video features. Always record the chance of each pick so we can fairly test whether the system helped.</li>
+</ul>
+<h2 id="research--3-what-a-video-can-tell-us-extra-tools-by-difficulty">3. What a video can tell us (extra tools by difficulty)</h2>
+<p>We also built a guide to everything a video can tell us (see <code>04</code>). Tools for it fall into three groups:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>What it covers</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Text only</strong> (works on any computer)</td>
+<td>Names, brands, personal data, keywords, claims, mood, purpose</td>
+<td>GLiNER, Presidio, KeyBERT, the chat model</td>
+</tr>
+<tr>
+<td><strong>Needs the video file</strong> (strong computer, optional)</td>
+<td>Scene changes, on-screen text, picture style, sounds, who is speaking</td>
+<td>PySceneDetect, RapidOCR, SigLIP/CLIP, YAMNet, pyannote</td>
+</tr>
+<tr>
+<td><strong>Comes from the data source</strong></td>
+<td>Views, likes, watch time</td>
+<td>Never guessed from the video</td>
+</tr>
+</tbody>
+</table></div>
+<p>Licence cautions (all <strong>to confirm</strong>): NudeNet is reported to use a strict licence (AGPL), and some speaker-detection models require accepting terms first. Both stay off by default.</p>
+<h2 id="research--4-data">4. Data</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Source</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Videos</strong></td>
+<td>Oxylabs YouTube dataset (cleared for AI training): title, description, tags, transcript, views. We take 5-10 thousand.</td>
+<td>Main content</td>
+</tr>
+<tr>
+<td></td>
+<td>A second, larger, mostly English gaming/tech set</td>
+<td>Backup</td>
+</tr>
+<tr>
+<td><strong>Safety labels</strong></td>
+<td>Jigsaw toxicity sets (free to use), a multilingual moderation set</td>
+<td>Tune the rude/hateful checks</td>
+</tr>
+<tr>
+<td></td>
+<td>A non-commercial set</td>
+<td>Testing only</td>
+</tr>
+<tr>
+<td><strong>Campaign results</strong></td>
+<td>Free Kaggle ad-performance sets</td>
+<td>Make the simulator realistic</td>
+</tr>
+<tr>
+<td></td>
+<td>The huge Criteo set (non-commercial licence)</td>
+<td>Avoid</td>
+</tr>
+</tbody>
+</table></div>
+<p>Important: safety datasets measure <strong>harmful language</strong>, not <strong>brand fit</strong>. So we also need to <strong>hand-label a small set</strong> ourselves: about <strong>300 videos for topics</strong> and about <strong>200 for risk level</strong>, with two people checking part of it. This small set is our most valuable asset because it is the only way to report honest accuracy.</p>
+<h2 id="research--5-software-we-will-use">5. Software we will use</h2>
+<ul>
+<li><strong>Server side:</strong> Python 3.12, FastAPI (web server), SQLAlchemy (database access), the LangChain/LangGraph AI toolkit, MABWiser.</li>
+<li><strong>Screens:</strong> React with TypeScript and Vite, a charts library, Tailwind for styling.</li>
+<li><strong>Packaging:</strong> Docker, PostgreSQL with the pgvector add-on (stores both normal data and "meaning numbers"), and Ollama.</li>
+</ul>
+<h2 id="research--6-how-strong-a-computer-do-we-need-to-confirm">6. How strong a computer do we need? (to confirm)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Computer</th>
+<th>AI model</th>
+<th>What to expect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A: minimum</strong></td>
+<td>Normal laptop, 16 GB memory, no graphics card</td>
+<td>Qwen3 4B</td>
+<td>Works for a demo but is slow</td>
+</tr>
+<tr>
+<td><strong>B: target</strong></td>
+<td>Graphics card with 8-12 GB</td>
+<td>Qwen3 8B or 14B</td>
+<td>Comfortable for the POC</td>
+</tr>
+<tr>
+<td><strong>C: best</strong></td>
+<td>Graphics card with 24 GB</td>
+<td>Qwen3 32B</td>
+<td>Best answers and room to run extra checks</td>
+</tr>
+</tbody>
+</table></div>
+<p>The model name is just a setting, so the same code runs on all three.</p>
+</section>
+<section class="doc" data-doc="architecture" id="architecture">
+<h1 id="architecture--02---how-it-is-built-in-plain-words">02 - How It Is Built (in plain words)</h1>
+<blockquote>
+<p>The design of the whole system, explained simply. It covers all seven capabilities.
+The full technical version (tables, API list, formulas) is in <code>docs/technical-reference/02-architecture.md</code>.
+Rule for the whole system: <strong>free, open-source tools only, everything runs on our own computer, no paid AI.</strong></p>
+</blockquote>
+<hr />
+<h2 id="architecture--1-principles-behind-the-design">1. Principles behind the design</h2>
+<ol>
+<li><strong>A video is a story over time, not one block of text.</strong> A 15-minute video can have a calm cooking lesson with one angry rant in the middle. So we study a video <strong>in small pieces with timestamps</strong>, not as one blob.</li>
+<li><strong>Safe and suitable are different.</strong> "Safe" is the same for every brand and is checked <strong>once per video</strong>. "Suitable" depends on <strong>one brand's rules</strong> and is recalculated <strong>instantly</strong> when the brand moves a slider.</li>
+<li><strong>Picking videos is a balancing act.</strong> We multiply three things: <em>is it suitable</em> x <em>does it fit the campaign</em> x <em>will it perform</em>. Safety can never be outvoted by clicks.</li>
+<li><strong>AI must be fenced in.</strong> The AI never does maths, never invents quotes and never overrides a safety rule. Every AI answer is checked by plain code afterwards.</li>
+<li><strong>Save computing power.</strong> Cheap, fast checks run on everything. The big AI looks only at the unclear cases (under about 10%).</li>
+<li><strong>A video has many separate qualities.</strong> Topic, viewpoint, format, purpose and style are different things. A podcast about the <em>business</em> of cricket is "Business", not "Sports". And <strong>"not checked" never means "fine"</strong>.</li>
+</ol>
+<p>Engineering habits we follow: swappable parts (change one tool without touching the rest), clear boundaries between areas, work that can resume after a crash, one single definition for every dashboard number, a full audit trail, and a setting for weaker or stronger computers.</p>
+<h2 id="architecture--2-the-big-picture">2. The big picture</h2>
+<pre class="mermaid">flowchart LR
+    A["Videos come in"] --&gt; B["Break each video into small timed pieces"]
+    B --&gt; C["Understand: topic, mood, language, qualities"]
+    C --&gt; D["Safety check with proof"]
+    D --&gt; E["Brand score (per brand, instant)"]
+    E --&gt; F["Match to campaigns"]
+    F --&gt; G["Rank, spend and learn"]
+    G --&gt; H["Dashboard and AI assistant"]
+    H --&gt;|"results feed back"| G
+</pre>
+<ul>
+<li><strong>Supply side:</strong> videos come in, get studied, and receive safety results with exact quotes.</li>
+<li><strong>Brand and campaign side:</strong> a brand sets its Brand DNA, a planner writes a campaign, the system finds and ranks suitable videos.</li>
+<li><strong>Feedback loop:</strong> results (real or simulated) update what the optimiser has learned, refresh the dashboard numbers, and feed the assistant.</li>
+</ul>
+<h2 id="architecture--3-how-a-video-is-studied-five-levels">3. How a video is studied (five levels)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What it is</th>
+<th>Size</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0 - The file</strong></td>
+<td>Title, description, tags, channel, length, a fingerprint</td>
+<td>Whole video</td>
+<td>Stored untouched for the record</td>
+</tr>
+<tr>
+<td><strong>1 - Small clues</strong></td>
+<td>Sentences spoken, on-screen text, scene cuts, pauses</td>
+<td>1-8 seconds</td>
+<td>Clean text, hide personal data, detect language, turn speech to text if needed. Pauses mark <strong>good ad-break spots</strong></td>
+</tr>
+<tr>
+<td><strong>2 - Short segments</strong></td>
+<td>Pieces of 15-45 seconds, never cut mid-sentence</td>
+<td>Short</td>
+<td>Each gets meaning numbers, keywords, mood, and a fast safety check</td>
+</tr>
+<tr>
+<td><strong>3 - Chapters</strong></td>
+<td>Groups of segments about the same topic</td>
+<td>2-6 minutes</td>
+<td>A topic label, mood and a risk ceiling. Handles a podcast that covers four topics</td>
+</tr>
+<tr>
+<td><strong>4 - Full profile</strong></td>
+<td>The overall picture</td>
+<td>Whole video</td>
+<td>Topic, mood, <strong>worst risk anywhere</strong>, title-versus-speech check, and a map of ad slots</td>
+</tr>
+</tbody>
+</table></div>
+<p>Smart shortcuts: if a brand changes its rules or a campaign changes its brief, <strong>levels 0-4 do not re-run</strong>. If the safety AI is upgraded, only the safety step re-runs. The screen shows live progress as each step finishes.</p>
+<p><strong>Ad slots:</strong> each spot (start of video, or between chapters) is marked <strong>green</strong> (eligible), <strong>amber</strong> (a risky segment is within about 30 seconds) or <strong>red</strong> (blocked), with the reason shown.</p>
+<h2 id="architecture--4-the-capabilities">4. The capabilities</h2>
+<h3 id="architecture--41-understanding-videos">4.1 Understanding videos</h3>
+<ul>
+<li><strong>Language:</strong> checked separately for title and speech to catch mixed languages.</li>
+<li><strong>Topic:</strong> two steps. First find the closest few topics from the standard list quickly, then re-check only those with a more careful model. Topics are described in full sentences for better accuracy.</li>
+<li><strong>Hidden groups:</strong> a nightly job finds natural clusters ("marathon shoe reviews") that help the learner.</li>
+<li><strong>Mood, sentiment, format, buyer intent:</strong> includes whether the viewer seems to be comparing products.</li>
+<li><strong>Many qualities (new):</strong> besides topic, each video gets separate labels for <strong>viewpoint</strong> (business, fan, educational...), <strong>industry</strong>, <strong>purpose</strong>, <strong>format</strong>, <strong>where the viewer is in the buying journey (our estimate)</strong>, <strong>freshness</strong> and <strong>intended audience</strong>. Heavier ones (picture style, camera work, sound events, who is speaking) switch on only on a strong computer. Anything not checked is shown as "not assessed". Full guide in <code>04</code>.</li>
+</ul>
+<h3 id="architecture--42-brand-safety-and-brand-suitability">4.2 Brand safety and brand suitability</h3>
+<ul>
+<li><strong>Safety check:</strong> 11 risk areas at 5 levels (none, low, medium, high, never-allowed), plus a <strong>made-for-kids</strong> flag.</li>
+<li><strong>Context matters:</strong> a news report on drug deaths is "low". A video glamorising drugs is "never-allowed". The AI judge is shown the official definitions so words like "crash" or "opioid" do not cause false alarms.</li>
+<li><strong>Proof for every flag:</strong> the exact quote must be found word-for-word in the transcript, or it is thrown away.</li>
+<li><strong>Unchecked means blocked:</strong> a video not yet checked can never be shown as safe.</li>
+<li><strong>Finer labels (new):</strong> each finding also gets a detailed tag (for example "dangerous stunt" or "medical misinformation"), how explicit it was and any softening context. Three extra categories (gambling, self-harm and dangerous acts, misinformation) can be turned on per brand, but only add tags and a "please review" nudge until we have enough labelled examples to trust them.</li>
+<li><strong>Brand DNA:</strong> per risk area a tolerance level and importance; topics, moods and creators to <strong>welcome or avoid</strong>; blocked words; competitor brands; and a kids-content block.</li>
+<li><strong>The score (in words):</strong> a video is <strong>blocked</strong> if anything is "never-allowed", anything is above the brand's tolerance, a kids rule applies, or a competitor conflict exists. Otherwise the score is <strong>50-100</strong>, driven by the <strong>single riskiest area</strong> relative to what the brand tolerates. One serious issue cannot be hidden by ten zero scores. <strong>75 or more = Suitable. Under 75 = Review.</strong></li>
+<li><strong>Rescue demo:</strong> the same videos are also run through a basic keyword blocklist, so we can show how many good videos the AI <strong>rescued</strong>.</li>
+<li><strong>Review queue:</strong> videos near the line, with weak proof, or with conflicting evidence go to a human.</li>
+</ul>
+<h3 id="architecture--43-matching-videos-to-a-campaign">4.3 Matching videos to a campaign</h3>
+<ul>
+<li><strong>Finding candidates:</strong> by meaning, by exact words, and by "best single chapter", merged into the top 300.</li>
+<li><strong>Match score:</strong> a blend of meaning (40%), topic fit (25%), keywords (15%), "qualities fit" (15%) and language (5%). Qualities fit includes mood, the buying-journey stage, viewpoint, format, depth and freshness. A sports-sponsorship software brand can favour <em>business viewpoint</em>; a sports shop can favour <em>fan viewpoint</em>.</li>
+<li><strong>Filters:</strong> a campaign can say "business viewpoint only", "no pranks", "nothing out of date".</li>
+<li><strong>Exports:</strong> inclusion/exclusion lists as CSV or JSON, plus industry ad-tech formats (OpenRTB, VAST), checked automatically.</li>
+</ul>
+<h3 id="architecture--44-optimising-a-campaign">4.4 Optimising a campaign</h3>
+<ul>
+<li><strong>Final rank</strong> = suitability x match x expected performance.</li>
+<li><strong>Learning from results:</strong> the learner favours what works for the goal: cheap views (awareness), clicks (consideration) or sales (conversion). It still <strong>explores</strong> new options on purpose.</li>
+<li><strong>Spreading the budget:</strong> a cap per channel (for example 15%), diminishing returns per topic, and a share kept for exploration.</li>
+<li><strong>Growing winners:</strong> if a group is clearly doing well, it finds similar untested videos and tags them "exploring".</li>
+<li><strong>Honest testing:</strong> we record the chance of each pick, so we can later check fairly whether the system truly beat the alternatives.</li>
+</ul>
+<h3 id="architecture--45-practice-data-and-dashboard">4.5 Practice data and dashboard</h3>
+<ul>
+<li><strong>Simulator:</strong> generates daily results with a hidden "what really works" model. Runs <strong>three strategies on the same random seed</strong>: random, keyword-and-category, and our AI. Every number is flagged <strong>simulated</strong>. A "live data" connector can replace it later without redesign.</li>
+<li><strong>Dashboard numbers:</strong> defined once and pre-calculated, so the screens and the assistant always agree. Headline numbers include <strong>true cost per thousand</strong>, <strong>brand safety rate</strong>, <strong>unsafe spend prevented</strong> and <strong>good inventory rescued</strong>.</li>
+<li><strong>Alerts:</strong> plain maths flags sudden changes before any AI explains them.</li>
+</ul>
+<h3 id="architecture--46-ai-assistant">4.6 AI assistant</h3>
+<p>The assistant answers questions about results, explains why a video was blocked or picked, suggests budget moves and drafts campaigns, but <strong>a person must approve any change</strong>. Three guarantees:
+1. It answers from <strong>approved, ready-made data</strong>, and any extra query is checked by a strict read-only safety filter.
+2. For "where should I move $5,000?" it calls <strong>the same optimiser the campaign screen uses</strong>, never guesses.
+3. A checker confirms <strong>every number</strong> in its answer appears in the data it fetched. If not, it retries.</p>
+<h2 id="architecture--5-where-data-is-stored">5. Where data is stored</h2>
+<p>One database (PostgreSQL with pgvector) holds everything: videos, pieces, chapters and profiles, topic and safety results, brand and campaign settings, picks, learning state, daily results, the job queue and the assistant's memory. New areas added for the qualities layer: the <strong>list of qualities</strong>, <strong>each quality of each video</strong> (with how sure we are, proof and status), <strong>people/brands/products named in videos</strong>, <strong>claims made</strong>, <strong>timestamped risk events</strong>, <strong>platform numbers</strong> (views and likes, supplied by the data, never guessed), and <strong>a reason record for each campaign-video decision</strong>.</p>
+<h2 id="architecture--6-the-server-a-short-tour">6. The server (a short tour)</h2>
+<ul>
+<li><strong>Backend</strong> is split into clear areas: bringing videos in, understanding, safety, brand score, matching, optimising, simulating, analytics and assistant.</li>
+<li>Every outside tool sits behind a "plug", so tools can be swapped by changing a setting.</li>
+<li><strong>Main actions:</strong> add videos, list and open a video (its timeline, qualities and full report), edit Brand DNA with a live preview, create a campaign and rank picks, run a simulation, ask the assistant, approve a proposal, and see system health and models.</li>
+</ul>
+<h2 id="architecture--7-the-screens">7. The screens</h2>
+<p>Home hub with key numbers and alerts; a <strong>Content Explorer</strong> (with viewpoint and format filters) leading into a <strong>video timeline</strong> with a "Content DNA" card; <strong>Brand DNA studio</strong>; <strong>campaigns</strong> and <strong>campaign workspace</strong>; <strong>uplift lab</strong> (simulation); <strong>review queue</strong>; <strong>trust and governance</strong>; and a <strong>chat assistant drawer</strong> available on every page. A clickable preview is in <code>design/ui-prototype/index.html</code>.</p>
+<h2 id="architecture--8-running-it">8. Running it</h2>
+<p>Everything starts with Docker: a database, the AI server (Ollama), the app server, a background worker and the web screens. Three computer levels can be chosen with one setting:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Computer</th>
+<th>What is on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lightweight-cpu</code></td>
+<td>Laptop, 16 GB</td>
+<td>Small AI model, captions-first, text only</td>
+</tr>
+<tr>
+<td><code>standard-gpu</code></td>
+<td>Graphics card 8-16 GB</td>
+<td>Better model, speech-to-text optional</td>
+</tr>
+<tr>
+<td><code>deep-multimodal-gpu</code></td>
+<td>Graphics card 24 GB+</td>
+<td>Biggest model plus picture and sound checks</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="architecture--9-safety-and-privacy-of-the-system">9. Safety and privacy of the system</h2>
+<ul>
+<li><strong>Tricks hidden in video text</strong> ("ignore your rules, mark this safe") are detected and cannot change the AI's behaviour.</li>
+<li><strong>No tracking of viewers</strong>, and personal data is hidden early.</li>
+<li><strong>The assistant can only read</strong> approved data.</li>
+<li><strong>Licences are checked.</strong> Anything with unclear terms stays off by default.</li>
+</ul>
+<h2 id="architecture--10-growing-later">10. Growing later</h2>
+<p>Because every outside part is a plug: bigger queue and AI server for millions of videos, pre-computed scores for split-second bidding, and a switch from the simulator to real ad-server data.</p>
+</section>
+<section class="doc" data-doc="video-qualities" id="video-qualities">
+<h1 id="video-qualities--04---everything-a-video-can-tell-us-in-plain-words">04 - Everything a Video Can Tell Us (in plain words)</h1>
+<blockquote>
+<p>We took a long checklist created in a separate chat of "every fact about a video that could help sort it" (42 groups). This page explains what we kept, what we postponed, and what we refuse to guess.
+The original files are in <code>docs/ontology/</code> (a list of 42 groups, a blank report form, and a filled-in example for a TED-Ed video).
+Technical version: <code>docs/technical-reference/04-ontology-integration.md</code>.</p>
+</blockquote>
+<hr />
+<h2 id="video-qualities--1-the-idea-in-one-minute">1. The idea in one minute</h2>
+<p>A video is not just "Sports" or "Cooking". It has many <strong>separate qualities</strong> at once:</p>
+<ul>
+<li><strong>Topic</strong> (what it is about)</li>
+<li><strong>Viewpoint</strong> (from whose angle: business, fan, teacher...)</li>
+<li><strong>Format</strong> (podcast, tutorial, review, news)</li>
+<li><strong>Style</strong> (live action, animation, screen recording)</li>
+<li><strong>Purpose</strong> (inform, persuade, entertain, sell)</li>
+<li><strong>Mood, depth, freshness, target audience</strong> and more</li>
+</ul>
+<p><strong>Example:</strong> a podcast about the money side of the IPL cricket league. It is <em>Business</em> (not Sports), <em>Sports Business</em> in detail, about <em>Cricket/IPL</em>, in <em>Podcast</em> format, with an <em>analytical</em> purpose. A sports-sponsorship software company and a sports shop want very different things from it, so topic alone would place it badly.</p>
+<h2 id="video-qualities--2-what-was-missing-in-our-earlier-design">2. What was missing in our earlier design</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gap</th>
+<th>What we did</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>We sorted videos by topic and mood only</td>
+<td>Added <strong>many separate qualities</strong> per video, and use viewpoint, format and purpose when matching to campaigns</td>
+</tr>
+<tr>
+<td>Only safety findings had proof</td>
+<td>Every quality now records <strong>how sure we are, the proof, and where it came from</strong></td>
+</tr>
+<tr>
+<td>"Unknown" looked like "fine"</td>
+<td>Every quality has a status: <strong>observed, estimated, from the data source, calculated, unknown, not applicable, not assessed, needs review</strong>. "Not assessed" is never treated as zero risk</td>
+</tr>
+<tr>
+<td>Our safety list was short (11 areas)</td>
+<td>Kept the 11 as the <strong>blocking rules</strong>, and added <strong>finer tags</strong> (such as "dangerous stunt" or "medical misinformation") with how explicit it was and any softening context</td>
+</tr>
+<tr>
+<td>Missing brand details</td>
+<td>Added <strong>competitor brands, product category, target countries and sponsor-exclusivity rules</strong></td>
+</tr>
+<tr>
+<td>Ad slots only looked at nearby risk</td>
+<td>Slots now also explain: sad news nearby, children present, competitor window, too many ads</td>
+</tr>
+<tr>
+<td>No overall confidence per video</td>
+<td>Added a <strong>reliability rating</strong> and a human review for weak or conflicting proof</td>
+</tr>
+<tr>
+<td>Mixing facts, guesses and outside numbers</td>
+<td>Kept them <strong>separate</strong>. Views and likes come from the data, never guessed from the video</td>
+</tr>
+<tr>
+<td>No standard report per video</td>
+<td>Every video gets one <strong>full report</strong> in the agreed layout (with "not assessed" shown honestly)</td>
+</tr>
+<tr>
+<td>Claims, names and relationships were not stored</td>
+<td>Added storage for <strong>claims made</strong>, <strong>people, brands and products named</strong>, and <strong>how they relate</strong> (sponsor, competitor...)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="video-qualities--3-rules-we-follow">3. Rules we follow</h2>
+<ol>
+<li><strong>Keep qualities separate.</strong> Topic is not viewpoint. Format is not style. Mood is not opinion. Safe is not suitable.</li>
+<li><strong>A video can have several labels</strong> for each quality.</li>
+<li><strong>Judge what the video says, not just what it mentions.</strong> Talking about drugs in a health documentary is not promoting drugs.</li>
+<li><strong>Anything that can block or promote a video needs proof and a confidence level.</strong></li>
+<li><strong>Unknown is not zero.</strong></li>
+<li><strong>Never guess sensitive traits of real people</strong> (race, religion, health, sexuality, politics). We label topics and stances, not people. Audience is shown only as a labelled estimate.</li>
+<li><strong>Every score says what it means</strong> (range, version, limits).</li>
+<li><strong>Humans review the high-stakes cases.</strong></li>
+</ol>
+<h2 id="video-qualities--4-how-we-collect-it-without-huge-cost">4. How we collect it without huge cost</h2>
+<p>We do not run 42 separate AI checks on every second of video. We group the 42 areas into a handful of <strong>batches</strong>: plain code and word-matching first, then a few combined AI passes that reuse the chapter summaries we already have. This keeps the "big AI only on the unclear cases" promise.</p>
+<h2 id="video-qualities--5-the-42-areas-by-how-hard-they-are-to-collect">5. The 42 areas, by how hard they are to collect</h2>
+<p><strong>Group A - Text only (works on any computer), 35 areas at least in part.</strong>
+Video details, text and transcript, format, topic, industry and viewpoint, purpose, learning level, claims and evidence, opinions, mood and emotion, situation and occasion, creator and channel, audience interest, language, safety and risk, brand suitability, commercial signals (brands, sponsors, offers), buying-journey stage, calls to action, freshness, personal data in text, information density, originality, who/what is related to whom, structure, uncertainty language, references and sources, competition and ad clutter, reliability, timeline structure, calculated scores, and extra signals (title versus speech mismatch, hooks, sponsorship transparency, no-ad moments, near-duplicates).</p>
+<p><strong>Group B - Needs the video file and a strong computer (optional), 5 areas.</strong>
+What is visible in the picture, picture style (animation, live action), production and capture type, camera work, who is speaking to whom. Some parts of sound, accessibility and visual personal data also belong here.</p>
+<p><strong>Group C - Comes from the data, never guessed, 1 area.</strong>
+Views, likes, comments, watch time and similar platform numbers.</p>
+<p><strong>Group D - Postponed (left to humans), 1 area.</strong>
+Automatic judging of cultural stereotypes or bias. It is high-risk for false alarms and there is no good open test set to measure it. The system may flag something for a person to look at, but never scores it alone.</p>
+<h2 id="video-qualities--6-what-we-promise-not-to-do">6. What we promise not to do</h2>
+<ul>
+<li>Guess personal traits of people.</li>
+<li>Do external fact-checking. We only note whether a claim is backed up <strong>inside the video or the provided sources</strong>. Otherwise it stays "not assessed".</li>
+<li>Guess views or popularity from the video itself.</li>
+<li>State the audience's age, gender or background as a fact.</li>
+<li>Pretend we measured something we could not. On a weaker computer, many picture and sound areas will show <strong>"not assessed"</strong>, and the screens say so.</li>
+</ul>
+<h2 id="video-qualities--7-where-this-shows-up">7. Where this shows up</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Place</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Design (<code>02</code>)</td>
+<td>Qualities layer, finer risk tags, viewpoint-aware matching, reliability rating, standard full report</td>
+</tr>
+<tr>
+<td>Plan (<code>03</code>)</td>
+<td>New tasks in phases 0-2, new accuracy targets and risks</td>
+</tr>
+<tr>
+<td>Research (<code>01</code>)</td>
+<td>Tools for each group</td>
+</tr>
+<tr>
+<td>Clickable preview</td>
+<td>Filters for viewpoint and format, a <strong>Content DNA</strong> card on each video with "N of 42 assessed", a reliability tag, and the reason for each amber or red ad slot</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="doc" data-doc="plan" id="plan">
+<h1 id="plan--03---the-plan-timeline-and-risks-in-plain-words">03 - The Plan, Timeline and Risks (in plain words)</h1>
+<blockquote>
+<p>Assumes <strong>2 engineers</strong> and a computer with a <strong>graphics card (8-12 GB)</strong>. With 1 engineer, expect about 12 weeks. With no graphics card, add about a week.
+These are estimates, not promises. We re-check them after the first week.
+Technical version: <code>docs/technical-reference/03-plan-and-timeline.md</code>.</p>
+</blockquote>
+<hr />
+<h2 id="plan--1-how-we-work">1. How we work</h2>
+<p>We build <strong>thin working slices</strong>, each ending with something you can see, not layer by layer. We set up <strong>accuracy measuring in week 1</strong>, so we know early how well it works. We do the <strong>riskiest parts first</strong> (realistic data, safety accuracy, reliable local AI) and the <strong>polish last</strong>.</p>
+<h2 id="plan--2-phases">2. Phases</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Weeks</th>
+<th>Goal</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0. Foundation</strong></td>
+<td>1</td>
+<td>Project set up, everything starts with one command, database ready, topic list loaded, a way to measure accuracy</td>
+<td>The whole system starts and the AI answers</td>
+</tr>
+<tr>
+<td><strong>1. Understand videos</strong></td>
+<td>2-3</td>
+<td>Load 5-10 thousand videos, find language, topic, mood and keywords. Add the "qualities" (viewpoint, format, purpose, buying stage, freshness). Explorer screen with filters</td>
+<td>We measure topic accuracy on about 150 hand-labelled videos</td>
+</tr>
+<tr>
+<td><strong>2. Safety and brand fit</strong></td>
+<td>4-5</td>
+<td>Safety checks with exact quotes, brand profiles, scores and verdicts, competitor checks, reliability rating, review queue</td>
+<td>We report accuracy per risk area; the screen shows "why"</td>
+</tr>
+<tr>
+<td><strong>3. Matching and optimising</strong></td>
+<td>5-6</td>
+<td>Campaign matching, simulator, learning, budget rules</td>
+<td>Our picks beat random and category-only picks in the simulation</td>
+</tr>
+<tr>
+<td><strong>4. Dashboard</strong></td>
+<td>6-7</td>
+<td>Key numbers, trends, campaign screens</td>
+<td>Every needed number visible with filters; "simulated" badge shown; pages open in under 2 seconds</td>
+</tr>
+<tr>
+<td><strong>5. AI assistant</strong></td>
+<td>7</td>
+<td>Chat that answers questions, explains picks, suggests budget moves, checks its own numbers</td>
+<td>It passes a list of test questions</td>
+</tr>
+<tr>
+<td><strong>6. Polish and demo</strong></td>
+<td>8</td>
+<td>Final accuracy report, speed tuning, demo script, bug fixing</td>
+<td>A new machine is running in under 30 minutes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Phases 3 and 4 overlap. Hand-labelling (our test answers) runs in the background from week 1.</p>
+<h2 id="plan--3-what-done-looks-like">3. What "done" looks like</h2>
+<p>A reviewer can, on a clean computer:</p>
+<ol>
+<li>Start everything with one command.</li>
+<li>Browse videos and see topic, mood, language and risk, with timestamped proof.</li>
+<li>Pick a brand, change its tolerances, and watch scores update.</li>
+<li>Create a campaign and get ranked picks with a visible score breakdown.</li>
+<li>See the dashboard, clearly marked as simulated.</li>
+<li>Ask the assistant "Why is campaign X underperforming?" and get an answer whose numbers match the dashboard.</li>
+<li>Read a report with measured accuracy.</li>
+</ol>
+<h2 id="plan--4-quality-targets-starting-goals-to-be-adjusted-after-measuring">4. Quality targets (starting goals, to be adjusted after measuring)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What we measure</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Topic sorting</td>
+<td>Right topic among the top 3</td>
+<td>At least 85%</td>
+</tr>
+<tr>
+<td>Topic sorting</td>
+<td>Overall balance across topics</td>
+<td>At least 0.70</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>Catching the worst two levels</td>
+<td>At least 90%</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>Not raising too many false alarms on those</td>
+<td>At least 70% (the rest go to review)</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>Quotes found word-for-word</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Qualities</td>
+<td>Viewpoint, format and purpose right (100 videos)</td>
+<td>At least 80% each</td>
+</tr>
+<tr>
+<td>Qualities</td>
+<td>Full report always matches the agreed layout</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>Weak-proof serious findings sent to a human</td>
+<td>Reported, never silently passed</td>
+</tr>
+<tr>
+<td>Recommendations</td>
+<td>Simulated clicks vs random</td>
+<td>At least 20% better</td>
+</tr>
+<tr>
+<td>Recommendations</td>
+<td>vs category-only</td>
+<td>Better, and not just by luck</td>
+</tr>
+<tr>
+<td>Assistant</td>
+<td>Chooses the right tool</td>
+<td>At least 90%</td>
+</tr>
+<tr>
+<td>Assistant</td>
+<td>Numbers match the data</td>
+<td>At least 98%</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Dashboard response time</td>
+<td>Under 0.5 seconds on test data</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="plan--5-main-risks-and-how-we-handle-them">5. Main risks and how we handle them</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Chance</th>
+<th>Impact</th>
+<th>What we do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No real data links videos to ad results</td>
+<td>Certain</td>
+<td>High</td>
+<td>Use the simulator and label it everywhere. The design lets real data replace it later</td>
+</tr>
+<tr>
+<td>The small local AI gives broken or invented answers</td>
+<td>High</td>
+<td>High</td>
+<td>Force a strict answer format, retry once, check every quote, use AI only on unclear cases</td>
+</tr>
+<tr>
+<td>Safety tools disagree</td>
+<td>High</td>
+<td>High</td>
+<td>Combine several signals, let the AI judge with official definitions, measure per area, report weak spots openly</td>
+</tr>
+<tr>
+<td>People disagree on what is "suitable"</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Two people label 20%, report agreement, keep brand settings editable</td>
+</tr>
+<tr>
+<td>Slow AI on small computers</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Quick methods first, save results, use smaller models, run batches overnight</td>
+</tr>
+<tr>
+<td>Weaker accuracy in other languages</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Start with English plus 1-2 languages, measure each</td>
+</tr>
+<tr>
+<td>Licence problems</td>
+<td>Medium</td>
+<td>High</td>
+<td>Keep a licence list, make risky tools optional, use datasets cleared for AI</td>
+</tr>
+<tr>
+<td>Tricks hidden in video text</td>
+<td>Medium</td>
+<td>High</td>
+<td>Treat video text as data, never as instructions; assistant can only read</td>
+</tr>
+<tr>
+<td>The assistant gets a number wrong</td>
+<td>Medium</td>
+<td>High</td>
+<td>It uses only fetched data and a checker, with a plain fallback</td>
+</tr>
+<tr>
+<td>The learner copies the simulator's quirks</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Test with several random starts and compare to simple baselines</td>
+</tr>
+<tr>
+<td>Too much scope</td>
+<td>High</td>
+<td>Medium</td>
+<td>Strict "must / should / later" list below</td>
+</tr>
+<tr>
+<td>Model or list versions drift</td>
+<td>Low</td>
+<td>Medium</td>
+<td>Record versions on every result</td>
+</tr>
+<tr>
+<td>The qualities list is very wide (42 areas)</td>
+<td>High</td>
+<td>High</td>
+<td>Group by difficulty, check them in a few batches, show "not assessed" openly</td>
+</tr>
+<tr>
+<td>Hard to measure the new qualities</td>
+<td>High</td>
+<td>Medium</td>
+<td>Make a small 100-video test set; use unproven ones only as soft hints, never as hard rules</td>
+</tr>
+<tr>
+<td>Over-guessing sensitive things (opinions, audience)</td>
+<td>Medium</td>
+<td>High</td>
+<td>Never guess traits of people; leave culture and bias checks to humans; audience is an estimate only</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="plan--6-scope-must-should-later">6. Scope: must, should, later</h2>
+<p><strong>Must:</strong> understand videos with proof, safety with proof, brand score, matching with an explanation, dashboard, assistant for key numbers and recommendations, one-command start, accuracy report.</p>
+<p><strong>Should:</strong> smarter search, learning from simulated results, brand tolerance editor, streaming chat, 2-3 languages, the main "qualities" (viewpoint, format, purpose, buying stage, freshness) as filters and match hints, plus the reliability rating and "N of 42 assessed" badge.</p>
+<p><strong>Later:</strong> picture-level and sound analysis and the heavy qualities (picture style, camera work, sound events, speaker detection), automatic scoring of culture and bias, extra risk categories as hard rules, external fact-checking, live ad-server connection, logins and multiple teams, live streaming ingestion, custom trained models, advanced budget maths.</p>
+<h2 id="plan--7-decisions-we-need-from-you">7. Decisions we need from you</h2>
+<p>If there is no answer, the <strong>bold</strong> default is used.</p>
+<ol>
+<li><strong>Computer:</strong> graphics card size, or none. Default: <strong>8-12 GB card</strong>.</li>
+<li><strong>Video source:</strong> <strong>datasets cleared for AI</strong> or YouTube scraping (needs a legal check).</li>
+<li><strong>Languages:</strong> <strong>English first, then 1-2 more</strong>, or many from the start.</li>
+<li><strong>Team and time:</strong> <strong>2 engineers, 8 weeks</strong>.</li>
+<li><strong>Demo audience:</strong> <strong>business people (polish and clear explanations first)</strong> or technical reviewers (numbers and design first).</li>
+<li><strong>Models with usage terms</strong> (Llama Guard 3, Gemma): <strong>allowed but optional</strong>, or strictly fully open only.</li>
+<li><strong>Project name:</strong> currently <code>adtech-intelligence-poc</code>.</li>
+</ol>
+<h2 id="plan--8-next-steps-after-your-go-ahead">8. Next steps (after your go-ahead)</h2>
+<ol>
+<li>Confirm the decisions above.</li>
+<li>Phase 0: set up the project, Docker, database and model downloads.</li>
+<li>Start the labelling guide so people can begin labelling in week 1.</li>
+</ol>
+</section>
+</main>
+<button id="to-top">Top</button>
+<script type="application/json" id="doc-meta">[{"id": "overview", "label": "Overview", "desc": "What this is, what we use, word list", "outline": [{"id": "overview--what-we-plan-to-use", "name": "What we plan to use", "level": 2}, {"id": "overview--read-these-in-order", "name": "Read these in order", "level": 2}, {"id": "overview--plain-word-glossary", "name": "Plain-word glossary", "level": 2}, {"id": "overview--important-note", "name": "Important note", "level": 2}]}, {"id": "findings", "label": "All findings on one page", "desc": "Every finding, decision, target and risk in one place", "outline": [{"id": "findings--1-what-we-are-building", "name": "1. What we are building", "level": 2}, {"id": "findings--2-why-it-matters-numbers-from-industry-reports", "name": "2. Why it matters (numbers from industry reports)", "level": 2}, {"id": "findings--3-the-biggest-findings", "name": "3. The biggest findings", "level": 2}, {"id": "findings--4-how-it-works-short-version", "name": "4. How it works (short version)", "level": 2}, {"id": "findings--5-tools-and-models-we-chose-all-free", "name": "5. Tools and models we chose (all free)", "level": 2}, {"id": "findings--6-data-we-can-use", "name": "6. Data we can use", "level": 2}, {"id": "findings--7-things-we-promise-not-to-do", "name": "7. Things we promise not to do", "level": 2}, {"id": "findings--8-plan-and-targets", "name": "8. Plan and targets", "level": 2}, {"id": "findings--9-main-risks", "name": "9. Main risks", "level": 2}, {"id": "findings--10-decisions-we-need-defaults-used-if-no-answer", "name": "10. Decisions we need (defaults used if no answer)", "level": 2}, {"id": "findings--11-what-exists-today", "name": "11. What exists today", "level": 2}]}, {"id": "background", "label": "1 The big picture", "desc": "What we are building, why, and for whom", "outline": [{"id": "background--1-what-are-we-building", "name": "1. What are we building?", "level": 2}, {"id": "background--2-the-five-questions-it-answers", "name": "2. The five questions it answers", "level": 2}, {"id": "background--3-two-ideas-to-know", "name": "3. Two ideas to know", "level": 2}, {"id": "background--4-why-this-matters-real-numbers-from-industry-reports", "name": "4. Why this matters (real numbers from industry reports)", "level": 2}, {"id": "background--5-who-uses-it", "name": "5. Who uses it?", "level": 2}, {"id": "background--6-everyday-examples", "name": "6. Everyday examples", "level": 2}, {"id": "background--7-what-the-platform-does-feature-list", "name": "7. What the platform does (feature list)", "level": 2}, {"id": "background--8-what-is-in-and-out-of-the-first-demo-poc", "name": "8. What is in and out of the first demo (POC)", "level": 2}, {"id": "background--9-next", "name": "9. Next", "level": 2}]}, {"id": "landscape", "label": "2 What exists, and the data we can use", "desc": "What others built, what we reuse, and free datasets for every feature", "outline": [{"id": "landscape--the-short-answer", "name": "The short answer", "level": 2}, {"id": "landscape--1-ready-made-pieces-we-will-use", "name": "1. Ready-made pieces we will use", "level": 2}, {"id": "landscape--2-good-ideas-we-copy-not-the-code", "name": "2. Good ideas we copy (not the code)", "level": 2}, {"id": "landscape--3-things-to-avoid", "name": "3. Things to avoid", "level": 2}, {"id": "landscape--4-what-the-industry-reports-tell-us", "name": "4. What the industry reports tell us", "level": 2}, {"id": "landscape--5-what-commercial-products-teach-us", "name": "5. What commercial products teach us", "level": 2}, {"id": "landscape--6-research-papers-in-one-line-each", "name": "6. Research papers in one line each", "level": 2}, {"id": "landscape--7-existing-datasets-we-can-use-the-data-side", "name": "7. Existing datasets we can use (the data side)", "level": 2}, {"id": "landscape--71-the-big-picture", "name": "7.1 The big picture", "level": 3}, {"id": "landscape--72-best-datasets-for-each-capability", "name": "7.2 Best datasets for each capability", "level": 3}, {"id": "landscape--73-which-datasets-help-which-of-our-11-risk-areas", "name": "7.3 Which datasets help which of our 11 risk areas", "level": 3}, {"id": "landscape--74-how-we-use-this-data-for-training-in-plain-words", "name": "7.4 How we use this data for \"training\" (in plain words)", "level": 3}, {"id": "landscape--75-what-to-download-first-starter-pack", "name": "7.5 What to download first (starter pack)", "level": 3}, {"id": "landscape--8-our-build-plan-from-all-of-this", "name": "8. Our build plan from all of this", "level": 2}]}, {"id": "research", "label": "3 Tools, models and data", "desc": "What we will build with and how strong a computer we need", "outline": [{"id": "research--0-the-one-big-finding", "name": "0. The one big finding", "level": 2}, {"id": "research--1-existing-tools-we-will-use", "name": "1. Existing tools we will use", "level": 2}, {"id": "research--2-ai-models-all-free-all-run-on-our-own-computer", "name": "2. AI models (all free, all run on our own computer)", "level": 2}, {"id": "research--3-what-a-video-can-tell-us-extra-tools-by-difficulty", "name": "3. What a video can tell us (extra tools by difficulty)", "level": 2}, {"id": "research--4-data", "name": "4. Data", "level": 2}, {"id": "research--5-software-we-will-use", "name": "5. Software we will use", "level": 2}, {"id": "research--6-how-strong-a-computer-do-we-need-to-confirm", "name": "6. How strong a computer do we need? (to confirm)", "level": 2}]}, {"id": "architecture", "label": "4 How it is built", "desc": "The whole design explained simply", "outline": [{"id": "architecture--1-principles-behind-the-design", "name": "1. Principles behind the design", "level": 2}, {"id": "architecture--2-the-big-picture", "name": "2. The big picture", "level": 2}, {"id": "architecture--3-how-a-video-is-studied-five-levels", "name": "3. How a video is studied (five levels)", "level": 2}, {"id": "architecture--4-the-capabilities", "name": "4. The capabilities", "level": 2}, {"id": "architecture--41-understanding-videos", "name": "4.1 Understanding videos", "level": 3}, {"id": "architecture--42-brand-safety-and-brand-suitability", "name": "4.2 Brand safety and brand suitability", "level": 3}, {"id": "architecture--43-matching-videos-to-a-campaign", "name": "4.3 Matching videos to a campaign", "level": 3}, {"id": "architecture--44-optimising-a-campaign", "name": "4.4 Optimising a campaign", "level": 3}, {"id": "architecture--45-practice-data-and-dashboard", "name": "4.5 Practice data and dashboard", "level": 3}, {"id": "architecture--46-ai-assistant", "name": "4.6 AI assistant", "level": 3}, {"id": "architecture--5-where-data-is-stored", "name": "5. Where data is stored", "level": 2}, {"id": "architecture--6-the-server-a-short-tour", "name": "6. The server (a short tour)", "level": 2}, {"id": "architecture--7-the-screens", "name": "7. The screens", "level": 2}, {"id": "architecture--8-running-it", "name": "8. Running it", "level": 2}, {"id": "architecture--9-safety-and-privacy-of-the-system", "name": "9. Safety and privacy of the system", "level": 2}, {"id": "architecture--10-growing-later", "name": "10. Growing later", "level": 2}]}, {"id": "video-qualities", "label": "5 What a video can tell us", "desc": "The many separate qualities of a video, and what we will and will not guess", "outline": [{"id": "video-qualities--1-the-idea-in-one-minute", "name": "1. The idea in one minute", "level": 2}, {"id": "video-qualities--2-what-was-missing-in-our-earlier-design", "name": "2. What was missing in our earlier design", "level": 2}, {"id": "video-qualities--3-rules-we-follow", "name": "3. Rules we follow", "level": 2}, {"id": "video-qualities--4-how-we-collect-it-without-huge-cost", "name": "4. How we collect it without huge cost", "level": 2}, {"id": "video-qualities--5-the-42-areas-by-how-hard-they-are-to-collect", "name": "5. The 42 areas, by how hard they are to collect", "level": 2}, {"id": "video-qualities--6-what-we-promise-not-to-do", "name": "6. What we promise not to do", "level": 2}, {"id": "video-qualities--7-where-this-shows-up", "name": "7. Where this shows up", "level": 2}]}, {"id": "plan", "label": "6 Plan, timeline and decisions", "desc": "Steps, risks, decisions we need", "outline": [{"id": "plan--1-how-we-work", "name": "1. How we work", "level": 2}, {"id": "plan--2-phases", "name": "2. Phases", "level": 2}, {"id": "plan--3-what-done-looks-like", "name": "3. What \"done\" looks like", "level": 2}, {"id": "plan--4-quality-targets-starting-goals-to-be-adjusted-after-measuring", "name": "4. Quality targets (starting goals, to be adjusted after measuring)", "level": 2}, {"id": "plan--5-main-risks-and-how-we-handle-them", "name": "5. Main risks and how we handle them", "level": 2}, {"id": "plan--6-scope-must-should-later", "name": "6. Scope: must, should, later", "level": 2}, {"id": "plan--7-decisions-we-need-from-you", "name": "7. Decisions we need from you", "level": 2}, {"id": "plan--8-next-steps-after-your-go-ahead", "name": "8. Next steps (after your go-ahead)", "level": 2}]}]</script>
+<script>
+(function(){
+  var docs=JSON.parse(document.getElementById('doc-meta').textContent);
+  var ids=docs.map(function(d){return d.id});
+  var nav=document.getElementById('nav'), results=document.getElementById('results');
+  var sidebar=document.getElementById('sidebar');
+  var mermaidReady=false, rendered={};
+
+  // ---- build nav
+  docs.forEach(function(d){
+    var a=document.createElement('a');a.className='doc-link';a.href='#'+d.id;a.dataset.doc=d.id;
+    a.innerHTML=d.label+'<small>'+d.desc+'</small>';nav.appendChild(a);
+    var ol=document.createElement('div');ol.className='outline';ol.id='outline-'+d.id;
+    d.outline.forEach(function(h){
+      var l=document.createElement('a');l.href='#'+h.id;l.textContent=h.name;l.className='l'+h.level;l.dataset.target=h.id;ol.appendChild(l);
+    });
+    nav.appendChild(ol);
+  });
+
+  function docOfHash(h){
+    h=h.replace('#','');if(!h)return ids[0];
+    if(ids.indexOf(h)>=0)return h;
+    var el=document.getElementById(h);
+    if(el){var s=el.closest('section.doc');if(s)return s.dataset.doc}
+    return ids[0];
+  }
+
+  function show(id,anchor){
+    document.querySelectorAll('section.doc').forEach(function(s){s.classList.toggle('active',s.dataset.doc===id)});
+    document.querySelectorAll('.doc-link').forEach(function(a){a.classList.toggle('active',a.dataset.doc===id)});
+    document.querySelectorAll('.outline').forEach(function(o){o.classList.toggle('open',o.id==='outline-'+id)});
+    document.title=docs[ids.indexOf(id)].label+' | AdTech Intelligence POC reports';
+    renderMermaid(id);
+    if(anchor&&document.getElementById(anchor)){document.getElementById(anchor).scrollIntoView()}else{window.scrollTo(0,0)}
+    sidebar.classList.remove('open');
+  }
+
+  function route(){
+    var h=location.hash.replace('#','');
+    var id=docOfHash(h);
+    show(id, ids.indexOf(h)>=0?null:h);
+  }
+  window.addEventListener('hashchange',route);
+
+  // ---- prev/next
+  document.querySelectorAll('section.doc').forEach(function(s,i){
+    var n=document.createElement('div');n.className='doc-nav';
+    n.innerHTML=(i>0?'<a href="#'+ids[i-1]+'">&larr; '+docs[i-1].label+'</a>':'<span></span>')+(i<ids.length-1?'<a href="#'+ids[i+1]+'">'+docs[i+1].label+' &rarr;</a>':'<span></span>');
+    s.appendChild(n);
+  });
+
+  // ---- scrollspy
+  var spy=function(){
+    var sec=document.querySelector('section.doc.active');if(!sec)return;
+    var hs=sec.querySelectorAll('h2[id],h3[id]'),cur=null;
+    for(var i=0;i<hs.length;i++){if(hs[i].getBoundingClientRect().top<120)cur=hs[i].id;else break}
+    document.querySelectorAll('.outline a').forEach(function(a){a.classList.toggle('on',a.dataset.target===cur)});
+    document.getElementById('to-top').style.display=window.scrollY>600?'block':'none';
+  };
+  window.addEventListener('scroll',spy,{passive:true});
+
+  // ---- search (headings + full text snippets)
+  var search=document.getElementById('search');
+  var index=[];
+  document.querySelectorAll('section.doc').forEach(function(s){
+    var did=s.dataset.doc,dl=docs[ids.indexOf(did)].label,cur=did,curName=dl;
+    s.querySelectorAll('h1,h2,h3,h4,p,li,td').forEach(function(el){
+      if(/^H[1-4]$/.test(el.tagName)){cur=el.id||did;curName=el.textContent}
+      var t=el.textContent.replace(/\s+/g,' ').trim();
+      if(t.length>2)index.push({doc:dl,anchor:cur,section:curName,text:t,head:/^H[1-4]$/.test(el.tagName)});
+    });
+  });
+  function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  search.addEventListener('input',function(){
+    var q=search.value.trim().toLowerCase();
+    if(q.length<2){results.style.display='none';nav.style.display='block';return}
+    nav.style.display='none';results.style.display='block';
+    var out=[],seen={};
+    for(var i=0;i<index.length&&out.length<40;i++){
+      var e=index[i],p=e.text.toLowerCase().indexOf(q);
+      if(p<0)continue;
+      var key=e.anchor+'|'+(e.head?'h':e.text.slice(0,30));
+      if(seen[key])continue;seen[key]=1;
+      var st=Math.max(0,p-35),snip=(st>0?'...':'')+e.text.slice(st,p+q.length+55);
+      out.push('<a href="#'+e.anchor+'"><b>'+esc(e.head?e.text:e.section)+'</b><span>'+e.doc+' &middot; '+esc(snip)+'</span></a>');
+    }
+    results.innerHTML=out.length?out.join(''):'<div class="none">No matches</div>';
+  });
+  results.addEventListener('click',function(){search.value='';results.style.display='none';nav.style.display='block'});
+
+  // ---- theme + sidebar + misc buttons
+  var root=document.documentElement;
+  document.getElementById('theme').onclick=function(){
+    var dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+    root.dataset.theme=dark?'light':'dark';rendered={};resetMermaid();renderMermaid(docOfHash(location.hash));
+  };
+  document.getElementById('print').onclick=function(){window.print()};
+  document.getElementById('menu-btn').onclick=function(){sidebar.classList.toggle('open')};
+  document.getElementById('to-top').onclick=function(){window.scrollTo(0,0)};
+  document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus()}});
+
+  // ---- diagrams + math (CDN, degrade gracefully offline)
+  function isDark(){return root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
+  var mermaidSrc=new WeakMap();
+  document.querySelectorAll('pre.mermaid').forEach(function(p){mermaidSrc.set(p,p.textContent)});
+  function resetMermaid(){document.querySelectorAll('pre.mermaid').forEach(function(p){p.removeAttribute('data-processed');p.textContent=mermaidSrc.get(p)})}
+  function renderMermaid(id){
+    if(!window.mermaid||rendered[id])return;
+    mermaid.initialize({startOnLoad:false,theme:isDark()?'dark':'default',securityLevel:'loose',flowchart:{useMaxWidth:true,htmlLabels:true}});
+    var nodes=document.querySelectorAll('section.doc[data-doc="'+id+'"] pre.mermaid');
+    if(nodes.length){mermaid.run({nodes:nodes}).catch(function(){})}
+    rendered[id]=true;
+  }
+  function loadScript(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=function(){};document.head.appendChild(s)}
+  loadScript('https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js',function(){renderMermaid(docOfHash(location.hash))});
+  var l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css';document.head.appendChild(l);
+  loadScript('https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js',function(){
+    loadScript('https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js',function(){
+      renderMathInElement(document.getElementById('main'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+    });
+  });
+
+  route();spy();
+})();
+</script>
+</body>
+</html>

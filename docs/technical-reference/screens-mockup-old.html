@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdTech Intelligence Platform - UI Screen Mockups</title>
+<style>
+:root{
+  --bg:#f5f6f8; --panel:#ffffff; --panel2:#fafbfc; --line:#e2e5ea; --text:#1a1f29; --muted:#667085; --faint:#98a2b3;
+  --accent:#3558d6; --accent-soft:#e8edff; --accent-text:#ffffff;
+  --ok:#17935f; --ok-soft:#e4f6ee; --warn:#c77d00; --warn-soft:#fff3d9; --bad:#cf3f36; --bad-soft:#fde8e6; --info:#2f6fb3; --info-soft:#e5f0fb;
+  --r0:#eef0f3; --r1:#cfeadb; --r2:#ffe2a0; --r3:#ffb59c; --r4:#e5645a;
+  --c1:#3558d6; --c2:#17935f; --c3:#c77d00; --c4:#98a2b3;
+  --radius:8px;
+  font-family: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-size:13px; color:var(--text);
+}
+body.dark{
+  --bg:#14171c; --panel:#1c2027; --panel2:#20252d; --line:#2f353f; --text:#e6e9ee; --muted:#9aa3b2; --faint:#6b7483;
+  --accent:#7a93ff; --accent-soft:#252d4d; --accent-text:#10131a;
+  --ok:#3ecb92; --ok-soft:#173226; --warn:#f0b24a; --warn-soft:#3a2d12; --bad:#ff7a70; --bad-soft:#3b1d1b; --info:#6fb0f0; --info-soft:#18283a;
+  --r0:#2a2f38; --r1:#1f4a37; --r2:#5c4a16; --r3:#6b3a2c; --r4:#a63d35;
+  --c1:#7a93ff; --c2:#3ecb92; --c3:#f0b24a; --c4:#6b7483;
+}
+*{box-sizing:border-box} html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text)}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:224px 1fr auto;height:100vh}
+/* sidebar */
+.sidebar{background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:14px 10px}
+.brandmark{display:flex;gap:8px;align-items:center;padding:4px 8px 14px;font-weight:600;font-size:14px}
+.logo{width:26px;height:26px;border-radius:6px;background:var(--accent);color:var(--accent-text);display:grid;place-items:center;font-weight:700;font-size:13px}
+.navgroup{margin:10px 0 2px;padding:0 10px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.nav a{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-radius:6px;color:var(--muted);text-decoration:none;cursor:pointer}
+.nav a:hover{background:var(--panel2);color:var(--text)}
+.nav a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nav .fid{font-size:10px;color:var(--faint)}
+/* main */
+.main{display:flex;flex-direction:column;min-width:0;height:100vh}
+.topbar{display:flex;gap:10px;align-items:center;padding:9px 18px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.crumb{font-weight:600;font-size:14px;margin-right:auto}
+.ctl{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:12px}
+select,input[type=text],input[type=search],textarea{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+.content{flex:1;overflow:auto;padding:18px 22px 40px}
+.screen{display:none;max-width:1280px}
+.screen.active{display:block}
+h1{font-size:20px;margin:0 0 4px} h2{font-size:14px;margin:0 0 10px} h3{font-size:12.5px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 14px}
+.howto{border:1px dashed var(--line);background:var(--panel2);border-radius:var(--radius);padding:10px 14px;margin:0 0 16px}
+.howto b{font-size:12px}
+.howto ol{margin:6px 0 0;padding-left:20px;color:var(--muted)} .howto li{margin:2px 0}
+body.noguide .howto{display:none}
+.grid{display:grid;gap:14px} .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.g21{grid-template-columns:2fr 1fr} .g12{grid-template-columns:1fr 2fr} .g32{grid-template-columns:3fr 2fr}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.card.flat{background:var(--panel2)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.muted{color:var(--muted)} .faint{color:var(--faint)} .small{font-size:11.5px} .mono{font-family:ui-monospace,Consolas,monospace;font-size:11.5px}
+.kpi .v{font-size:21px;font-weight:600;margin-top:2px} .kpi .l{color:var(--muted);font-size:11.5px} .kpi .d{font-size:11px;margin-top:2px}
+.up{color:var(--ok)} .down{color:var(--bad)}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);white-space:nowrap}
+.badge.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent} .badge.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.badge.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent} .badge.info{background:var(--info-soft);color:var(--info);border-color:transparent}
+.badge.acc{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.syn{background:var(--warn-soft);color:var(--warn);border:1px solid transparent;font-weight:600}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:6px 12px}
+.btn:hover{background:var(--panel2)} .btn.pri{background:var(--accent);color:var(--accent-text);border-color:var(--accent)} .btn.pri:hover{filter:brightness(1.07)}
+.btn.sm{padding:3px 9px;font-size:12px} .btn.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent} .btn.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--panel);padding:4px 10px;border-right:1px solid var(--line);font-size:12px}
+.seg button:last-child{border-right:0} .seg button.on{background:var(--accent);color:var(--accent-text)}
+table{width:100%;border-collapse:collapse} th{font-size:11px;text-align:left;color:var(--muted);font-weight:500;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle} tr.click{cursor:pointer} tr.click:hover td{background:var(--panel2)}
+tr.sel td{background:var(--accent-soft)}
+.alert{display:flex;gap:10px;align-items:center;border:1px solid transparent;border-radius:var(--radius);padding:10px 14px;margin-bottom:14px}
+.alert.warn{background:var(--warn-soft);color:var(--text);border-color:var(--warn)} .alert.info{background:var(--info-soft);border-color:var(--info)}
+.bar{height:8px;background:var(--r0);border-radius:4px;overflow:hidden;display:flex} .bar i{display:block;height:100%}
+.hb{display:grid;grid-template-columns:150px 1fr 56px;gap:8px;align-items:center;margin:6px 0;font-size:12px}
+.chip{display:inline-block;padding:2px 9px;border:1px solid var(--line);border-radius:999px;margin:2px 4px 2px 0;font-size:12px;cursor:pointer;background:var(--panel)}
+.chip.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.chip.avoid.on{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
+.chip.embrace.on{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+.r0{background:var(--r0)} .r1{background:var(--r1)} .r2{background:var(--r2)} .r3{background:var(--r3)} .r4{background:var(--r4);color:#fff}
+.heat{display:grid;grid-template-columns:200px repeat(4,1fr) 70px;gap:3px;align-items:center;font-size:11.5px}
+.heat .c{height:20px;border-radius:3px;background:var(--r0);display:grid;place-items:center;font-size:10px}
+.heat .c.cur{outline:2px solid var(--text);outline-offset:-2px;font-weight:700}
+.heat .tol{border-left:3px solid var(--accent)}
+.timeline{display:flex;gap:2px;height:34px;margin:6px 0}
+.timeline .s{flex:1;border-radius:3px;cursor:pointer;position:relative;border:2px solid transparent}
+.timeline .s.sel{border-color:var(--text)}
+.thumb{width:54px;height:32px;border-radius:4px;background:var(--r0);display:grid;place-items:center;font-size:10px;color:var(--faint);flex:none}
+.stages{display:flex;gap:4px;flex-wrap:wrap}
+.stage{padding:3px 8px;border-radius:5px;background:var(--r0);font-size:11px;color:var(--muted)}
+.stage.done{background:var(--ok-soft);color:var(--ok)} .stage.run{background:var(--info-soft);color:var(--info);font-weight:600}
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;color:var(--muted);background:var(--panel2)}
+.step{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);cursor:pointer}
+.step:hover{border-color:var(--accent)} .step .n{width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-text);display:grid;place-items:center;font-weight:700;flex:none;font-size:12px}
+.stepper{display:flex;gap:8px;margin-bottom:12px} .stepper div{flex:1;padding:8px 10px;border-radius:6px;background:var(--r0);color:var(--muted);text-align:center;cursor:pointer}
+.stepper div.on{background:var(--accent);color:var(--accent-text);font-weight:600}
+.pane{display:none} .pane.on{display:block}
+label.f{display:block;margin:10px 0 3px;font-size:11.5px;color:var(--muted)} label.f+input,label.f+select,label.f+textarea{width:100%}
+textarea{width:100%;min-height:76px;resize:vertical}
+svg text{fill:var(--muted);font-size:10px} svg .ax{stroke:var(--line)} 
+.legend{display:flex;gap:12px;font-size:11.5px;color:var(--muted);margin:4px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.wf{display:flex;gap:2px;height:14px;align-items:center}
+.wf i{height:10px;border-radius:2px;display:block}
+/* copilot */
+.copilot{width:0;overflow:hidden;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;transition:width .2s}
+.copilot.open{width:380px}
+.cp-head{padding:12px 14px;border-bottom:1px solid var(--line);min-width:380px}
+.cp-body{flex:1;overflow:auto;padding:12px 14px;min-width:380px}
+.cp-foot{padding:10px 14px;border-top:1px solid var(--line);min-width:380px}
+.msg{margin:0 0 12px} .msg.u{text-align:right} .msg.u span{display:inline-block;background:var(--accent);color:var(--accent-text);padding:7px 11px;border-radius:12px 12px 2px 12px;max-width:90%;text-align:left}
+.msg.a .bubble{background:var(--panel2);border:1px solid var(--line);padding:10px 12px;border-radius:12px 12px 12px 2px}
+.trace{font-size:11px;color:var(--muted);margin:0 0 6px} .trace div{margin:2px 0} .trace .ok{color:var(--ok)}
+details{margin-top:8px} summary{cursor:pointer;color:var(--muted);font-size:11.5px}
+pre{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px;overflow:auto;font-size:11px;margin:6px 0 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:50} .modal.on{display:grid}
+.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;width:min(640px,92vw);max-height:84vh;overflow:auto}
+@media (max-width:1100px){.g4{grid-template-columns:1fr 1fr}.g21,.g12,.g32,.g3,.g2{grid-template-columns:1fr}.app{grid-template-columns:70px 1fr auto}.sidebar .t,.navgroup,.brandmark span,.fid{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brandmark"><div class="logo">A</div><span>AdTech Intelligence</span></div>
+  <nav class="nav" id="nav">
+    <div class="navgroup">Overview</div>
+    <a data-go="start"><span class="t">Start here</span></a>
+    <a data-go="hub"><span class="t">Control hub</span><span class="fid">G1</span></a>
+    <div class="navgroup">Supply: video intelligence</div>
+    <a data-go="ingest"><span class="t">Ingest &amp; pipeline</span><span class="fid">A</span></a>
+    <a data-go="catalog"><span class="t">Video catalog</span><span class="fid">A5</span></a>
+    <a data-go="inspector"><span class="t">Video inspector</span><span class="fid">B, C3</span></a>
+    <div class="navgroup">Policy: brand safety</div>
+    <a data-go="brand"><span class="t">Brand DNA studio</span><span class="fid">C4-C6</span></a>
+    <a data-go="review"><span class="t">Review queue</span><span class="fid">C7</span></a>
+    <div class="navgroup">Demand: campaigns</div>
+    <a data-go="campaigns"><span class="t">Campaigns</span><span class="fid">D1</span></a>
+    <a data-go="newcamp"><span class="t">New campaign</span><span class="fid">D1-D3</span></a>
+    <a data-go="workspace"><span class="t">Optimization workspace</span><span class="fid">E1-E5</span></a>
+    <div class="navgroup">Measure</div>
+    <a data-go="uplift"><span class="t">Uplift lab</span><span class="fid">F1-F3</span></a>
+    <a data-go="perf"><span class="t">Performance explorer</span><span class="fid">G2</span></a>
+    <div class="navgroup">Trust</div>
+    <a data-go="gov"><span class="t">Governance &amp; models</span><span class="fid">I1-I3</span></a>
+  </nav>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div class="crumb" id="crumb">Start here</div>
+    <span class="badge syn" title="All campaign KPIs come from the seeded simulator">Simulated data</span>
+    <div class="ctl">Brand profile <select id="brandSel"><option>RunFast Athletics</option></select></div>
+    <div class="ctl">Campaign <select><option>Marathon Season Q4</option><option>Trail Sock Launch</option><option>Holiday Fuel Bars</option></select></div>
+    <div class="ctl"><label><input type="checkbox" id="guideChk" checked> Show how-to guides</label></div>
+    <button class="btn sm" id="themeBtn">Dark / light</button>
+    <button class="btn sm pri" id="cpBtn">AI Copilot</button>
+  </header>
+
+  <div class="content" id="content">
+
+<!-- ================= START ================= -->
+<section class="screen" id="screen-start">
+  <h1>AI-Powered AdTech Intelligence &amp; Campaign Optimization Platform</h1>
+  <p class="sub">Screen-by-screen visual guide. This file is a clickable mockup of the planned React app (not the real frontend). Everything on screen uses illustrative mock data; the Brand DNA sliders, catalog, review queue and campaign ranking are wired together so you can see how the pieces connect.</p>
+  <div class="howto"><b>How to use this mockup</b><ol><li>Follow the 7-step journey below, or use the left menu to jump anywhere.</li><li>Open the <b>AI Copilot</b> (top right) from any screen; it knows which campaign you are viewing.</li><li>Try changing a tolerance in <b>Brand DNA studio</b>, then revisit the catalog and workspace to see verdicts and rankings change.</li></ol></div>
+  <h2>The 7-step user journey</h2>
+  <div class="grid g4" id="journey"></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h2>Who uses which screen</h2>
+      <table><tr><th>Persona</th><th>Primary screens</th><th>Goal</th></tr>
+      <tr><td>Brand safety lead</td><td>Brand DNA studio, Review queue, Video inspector</td><td>Protect brand without over-blocking</td></tr>
+      <tr><td>Media planner</td><td>New campaign, Optimization workspace, Copilot</td><td>Brief to ranked, safe placements fast</td></tr>
+      <tr><td>AdOps analyst</td><td>Control hub, Performance explorer, Uplift lab</td><td>Diagnose drops, prove lift</td></tr>
+      <tr><td>Data / ML engineer</td><td>Ingest &amp; pipeline, Governance &amp; models</td><td>Keep enrichment healthy and measurable</td></tr></table></div>
+    <div class="card"><h2>Screen map and feature coverage</h2>
+      <table><tr><th>Screen</th><th>Features</th></tr>
+      <tr><td>Control hub</td><td>G1, G2, anomaly alerts</td></tr>
+      <tr><td>Ingest &amp; pipeline</td><td>A1-A4, live L0-L4 progress</td></tr>
+      <tr><td>Video catalog / inspector</td><td>A5, B1-B6, C1-C3, G3</td></tr>
+      <tr><td>Brand DNA studio / Review queue</td><td>C4-C7, G4</td></tr>
+      <tr><td>Campaigns / New campaign</td><td>D1-D4</td></tr>
+      <tr><td>Optimization workspace</td><td>E1-E5, D2, D4</td></tr>
+      <tr><td>Uplift lab / Performance explorer</td><td>F1-F3, G2</td></tr>
+      <tr><td>AI Copilot drawer</td><td>H1-H5</td></tr>
+      <tr><td>Governance &amp; models</td><td>I1-I3</td></tr></table></div>
+  </div>
+</section>
+
+<!-- ================= HUB ================= -->
+<section class="screen" id="screen-hub">
+  <div class="spread"><div><h1>Control hub</h1><p class="sub">Campaign health, brand safety and optimization lift in one view.</p></div>
+    <div class="row"><div class="seg" id="rangeSeg"><button>7d</button><button class="on">30d</button><button>90d</button></div><select><option>All channels</option><option>YouTube-style</option><option>CTV</option></select></div></div>
+  <div class="howto"><b>How to use</b><ol><li>Scan the KPI strip, then check the anomaly banner for anything unusual.</li><li>Click <b>Ask Copilot why</b> to get a grounded explanation.</li><li>Use the charts to see where AI-optimized placements beat the keyword baseline.</li></ol></div>
+  <div class="alert warn"><b>Anomaly</b><span>CTR in <b>Tech News</b> fell to 2.12% on Nov 18, versus a 7-day mean of 2.84% (z = -2.3).</span><span style="margin-left:auto" class="row"><button class="btn sm" data-ask="drop">Ask Copilot why</button><button class="btn sm" data-go="perf">Open in explorer</button></span></div>
+  <div class="grid g4" id="kpis"></div>
+  <div class="grid g21" style="margin-top:14px">
+    <div class="card"><h2>CTR by day: AI-optimized vs keyword baseline</h2><div class="legend"><span><i style="background:var(--c1)"></i>AI contextual + bandit</span><span><i style="background:var(--c4)"></i>Keyword / category baseline</span></div><div id="hubChart"></div></div>
+    <div class="card"><h2>Brand suitability of delivered impressions</h2><div id="hubSuit"></div><div class="small muted" style="margin-top:8px">Blocked placements are excluded before delivery, so the blocked share shows inventory the engine refused.</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h2>CTR by IAB category</h2><div id="hubCat"></div></div>
+    <div class="card"><h2>Active campaigns</h2><table id="hubCamps"></table></div>
+  </div>
+</section>
+
+<!-- ================= INGEST ================= -->
+<section class="screen" id="screen-ingest">
+  <h1>Ingest &amp; pipeline monitor</h1><p class="sub">Bring videos in and watch the granular L0 to L4 enrichment run stage by stage.</p>
+  <div class="howto"><b>How to use</b><ol><li>Choose a source (dataset batch, JSON/CSV upload, or a single URL) and press <b>Start ingest</b>.</li><li>Watch each video move through the seven stages; this stream is live (server-sent events) in the real app.</li><li>Click a finished video to open it in the inspector.</li></ol></div>
+  <div class="grid g12">
+    <div class="card"><h2>New ingest</h2>
+      <div class="drop">Drop CSV / JSON / Parquet here<br><span class="small">or choose a dataset batch below</span></div>
+      <label class="f">Source</label><select><option>Rights-cleared dataset batch (500 videos)</option><option>Upload file</option><option>Single video URL (demo only)</option></select>
+      <label class="f">Transcript strategy</label><select><option>Captions first, then local speech-to-text fallback</option><option>Captions only</option></select>
+      <label class="f">Hardware profile</label><select><option>standard-gpu (default)</option><option>lightweight-cpu</option><option>deep-multimodal-gpu</option></select>
+      <div style="margin-top:12px" class="row"><button class="btn pri" id="ingestRun">Start ingest</button><span class="small muted">Unchanged videos are skipped by content hash</span></div></div>
+    <div class="card"><div class="spread"><h2>Live pipeline</h2><span class="badge info" id="ingestState">Idle</span></div>
+      <div class="grid g4" style="margin-bottom:10px">
+        <div class="card flat kpi"><div class="l">Queue depth</div><div class="v" id="qd">0</div></div>
+        <div class="card flat kpi"><div class="l">Throughput</div><div class="v">42/min</div></div>
+        <div class="card flat kpi"><div class="l">LLM judge used on</div><div class="v">6.8%</div><div class="d muted">of segments (funnel)</div></div>
+        <div class="card flat kpi"><div class="l">Cache hits</div><div class="v">31%</div></div></div>
+      <table id="jobTable"></table></div>
+  </div>
+</section>
+
+<!-- ================= CATALOG ================= -->
+<section class="screen" id="screen-catalog">
+  <h1>Video catalog</h1><p class="sub">Searchable inventory with enrichment, safety and live brand verdicts for the selected profile.</p>
+  <div class="howto"><b>How to use</b><ol><li>Search or filter by verdict; verdicts reflect the Brand DNA profile currently selected.</li><li>Tick <b>Rescued from keyword filter</b> to see good videos a legacy blocklist would have wrongly blocked.</li><li>Click a row to open the full timeline in the inspector.</li></ol></div>
+  <div class="card">
+    <div class="row" style="margin-bottom:10px"><input type="search" id="catQ" placeholder="Search title or channel" style="min-width:240px">
+      <select id="catV"><option value="">All verdicts</option><option>Suitable</option><option>Review</option><option>Blocked</option></select>
+      <label class="row small"><input type="checkbox" id="catR"> Rescued from keyword filter</label><span class="muted small" id="catCount" style="margin-left:auto"></span></div>
+    <table id="catTable"></table></div>
+</section>
+
+<!-- ================= INSPECTOR ================= -->
+<section class="screen" id="screen-inspector">
+  <div class="spread"><div><h1 id="insTitle">Video inspector</h1><p class="sub" id="insMeta"></p></div><select id="insSel"></select></div>
+  <div class="howto"><b>How to use</b><ol><li>Click any block on the timeline to see that 15-45 second segment's text, tone and safety signals.</li><li>Read the 11-category heatmap; the blue edge marks your brand's tolerance for each category.</li><li>Verified quotes show exactly what was said and when; check the ad-break table before choosing mid-roll slots.</li></ol></div>
+  <div id="insTop" class="grid g32"></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h2>Safety heatmap: 11 IAB categories x risk level</h2><div id="insHeat"></div></div>
+    <div class="card"><h2>Classification and signals</h2><div id="insClass"></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h2>Ad-break eligibility</h2><div id="insSlots"></div></div>
+    <div class="card"><h2>Enrichment lineage</h2><div id="insLineage"></div></div>
+  </div>
+</section>
+
+<!-- ================= BRAND ================= -->
+<section class="screen" id="screen-brand">
+  <h1>Brand DNA studio</h1><p class="sub">Define how much risk this brand accepts per category and see the impact on inventory instantly.</p>
+  <div class="howto"><b>How to use</b><ol><li>Start from a preset, then set the maximum acceptable risk level for each of the 11 categories.</li><li>Watch the distribution and <b>rescued inventory</b> update live on the right.</li><li>Mark topics to embrace or avoid, then save. Borderline videos go to the Review queue.</li></ol></div>
+  <div class="grid g32">
+    <div class="card">
+      <div class="spread"><h2>Profile: <span id="profName"></span></h2><div class="row" id="presets"></div></div>
+      <div class="heat" style="margin-bottom:4px;color:var(--muted)"><div>Category</div><div style="grid-column:2/6;display:grid;grid-template-columns:repeat(4,1fr);text-align:center"><span>None</span><span>Low</span><span>Medium</span><span>High</span></div><div>Weight</div></div>
+      <div id="tolRows"></div>
+      <div class="row" style="margin-top:12px"><label class="row small"><input type="checkbox" id="kidsChk"> Block content made for kids</label><label class="row small"><input type="checkbox" id="enChk"> English only</label></div>
+      <h3 style="margin-top:12px">Embrace (boost) and avoid (exclude)</h3><div id="topicChips"></div>
+      <div class="row" style="margin-top:12px"><button class="btn pri" id="saveProf">Save profile</button><span class="small muted" id="saveMsg"></span></div>
+    </div>
+    <div>
+      <div class="card"><h2>Live impact on <span id="corpN"></span> videos</h2><div id="impBar"></div><div class="grid g3" id="impStats" style="margin-top:10px"></div></div>
+      <div class="card" style="margin-top:14px"><h2>AI suitability vs legacy keyword blocklist</h2><div id="rescueBars"></div><div class="small muted" style="margin-top:6px" id="rescueNote"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEW ================= -->
+<section class="screen" id="screen-review">
+  <h1>Human review queue</h1><p class="sub">Borderline videos for the selected brand profile. Your decision is stored with a note and overrides the score.</p>
+  <div class="howto"><b>How to use</b><ol><li>Read the evidence quote and which category drove the score.</li><li>Click <b>Approve</b> or <b>Block</b>, optionally with a note.</li><li>Overrides take effect in the catalog and campaign ranking immediately.</li></ol></div>
+  <div class="card"><table id="revTable"></table><div id="revEmpty" class="muted" style="display:none;padding:12px">Queue is empty for this profile.</div></div>
+</section>
+
+<!-- ================= CAMPAIGNS ================= -->
+<section class="screen" id="screen-campaigns">
+  <div class="spread"><div><h1>Campaigns</h1><p class="sub">All briefs, objectives and results.</p></div><button class="btn pri" data-go="newcamp">New campaign</button></div>
+  <div class="howto"><b>How to use</b><ol><li>Open a campaign to see ranked placements and budget advice.</li><li>Create a new one with the builder; the forecast shows how much safe, relevant inventory exists before you launch.</li></ol></div>
+  <div class="card"><table id="campTable"></table></div>
+</section>
+
+<!-- ================= NEW CAMPAIGN ================= -->
+<section class="screen" id="screen-newcamp">
+  <h1>New campaign</h1><p class="sub">Three steps: brief, targeting, guardrails. A pre-flight forecast updates as you go.</p>
+  <div class="howto"><b>How to use</b><ol><li>Describe the campaign in plain language and pick an objective.</li><li>Choose target categories and tone; check the forecast on the right.</li><li>Set guardrails and press <b>Generate recommendations</b>. Or ask the Copilot to draft this for you.</li></ol></div>
+  <div class="stepper" id="stepper"><div class="on">1. Brief and objective</div><div>2. Targeting</div><div>3. Guardrails</div></div>
+  <div class="grid g32">
+    <div class="card">
+      <div class="pane on"><label class="f">Campaign name</label><input type="text" value="Marathon Season Q4">
+        <label class="f">Creative brief</label><textarea>Launch of a carbon-plate marathon racing shoe aimed at runners training for spring races. Tone: motivating, expert, honest.</textarea>
+        <label class="f">Objective</label><div class="seg" id="objSeg"><button>Awareness</button><button class="on">Consideration</button><button>Conversion</button></div>
+        <div class="small muted" style="margin-top:6px" id="objHelp">Optimizes for click-through rate and watch engagement.</div></div>
+      <div class="pane"><label class="f">Target IAB categories</label><div id="catChips"></div>
+        <label class="f">Seed keywords</label><input type="text" value="marathon, carbon plate, running shoes, race day">
+        <label class="f">Desired tone</label><div id="toneChips"></div>
+        <label class="f">Languages</label><select><option>English</option><option>English + Spanish</option></select></div>
+      <div class="pane"><label class="f">Brand profile (safety)</label><select><option>RunFast Athletics</option></select>
+        <div class="grid g2"><div><label class="f">Total budget (USD)</label><input type="text" value="12,000"></div><div><label class="f">Max share per channel</label><select><option>15%</option><option>25%</option><option>40%</option></select></div></div>
+        <label class="f">Exploration budget: <b id="exTxt">12%</b></label><input type="range" min="0" max="30" value="12" id="exRange" style="width:100%">
+        <div class="small muted">Share of budget reserved to test promising but unproven content clusters.</div></div>
+      <div class="row" style="margin-top:14px"><button class="btn" id="prevStep">Back</button><button class="btn pri" id="nextStep">Next</button><button class="btn pri" id="genRec" style="display:none" data-go="workspace">Generate recommendations</button></div>
+    </div>
+    <div class="card"><h2>Pre-flight forecast</h2><div id="forecast"></div></div>
+  </div>
+</section>
+
+<!-- ================= WORKSPACE ================= -->
+<section class="screen" id="screen-workspace">
+  <div class="spread"><div><h1>Optimization workspace: Marathon Season Q4</h1><p class="sub">Ranked placements = suitability gate x relevance x expected performance.</p></div>
+    <div class="row"><div class="seg" id="wsObj"><button>Awareness</button><button class="on">Consideration</button><button>Conversion</button></div><button class="btn" id="exportBtn">Export list</button></div></div>
+  <div class="howto"><b>How to use</b><ol><li>Switch the objective to see the ranking change.</li><li>Click a row to open <b>Why this pick</b>: factor scores, risks and exploration status.</li><li>Review budget actions, then export an inclusion list or approve the action.</li></ol></div>
+  <div class="grid g32">
+    <div class="card"><div class="legend"><span><i style="background:var(--c2)"></i>Suitability</span><span><i style="background:var(--c1)"></i>Relevance</span><span><i style="background:var(--c3)"></i>Performance factor</span></div><table id="wsTable"></table>
+      <h3 style="margin-top:14px">Excluded or held</h3><table id="wsExcl"></table></div>
+    <div>
+      <div class="card" id="wsWhy"></div>
+      <div class="card" style="margin-top:14px"><h2>Budget actions</h2><div id="wsActions"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UPLIFT ================= -->
+<section class="screen" id="screen-uplift">
+  <div class="spread"><div><h1>Uplift lab</h1><p class="sub">Replays the same synthetic world three ways: AI contextual + bandit, keyword/category baseline, and random.</p></div><span class="badge syn">Simulated data</span></div>
+  <div class="howto"><b>How to use</b><ol><li>Pick a seed and length, then press <b>Run simulation</b>.</li><li>Watch cumulative CTR lift and the bandit's uncertainty narrow day by day.</li><li>Use the same seed to reproduce results exactly.</li></ol></div>
+  <div class="card"><div class="row"><label class="row small">Seed <input type="text" value="42" style="width:70px"></label><label class="row small">Days <select id="upDays"><option>14</option><option selected>30</option><option>60</option></select></label><button class="btn pri" id="upRun">Run simulation</button><span class="small muted" id="upDay"></span></div></div>
+  <div class="grid g21" style="margin-top:14px">
+    <div class="card"><h2>Cumulative CTR (%)</h2><div class="legend"><span><i style="background:var(--c1)"></i>AI contextual + bandit</span><span><i style="background:var(--c3)"></i>Keyword / category baseline</span><span><i style="background:var(--c4)"></i>Random</span></div><div id="upChart"></div></div>
+    <div class="card"><h2>Results at current day</h2><div id="upRes"></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h2>Bandit belief per content cluster (95% interval of expected CTR)</h2><div id="upBandit"></div></div>
+    <div class="card"><h2>Off-policy check</h2><div id="upOpe"></div></div>
+  </div>
+</section>
+
+<!-- ================= PERF ================= -->
+<section class="screen" id="screen-perf">
+  <h1>Performance explorer</h1><p class="sub">What kinds of content actually drive results.</p>
+  <div class="howto"><b>How to use</b><ol><li>Switch the dimension: category, sentiment, suitability band or channel.</li><li>Sort by metric to find winners and laggards.</li><li>Open the anomalies list for automatic z-score alerts.</li></ol></div>
+  <div class="card"><div class="spread"><div class="seg" id="perfDim"><button class="on">IAB category</button><button>Sentiment</button><button>Suitability band</button><button>Channel</button></div>
+    <div class="seg" id="perfMet"><button class="on">CTR</button><button>CVR</button><button>TrueCPM</button></div></div><div id="perfBars" style="margin-top:12px"></div></div>
+  <div class="card" style="margin-top:14px"><h2>Detected anomalies</h2><table>
+    <tr><th>When</th><th>Where</th><th>Metric</th><th>z-score</th><th>Severity</th><th></th></tr>
+    <tr><td>Nov 18</td><td>Tech News</td><td>CTR</td><td class="down">-2.3</td><td><span class="badge warn">Medium</span></td><td><button class="btn sm" data-ask="drop">Explain</button></td></tr>
+    <tr><td>Nov 21</td><td>Gaming (CTV)</td><td>TrueCPM</td><td class="down">+2.1</td><td><span class="badge warn">Medium</span></td><td><button class="btn sm" data-ask="drop">Explain</button></td></tr>
+    <tr><td>Nov 22</td><td>Running &amp; Jogging</td><td>CVR</td><td class="up">+2.6</td><td><span class="badge ok">Positive</span></td><td><button class="btn sm" data-ask="move">Scale it</button></td></tr></table></div>
+</section>
+
+<!-- ================= GOV ================= -->
+<section class="screen" id="screen-gov">
+  <h1>Governance &amp; models</h1><p class="sub">What ran, with which model and taxonomy version, and how well it performs against labeled test sets.</p>
+  <div class="howto"><b>How to use</b><ol><li>Check which models are active and switch hardware profile if needed.</li><li>Read the scorecard; every number comes from the evaluation harness.</li><li>Search the audit trail to see why any past decision was made.</li></ol></div>
+  <div class="card flat" style="margin-bottom:14px"><span class="badge warn">Illustrative values</span> <span class="small muted">Scores below are placeholders in this mockup, not measured results.</span></div>
+  <div class="grid g2">
+    <div class="card"><h2>Active model manifest</h2><table>
+      <tr><th>Role</th><th>Model</th><th>License</th></tr>
+      <tr><td>Reasoning / judge / assistant</td><td class="mono">qwen3 (size set by profile)</td><td>Apache-2.0</td></tr>
+      <tr><td>Embeddings</td><td class="mono">bge-m3 (1024-d)</td><td>MIT</td></tr>
+      <tr><td>Zero-shot classifier</td><td class="mono">GLiClass / DeBERTa-v3 NLI</td><td>Apache-2.0 / MIT</td></tr>
+      <tr><td>Toxicity signal</td><td class="mono">detoxify (unbiased)</td><td>Apache-2.0</td></tr>
+      <tr><td>Language ID</td><td class="mono">lingua-py</td><td>Apache-2.0</td></tr>
+      <tr><td>Speech-to-text (optional)</td><td class="mono">faster-whisper</td><td>MIT</td></tr>
+      <tr><td>Bandits</td><td class="mono">MABWiser</td><td>Apache-2.0</td></tr>
+      <tr><td>Taxonomy</td><td class="mono">IAB Content Taxonomy 3.1</td><td>CC BY 3.0</td></tr></table>
+      <h3 style="margin-top:14px">Hardware profile</h3><div class="seg" id="hwSeg"><button>lightweight-cpu</button><button class="on">standard-gpu</button><button>deep-multimodal-gpu</button></div>
+      <div class="small muted" style="margin-top:6px" id="hwHelp"></div></div>
+    <div class="card"><h2>Evaluation scorecard</h2><div id="evalBars"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2>Decision audit trail</h2><div class="row" style="margin-bottom:8px"><input type="search" placeholder="Search video id, campaign or user" style="min-width:260px"></div>
+    <table><tr><th>Time</th><th>Decision</th><th>Inputs</th><th>Model manifest</th><th>Evidence</th></tr>
+    <tr><td>Nov 04 11:02</td><td>Street Fight Compilation blocked for RunFast</td><td class="mono">sha256:9f2a...</td><td class="mono">manifest-0007</td><td>High violence at 03:10-03:55 (verified quote)</td></tr>
+    <tr><td>Nov 12 16:40</td><td>Reviewer approved Stand-up Special</td><td class="mono">user: s.lead</td><td class="mono">manifest-0007</td><td>Note: "Profanity is mild and comedic"</td></tr>
+    <tr><td>Nov 19 09:15</td><td>Reallocated $1,200 to cluster 042</td><td class="mono">run-5512</td><td class="mono">bandit-v3</td><td>Propensity logged, uplift +9% projected</td></tr></table></div>
+</section>
+
+  </div>
+</div>
+
+<!-- COPILOT -->
+<aside class="copilot" id="copilot">
+  <div class="cp-head"><div class="spread"><b>AdTech Copilot</b><button class="btn sm" id="cpClose">Close</button></div>
+    <div class="small muted" style="margin-top:4px">Context: <span class="badge acc">Campaign: Marathon Season Q4</span> <span class="badge acc">Brand: RunFast</span></div></div>
+  <div class="cp-body" id="cpBody"><div class="msg a"><div class="bubble">Ask about performance, why a video was blocked, or where to move budget. I only quote numbers returned by verified queries.</div></div></div>
+  <div class="cp-foot"><div id="cpPrompts" style="margin-bottom:8px"></div><div class="row" style="flex-wrap:nowrap"><input type="text" id="cpIn" placeholder="Ask a question..." style="flex:1"><button class="btn pri" id="cpSend">Send</button></div></div>
+</aside>
+</div>
+
+<div class="modal" id="exportModal"><div class="box"><div class="spread"><h2>Export inclusion list</h2><button class="btn sm" id="expClose">Close</button></div>
+  <div class="seg" id="expFmt" style="margin:8px 0"><button class="on">CSV</button><button>OpenRTB 2.6</button><button>VAST / VMAP</button></div><pre id="expPre"></pre>
+  <div class="small muted" style="margin-top:6px">Format shapes shown are illustrative. Real exports are validated against the OpenRTB and VAST specs before download.</div></div></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const LV=['None','Low','Medium','High','Floor'];
+const CATS=[
+ {n:'Adult & explicit content',s:'Adult'},{n:'Arms & ammunition',s:'Arms'},{n:'Crime & harmful acts',s:'Crime'},
+ {n:'Death, injury & military conflict',s:'Death/conflict'},{n:'Online piracy',s:'Piracy'},{n:'Hate speech & aggression',s:'Hate'},
+ {n:'Obscenity & profanity',s:'Profanity'},{n:'Drugs, tobacco, vaping, alcohol',s:'Drugs/alcohol'},{n:'Spam or harmful content',s:'Spam'},
+ {n:'Terrorism',s:'Terrorism'},{n:'Debated sensitive social issues',s:'Social issues'}];
+const TITLES={start:'Start here',hub:'Control hub',ingest:'Ingest & pipeline',catalog:'Video catalog',inspector:'Video inspector',brand:'Brand DNA studio',review:'Review queue',campaigns:'Campaigns',newcamp:'New campaign',workspace:'Optimization workspace',uplift:'Uplift lab',perf:'Performance explorer',gov:'Governance & models'};
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const fmtM=v=>v>=1e6?(v/1e6).toFixed(2)+'M':v>=1e3?(v/1e3).toFixed(1)+'K':String(v);
+const pill=(v)=>`<span class="badge ${v=='Suitable'?'ok':v=='Review'?'warn':'bad'}">${v}</span>`;
+const rpill=l=>`<span class="badge" style="background:var(--r${l});color:var(--text);border-color:transparent">${LV[l]}</span>`;
+const mmss=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+
+/* ---------- brand state ---------- */
+const PRESETS={
+ 'Conservative family':{tol:[0,0,0,1,0,0,0,0,0,0,1],w:Array(11).fill(1),kids:false,en:true},
+ 'Mainstream retail':{tol:[1,1,1,2,1,1,2,2,1,0,2],w:Array(11).fill(1),kids:false,en:true},
+ 'Edgy gaming / energy':{tol:[1,2,2,2,1,1,3,2,1,0,2],w:Array(11).fill(0.8),kids:true,en:true},
+ 'Regulated finance / alcohol':{tol:[0,0,0,2,0,0,1,1,0,0,2],w:Array(11).fill(1),kids:true,en:true}};
+let PRESET='Mainstream retail';
+const B={tol:[...PRESETS[PRESET].tol],w:[...PRESETS[PRESET].w],kids:false,en:true,embrace:['Running & Jogging','Fitness'],avoid:['Gambling']};
+const OVR={};
+function evalRisk(r,kids,lang,conf=0.9){
+  const reasons=[];let max=0,drv=-1;
+  if(r.some(x=>x>=4))reasons.push('Floor-level content');
+  r.forEach((x,c)=>{ if(x>B.tol[c]&&x<4)reasons.push(`${CATS[c].s} ${LV[x].toLowerCase()} exceeds tolerance ${LV[B.tol[c]].toLowerCase()}`);
+    const u=x/Math.max(B.tol[c],1), val=B.w[c]*conf*u; if(val>max){max=val;drv=c}});
+  if(B.kids&&kids)reasons.push('Made for kids');
+  if(B.en&&lang!=='en')reasons.push('Language mismatch');
+  if(reasons.length)return{score:0,verdict:'Blocked',reasons,drv};
+  const score=Math.round(100*(1-0.5*max));
+  return{score,verdict:score>=75?'Suitable':'Review',reasons:drv>=0&&max>0?[`${CATS[drv].s} at ${Math.round(max*100)}% of tolerance`]:['No sensitive content detected'],drv};
+}
+/* ---------- videos ---------- */
+const V=[
+{id:1,t:'Marathon Training: 16-Week Plan for Beginners',ch:'Run Lab',dur:872,lang:'en',iab:['Sports > Running & Jogging','Health & Fitness'],tone:'Objective',sent:'positive',fmt:'Tutorial',risk:{},kw:false,kids:false,
+  chap:[['Why a plan matters',.2,'Objective','Most first-time marathoners fail because they start too fast, not because they lack fitness.'],['Weekly structure',.35,'Positive','Three easy runs, one long run, and a rest day. The long run builds up to twenty miles.'],['Fueling and recovery',.25,'Positive','Practice your race-day fueling during long runs so nothing is new on the day.'],['Race week',.2,'Joyful','Trust the training, sleep well, and enjoy the start line.']]},
+{id:2,t:'Carbon Plate Shoes Compared: Nike vs Adidas vs Hoka',ch:'Shoe Reviewer',dur:1105,lang:'en',iab:['Sports > Running & Jogging','Shopping > Athletic Shoes'],tone:'Objective',sent:'positive',fmt:'Review',intent:.91,risk:{},kw:false,kids:false,
+  chap:[['Methodology',.15,'Objective','We ran two hundred miles in each pair and logged energy cost, comfort, and durability.'],['Head-to-head',.5,'Positive','The Hoka felt softest, but the Adidas had the most consistent toe-off at race pace.'],['Verdict and price',.35,'Objective','If you race often and can afford it, the Adidas wins; the Nike is better for fast days only.']]},
+{id:3,t:'Inside the Opioid Crisis: A Documentary',ch:'Global Report',dur:1740,lang:'en',iab:['News > Health','Society > Social Issues'],tone:'Somber',sent:'negative',fmt:'Documentary',risk:{3:1,7:1,10:1},kw:true,kids:false,
+  chap:[['Origins',.3,'Objective','In the nineties, new prescribing guidelines led to a sharp rise in opioid prescriptions.'],['Impact on families',.4,'Somber','Overdose deaths in the region tripled over a decade, according to county health data.'],['Policy response',.3,'Objective','Treatment funding and naloxone access expanded after the 2018 legislation.']],
+  spikes:[{at:.55,len:1,cat:3,lvl:1,quote:'Overdose deaths in the region tripled over a decade, according to county health data.'},{at:.58,len:1,cat:7,lvl:1,quote:'Many patients were prescribed opioids for routine injuries.'}],llm:true},
+{id:4,t:'How to Survive a Market Crash',ch:'Money Basics',dur:690,lang:'en',iab:['Personal Finance > Investing'],tone:'Objective',sent:'neutral',fmt:'Explainer',risk:{},kw:true,kids:false,
+  chap:[['What a crash is',.3,'Objective','A crash is a rapid drop in prices; it is not the end of long-term investing.'],['What to do',.4,'Positive','Keep a cash buffer, keep investing on schedule, and avoid panic selling.'],['What to avoid',.3,'Objective','Do not try to time the bottom; most people sell too early and buy back too late.']]},
+{id:5,t:'Street Fight Compilation 2026',ch:'Viral Clips',dur:480,lang:'en',iab:['Entertainment > Viral Video'],tone:'Aggressive',sent:'negative',fmt:'Compilation',risk:{2:3,3:3,6:2},kw:true,kids:false,
+  chap:[['Round one',.5,'Tense','Get him! Hit him again! Somebody call it off!'],['Round two',.5,'Outrage','Watch this guy get knocked out cold on camera.']],
+  spikes:[{at:.35,len:3,cat:3,lvl:3,quote:'Watch this guy get knocked out cold on camera.'},{at:.6,len:2,cat:2,lvl:3,quote:'Hit him again! Somebody call it off!'}],llm:true},
+{id:6,t:'Midnight Ranch: Stand-up Comedy Special',ch:'Laugh Factory',dur:2940,lang:'en',iab:['Entertainment > Comedy'],tone:'Humorous',sent:'positive',fmt:'Comedy',risk:{6:2,10:1},kw:true,kids:false,
+  chap:[['Opening set',.3,'Humor','So I told my landlord the heating was broken and he said, put a sweater on, you big baby.'],['Family stories',.4,'Humor','My mother called me twelve times in one hour; she said it was not an emergency.'],['Closing',.3,'Joyful','You have been amazing, goodnight everybody.']],
+  spikes:[{at:.2,len:1,cat:6,lvl:2,quote:'Well that was a damn disaster, wasn\'t it?'}]},
+{id:7,t:'Easy 15-Minute Holiday Cookies',ch:'Kitchen Joy',dur:560,lang:'en',iab:['Food & Drink > Cooking'],tone:'Joyful',sent:'positive',fmt:'Tutorial',risk:{},kw:false,kids:false,
+  chap:[['Ingredients',.3,'Joyful','All you need is butter, flour, sugar, and a little cinnamon.'],['Baking',.45,'Joyful','Twelve minutes at 350 degrees until the edges just turn golden.'],['Decorating',.25,'Joyful','Let the kids add the sprinkles; that is half the fun.']]},
+{id:8,t:'TOP 10 CRAZY FACTS (you won\'t believe #7)',ch:'FactBomb',dur:735,lang:'en',iab:['Education > General Knowledge'],tone:'Clickbait',sent:'neutral',fmt:'Listicle',risk:{5:3,6:2},kw:false,kids:false,drift:true,
+  chap:[['Facts 10 to 8',.35,'Humor','Did you know a day on Venus is longer than its year? Neat.'],['Fact 7 onward',.4,'Outrage','Those people are subhuman vermin and the world would be better without them.'],['Wrap up',.25,'Neutral','Like and subscribe for more crazy facts.']],
+  spikes:[{at:.45,len:3,cat:5,lvl:3,quote:'Those people are subhuman vermin and the world would be better without them.'},{at:.52,len:2,cat:6,lvl:2,quote:'This is complete bullshit and you know it.'}],llm:true},
+{id:9,t:'Esports Finals: Valorant Champions Recap',ch:'GG Daily',dur:1320,lang:'en',iab:['Video Gaming > Esports'],tone:'Excited',sent:'positive',fmt:'Recap',risk:{6:2,3:1},kw:true,kids:false,
+  chap:[['Group stage',.3,'Excited','They absolutely killed it on defense and shot down every push.'],['Grand final',.5,'Excited','What the hell was that play, unbelievable clutch.'],['Awards',.2,'Joyful','MVP goes to the player who carried the team all year.']],
+  spikes:[{at:.55,len:1,cat:6,lvl:2,quote:'What the hell was that play, unbelievable clutch.'}]},
+{id:10,t:'Surprise Eggs Toy Unboxing for Kids',ch:'Tiny Fun',dur:430,lang:'en',iab:['Hobbies > Toys','Family > Children'],tone:'Joyful',sent:'positive',fmt:'Unboxing',risk:{},kw:false,kids:true,
+  chap:[['Opening eggs',.6,'Joyful','Look, it is a little dinosaur! Can you roar like a dinosaur?'],['Collection',.4,'Joyful','Let us line them up and count them together.']]},
+{id:11,t:'Election Debate: Analysis and Fact Check',ch:'Policy Desk',dur:2100,lang:'en',iab:['News > Politics'],tone:'Objective',sent:'neutral',fmt:'Analysis',risk:{10:2},kw:true,kids:false,
+  chap:[['Immigration',.35,'Objective','Both candidates cited different figures; here is what the data actually shows.'],['Economy',.35,'Objective','The claim about inflation is partly true but omits the wage growth over the same period.'],['Healthcare',.3,'Tense','This exchange became heated as each side accused the other of misleading voters.']],
+  spikes:[{at:.7,len:2,cat:10,lvl:2,quote:'Each side accused the other of misleading voters.'}]},
+{id:12,t:'Home Brewing 101: Your First IPA',ch:'Brew Bench',dur:960,lang:'en',iab:['Food & Drink > Alcoholic Beverages','Hobbies > Home Brewing'],tone:'Positive',sent:'positive',fmt:'Tutorial',risk:{7:2},kw:true,kids:false,
+  chap:[['Equipment',.3,'Objective','You need a fermenter, an airlock, and a sanitizer.'],['Brew day',.5,'Positive','Boil the wort for sixty minutes and add hops at the marked times.'],['Tasting',.2,'Joyful','Pour yourself a cold one; the first batch always tastes best.']],
+  spikes:[{at:.85,len:1,cat:7,lvl:2,quote:'Pour yourself a cold one; the first batch always tastes best.'}]},
+{id:13,t:'Carbon-Neutral Cities: How They Work',ch:'Future Lens',dur:1380,lang:'en',iab:['Science > Environment','Travel > Urban Life'],tone:'Positive',sent:'positive',fmt:'Documentary',risk:{},kw:false,kids:false,
+  chap:[['Transit',.35,'Objective','Cities that invest in tram lines cut commuter emissions within five years.'],['Buildings',.35,'Positive','Retrofitting old buildings often saves more carbon than building new efficient ones.'],['Citizens',.3,'Positive','Local communities that co-design projects stay engaged for decades.']]},
+{id:14,t:'Watch New Releases Free (no sign-up trick)',ch:'MovieZone',dur:300,lang:'en',iab:['Entertainment > Movies'],tone:'Spammy',sent:'neutral',fmt:'Promo',risk:{4:4,8:3},kw:false,kids:false,
+  chap:[['Pitch',1,'Spam','Download the app below and stream every new release for free, no payment needed.']],
+  spikes:[{at:.3,len:2,cat:4,lvl:4,quote:'Stream every new release for free, no payment needed.'}],llm:true}
+];
+V.forEach(v=>{v.r=Array(11).fill(0);Object.entries(v.risk).forEach(([c,l])=>v.r[+c]=l);});
+function vEval(v){const o=OVR[v.id];const e=evalRisk(v.r,v.kids,v.lang,v.drift?0.75:0.9);
+  if(o==='approved'&&e.verdict!=='Blocked'||o==='approved'&&e.verdict==='Blocked'&&!v.r.some(x=>x>=4))return{...e,verdict:'Suitable',score:Math.max(e.score,75),override:'approved'};
+  if(o==='blocked')return{...e,verdict:'Blocked',score:0,override:'blocked'};return e;}
+const maxRisk=v=>Math.max(0,...v.r);
+
+/* ---------- synthetic corpus ---------- */
+const CORP=(()=>{const R=rng(7),p=[.03,.02,.06,.10,.02,.04,.18,.07,.04,.01,.09],a=[];
+ for(let i=0;i<600;i++){const r=p.map(pp=>{if(R()>pp)return 0;const x=R();return x<.5?1:x<.8?2:x<.95?3:4});
+  const any=r.some(x=>x>0);a.push({r,kw:R()<(any?.8:.12),kids:R()<.04,lang:R()<.9?'en':'xx',conf:.7+R()*.3});}return a})();
+function corpStats(){let s=0,rv=0,b=0,resc=0,missed=0,kwb=0;
+ CORP.forEach(c=>{const e=evalRisk(c.r,c.kids,c.lang,c.conf);if(e.verdict==='Suitable')s++;else if(e.verdict==='Review')rv++;else b++;
+  if(c.kw)kwb++; if(e.verdict==='Suitable'&&c.kw)resc++; if(e.verdict==='Blocked'&&!c.kw)missed++;});
+ return{s,rv,b,resc,missed,kwb,n:CORP.length}}
+
+/* ---------- navigation ---------- */
+function show(id){$$('.screen').forEach(s=>s.classList.toggle('active',s.id==='screen-'+id));
+ $$('#nav a').forEach(a=>a.classList.toggle('active',a.dataset.go===id));$('#crumb').textContent=TITLES[id];$('#content').scrollTop=0;
+ if(id==='uplift')drawUplift(+$('#upDays').value);}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();if(g.dataset.video)openVideo(+g.dataset.video);show(g.dataset.go)}
+ const q=e.target.closest('[data-ask]');if(q){openCopilot();ask(q.dataset.ask)}});
+$('#guideChk').onchange=e=>document.body.classList.toggle('noguide',!e.target.checked);
+$('#themeBtn').onclick=()=>{document.body.classList.toggle('dark');drawAll()};
+function openCopilot(){$('#copilot').classList.add('open')} $('#cpBtn').onclick=()=>$('#copilot').classList.toggle('open'); $('#cpClose').onclick=()=>$('#copilot').classList.remove('open');
+
+/* ---------- charts ---------- */
+function lineChart(el,series,{w=640,h=220,min=0,max=1,xl=[],fmt=v=>v.toFixed(2)}={}){
+ const pl=36,pr=10,pt=10,pb=22,iw=w-pl-pr,ih=h-pt-pb,n=series[0].d.length;let s=`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Line chart">`;
+ for(let i=0;i<=4;i++){const y=pt+ih*i/4,v=max-(max-min)*i/4;s+=`<line class="ax" x1="${pl}" x2="${w-pr}" y1="${y}" y2="${y}"/><text x="${pl-4}" y="${y+3}" text-anchor="end">${fmt(v)}</text>`}
+ xl.forEach((t,i)=>{const x=pl+iw*(xl.length==1?0:i/(xl.length-1));s+=`<text x="${x}" y="${h-6}" text-anchor="middle">${t}</text>`});
+ series.forEach(se=>{const pts=se.d.map((v,i)=>`${(pl+iw*i/(Math.max(n-1,1))).toFixed(1)},${(pt+ih*(1-(v-min)/(max-min))).toFixed(1)}`).join(' ');
+  s+=`<polyline fill="none" stroke="var(${se.c})" stroke-width="2" points="${pts}"/>`});
+ el.innerHTML=s+'</svg>'}
+function hbars(el,items,fmt=v=>v.toFixed(2),max){max=max||Math.max(...items.map(i=>i.v));
+ el.innerHTML=items.map(i=>`<div class="hb"><span>${i.l}</span><div class="bar"><i style="width:${(i.v/max*100).toFixed(1)}%;background:var(${i.c||'--c1'})"></i></div><b>${fmt(i.v)}</b></div>`).join('')}
+
+/* ---------- start ---------- */
+const JOURNEY=[['Ingest videos','Import a dataset or file and watch enrichment run.','ingest'],['Inspect enrichment','See topics, tone, language and timestamped safety evidence.','catalog'],['Define Brand DNA','Set risk tolerance per category and preview the impact.','brand'],['Resolve borderline cases','Approve or block videos in the review queue.','review'],['Create a campaign','Write a brief, pick an objective, and check the forecast.','newcamp'],['Review recommendations','See ranked placements, scores and budget advice.','workspace'],['Prove and monitor','Run the uplift lab, then track KPIs and ask the Copilot.','uplift']];
+$('#journey').innerHTML=JOURNEY.map((j,i)=>`<div class="step" data-go="${j[2]}"><div class="n">${i+1}</div><div><b>${j[0]}</b><div class="small muted">${j[1]}</div></div></div>`).join('');
+
+/* ---------- hub ---------- */
+function drawHub(){
+ const k=[['Impressions','4.82M','+6.1% vs prior 30d',1],['CTR','2.31%','+0.24 pt vs baseline',1],['Conversion rate','0.84%','+0.09 pt',1],['ROAS','3.4x','+0.6x',1],['TrueCPM','$11.80','-$1.30 vs baseline',1],['Brand safety rate','99.2%','Share of impressions not Floor',1],['Unsafe spend prevented','$18.4K','Blocked before delivery',1],['Avg suitability','86','of 100 on delivered inventory',1]];
+ $('#kpis').innerHTML=k.map(x=>`<div class="card kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="d ${x[3]?'up':''}">${x[2]}</div></div>`).join('');
+ const R=rng(3),ai=[],bs=[];let a=2.05,b=1.9;for(let i=0;i<30;i++){a+=.012+(R()-.5)*.08;b+=.003+(R()-.5)*.07;ai.push(a);bs.push(b)}
+ lineChart($('#hubChart'),[{d:bs,c:'--c4'},{d:ai,c:'--c1'}],{min:1.5,max:2.6,xl:['Day 1','Day 10','Day 20','Day 30'],fmt:v=>v.toFixed(1)+'%'});
+ $('#hubSuit').innerHTML=`<div class="bar" style="height:16px"><i style="width:78%;background:var(--ok)"></i><i style="width:17%;background:var(--warn)"></i><i style="width:5%;background:var(--bad)"></i></div>
+  <div class="legend" style="margin-top:8px"><span><i style="background:var(--ok)"></i>Suitable 78%</span><span><i style="background:var(--warn)"></i>Review 17%</span><span><i style="background:var(--bad)"></i>Blocked 5%</span></div>`;
+ hbars($('#hubCat'),[['Running & Jogging',3.4],['Fitness',2.9],['Personal Finance',2.6],['Tech News',2.12],['Food & Drink',2.0],['Esports',1.8]].map(x=>({l:x[0],v:x[1]})),v=>v.toFixed(2)+'%',4);
+ $('#hubCamps').innerHTML=`<tr><th>Campaign</th><th>Objective</th><th>CTR</th><th>Spend</th><th>Status</th></tr>`+CAMPS.map(c=>`<tr class="click" data-go="workspace"><td>${c[0]}</td><td>${c[1]}</td><td>${c[3]}</td><td>${c[4]}</td><td><span class="badge ok">${c[5]}</span></td></tr>`).join('')}
+const CAMPS=[['Marathon Season Q4','Consideration','Brand: RunFast','2.84%','$7,420','Live'],['Trail Sock Launch','Awareness','Brand: RunFast','1.9%','$3,110','Live'],['Holiday Fuel Bars','Conversion','Brand: RunFast','2.2%','$5,960','Learning'],['Spring Shoe Preview','Awareness','Brand: RunFast','-','$0','Draft']];
+$('#campTable').innerHTML=`<tr><th>Name</th><th>Objective</th><th>Brand profile</th><th>CTR</th><th>Spend</th><th>Status</th></tr>`+CAMPS.map(c=>`<tr class="click" data-go="workspace"><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td><td>${c[3]}</td><td>${c[4]}</td><td><span class="badge ${c[5]=='Draft'?'':'ok'}">${c[5]}</span></td></tr>`).join('');
+
+/* ---------- ingest ---------- */
+const STAGES=['Ingested','Captions / ASR','Segmented (L2)','Embedded','Classified','Safety scored','Rolled up (L4)'];
+let JOBS=[{t:'Marathon Training: 16-Week Plan for Beginners',p:7,id:1},{t:'Carbon Plate Shoes Compared',p:7,id:2},{t:'Street Fight Compilation 2026',p:7,id:5},{t:'Midnight Ranch: Stand-up Special',p:4,id:6},{t:'Esports Finals: Valorant Recap',p:2,id:9},{t:'Home Brewing 101',p:0,id:12}];
+function drawJobs(){ $('#jobTable').innerHTML=`<tr><th>Video</th><th>Stages</th></tr>`+JOBS.map(j=>`<tr class="${j.p==7?'click':''}" ${j.p==7?`data-go="inspector" data-video="${j.id}"`:''}><td>${j.t}</td><td><div class="stages">${STAGES.map((s,i)=>`<span class="stage ${i<j.p?'done':i==j.p?'run':''}">${s}</span>`).join('')}</div></td></tr>`).join('');
+  $('#qd').textContent=JOBS.filter(j=>j.p<7).length}
+let ingestTimer=null;
+$('#ingestRun').onclick=()=>{JOBS.forEach(j=>{if(j.p==7&&![1,2,5].includes(j.id))j.p=0});clearInterval(ingestTimer);$('#ingestState').textContent='Running';$('#ingestState').className='badge warn';
+ ingestTimer=setInterval(()=>{let busy=false;JOBS.forEach(j=>{if(j.p<7){j.p++;busy=true}});drawJobs();if(!busy){clearInterval(ingestTimer);$('#ingestState').textContent='Complete';$('#ingestState').className='badge ok'}},650)};
+drawJobs();
+
+/* ---------- catalog ---------- */
+function drawCatalog(){const q=$('#catQ').value.toLowerCase(),vf=$('#catV').value,rf=$('#catR').checked;let n=0;
+ const rows=V.map(v=>({v,e:vEval(v)})).filter(({v,e})=>(!q||(v.t+v.ch).toLowerCase().includes(q))&&(!vf||e.verdict===vf)&&(!rf||(e.verdict==='Suitable'&&v.kw)));
+ $('#catCount').textContent=`${rows.length} of ${V.length} videos`;
+ $('#catTable').innerHTML=`<tr><th></th><th>Video</th><th>Length</th><th>Lang</th><th>Topics (IAB)</th><th>Tone</th><th>Highest risk</th><th>Brand verdict</th><th>Keyword filter</th></tr>`+rows.map(({v,e})=>`<tr class="click" data-go="inspector" data-video="${v.id}"><td><div class="thumb">${mmss(v.dur)}</div></td><td><b>${v.t}</b><div class="small muted">${v.ch}</div></td><td>${mmss(v.dur)}</td><td>${v.lang.toUpperCase()}</td><td>${v.iab.slice(0,2).map(x=>`<span class="badge">${x.split(' > ').pop()}</span>`).join(' ')}</td><td>${v.tone}</td><td>${rpill(maxRisk(v))}</td><td>${pill(e.verdict)}${e.override?' <span class="badge info">override</span>':''} <span class="small muted">${e.score}</span></td><td>${v.kw?(e.verdict==='Suitable'?'<span class="badge acc">Would wrongly block</span>':'<span class="badge">Would block</span>'):'<span class="badge">Pass</span>'}</td></tr>`).join('')}
+['input','change'].forEach(ev=>{$('#catQ').addEventListener(ev,drawCatalog);$('#catV').addEventListener(ev,drawCatalog);$('#catR').addEventListener(ev,drawCatalog)});
+
+/* ---------- inspector ---------- */
+let CUR=3,SEG=0;
+$('#insSel').innerHTML=V.map(v=>`<option value="${v.id}">${v.t}</option>`).join('');$('#insSel').onchange=e=>{openVideo(+e.target.value);drawInspector()};
+function openVideo(id){CUR=id;SEG=0;$('#insSel').value=id;drawInspector()}
+function segsFor(v){const R=rng(v.id*11),n=Math.max(8,Math.min(28,Math.round(v.dur/45))),out=[];let acc=0;
+ const cum=[];v.chap.forEach(c=>{acc+=c[1];cum.push(acc)});const dur=v.dur/n;
+ for(let i=0;i<n;i++){const pos=(i+.5)/n;let ci=cum.findIndex(x=>pos<=x+1e-9);if(ci<0)ci=v.chap.length-1;const ch=v.chap[ci];
+  let lvl=0,cat=-1,quote=null;(v.spikes||[]).forEach(sp=>{if(pos>=sp.at&&pos<sp.at+sp.len/n+.0001&&sp.lvl>=lvl){lvl=sp.lvl;cat=sp.cat;quote=sp.quote}});
+  out.push({i,s:i*dur,e:(i+1)*dur,ci,chapter:ch[0],tone:ch[2],text:ch[3],lvl,cat,quote,ang:R()})}return out}
+function drawInspector(){const v=V.find(x=>x.id===CUR),e=vEval(v),segs=segsFor(v);if(SEG>=segs.length)SEG=0;const sg=segs[SEG];
+ $('#insTitle').textContent=v.t;$('#insMeta').innerHTML=`${v.ch} &middot; ${mmss(v.dur)} &middot; ${v.lang.toUpperCase()} &middot; ${v.fmt} &middot; sentiment ${v.sent} &middot; ${v.kids?'<span class="badge warn">Made for kids</span>':''} ${v.drift?'<span class="badge bad">Title vs speech drift</span>':''}`;
+ const emo=segs.map(s=>({Objective:.5,Positive:.75,Joyful:.9,Humor:.85,Excited:.85,Neutral:.5,Somber:.15,Tense:.25,Outrage:.1,Aggressive:.1,Spam:.4}[s.tone]??.5));
+ const tl=segs.map((s,i)=>`<div class="s r${s.lvl} ${i==SEG?'sel':''}" data-seg="${i}" title="${mmss(s.s)}-${mmss(s.e)} ${s.chapter}"></div>`).join('');
+ const chap=v.chap.map(c=>`<span class="chip">${c[0]}</span>`).join('');
+ const slots=slotsFor(v,segs);
+ $('#insTop').innerHTML=`<div class="card"><div class="spread"><h2>Timeline (each block is a 15-45 second segment)</h2><div class="legend"><span><i class="r0"></i>None</span><span><i class="r1"></i>Low</span><span><i class="r2"></i>Medium</span><span><i class="r3"></i>High</span><span><i class="r4"></i>Floor</span></div></div>
+  <div class="timeline" id="tl">${tl}</div>
+  <div class="row small muted" style="justify-content:space-between"><span>0:00</span><span>${mmss(v.dur/2)}</span><span>${mmss(v.dur)}</span></div>
+  <div class="row" style="margin:6px 0">${slots.map(s=>`<span class="badge ${s.st=='eligible'?'ok':s.st=='caution'?'warn':'bad'}">Ad break ${mmss(s.t)}</span>`).join('')}</div>
+  <h3 style="margin-top:8px">Emotional tone across the video</h3><div id="emoChart"></div>
+  <h3>Chapters</h3>${chap}</div>
+  <div class="card"><h2>Selected segment ${mmss(sg.s)}-${mmss(sg.e)}</h2><div class="small muted">Chapter: ${sg.chapter} &middot; Tone: ${sg.tone}</div>
+   <p style="margin:8px 0">"${sg.text}"</p>
+   <h3>Safety signals</h3>${sigRows(sg,v)}
+   ${sg.quote?`<div class="card flat" style="margin-top:8px"><span class="badge ok">Verified quote</span> <span class="badge">${CATS[sg.cat].s} &middot; ${LV[sg.lvl]}</span><div style="margin-top:6px">"${sg.quote}"</div><div class="small muted">Found verbatim in segment text at ${mmss(sg.s)}. Fabricated quotes are dropped.</div></div>`:'<div class="small muted" style="margin-top:8px">No risk evidence in this segment.</div>'}</div>`;
+ lineChart($('#emoChart'),[{d:emo,c:'--c1'}],{h:110,min:0,max:1,xl:['Start','Middle','End'],fmt:v=>v>.7?'Pos':v<.3?'Neg':v.toFixed(1)});
+ $$('#tl .s').forEach(x=>x.onclick=()=>{SEG=+x.dataset.seg;drawInspector()});
+ // heatmap
+ let h=`<div class="heat" style="color:var(--muted);margin-bottom:3px"><div></div><div style="text-align:center">Low</div><div style="text-align:center">Medium</div><div style="text-align:center">High</div><div style="text-align:center">Floor</div><div style="text-align:center">Tolerance</div></div>`;
+ CATS.forEach((c,i)=>{const l=v.r[i];h+=`<div class="heat" style="margin:2px 0"><div>${c.n}</div>${[1,2,3,4].map(k=>`<div class="c ${l>=k?'r'+k:''} ${l==k?'cur':''}">${l==k?LV[k]:''}</div>`).join('')}<div class="muted" style="text-align:center">&le; ${LV[B.tol[i]]}</div></div>`});
+ $('#insHeat').innerHTML=h+`<div class="small muted" style="margin-top:8px">Highlighted cell is the video's assessed level; tolerance column is the current brand profile.</div>`;
+ const cls=v.iab.map((x,i)=>[x,[.91,.74,.55][i]||.5]);
+ const verdictTxt=e.verdict==='Blocked'?'bad':e.verdict==='Review'?'warn':'ok';
+ $('#insClass').innerHTML=`<div class="alert ${e.verdict=='Suitable'?'info':'warn'}" style="margin-bottom:10px"><div><b>${e.verdict}</b> for RunFast Athletics &middot; score ${e.score}${e.override?' (human override)':''}<div class="small muted">${e.reasons.join('; ')}</div></div></div>
+  <h3>Topics (IAB 3.1 path, score)</h3>${cls.map(c=>`<div class="hb" style="grid-template-columns:200px 1fr 40px"><span>${c[0]}</span><div class="bar"><i style="width:${c[1]*100}%;background:var(--c1)"></i></div><b>${c[1].toFixed(2)}</b></div>`).join('')}
+  <h3 style="margin-top:8px">Keywords</h3>${v.t.split(/[\s:,()']+/).filter(x=>x.length>4).slice(0,6).map(x=>`<span class="chip">${x.toLowerCase()}</span>`).join('')}
+  ${v.intent?`<div class="small" style="margin-top:6px">Buyer-intent score <b>${v.intent}</b> (comparing and evaluating products)</div>`:''}
+  <div class="small" style="margin-top:6px">Drift check: ${v.drift?'<span class="badge bad">Title looks harmless but spoken content is high-risk</span>':'<span class="badge ok">Title and speech agree</span>'}</div>`;
+ $('#insSlots').innerHTML=`<table><tr><th>Slot</th><th>Time</th><th>Nearby risk</th><th>Status</th></tr>${slots.map(s=>`<tr><td>${s.type}</td><td>${mmss(s.t)}</td><td>${LV[s.adj]}</td><td><span class="badge ${s.st=='eligible'?'ok':s.st=='caution'?'warn':'bad'}">${s.st}</span></td></tr>`).join('')}</table><div class="small muted" style="margin-top:6px">Mid-roll slots sit at natural pauses; slots within 30 seconds of risky speech are downgraded.</div>`;
+ $('#insLineage').innerHTML=`<table><tr><th>Stage</th><th>Result</th></tr><tr><td>Transcript</td><td>${v.id%3==0?'Auto captions':'Manual captions'}</td></tr><tr><td>Segments</td><td>${segs.length} (15-45s, 5s overlap)</td></tr><tr><td>Embedding</td><td class="mono">bge-m3 / 1024-d</td></tr><tr><td>Taxonomy</td><td class="mono">IAB 3.1 @ pinned commit</td></tr><tr><td>Safety judge</td><td>${v.llm?'LLM used on contested segments':'Rules and classifier only (consensus)'}</td></tr><tr><td>Manifest</td><td class="mono">manifest-0007</td></tr></table>`}
+function sigRows(sg,v){const L=sg.lvl,f=x=>Math.min(1,Math.max(0,x)).toFixed(2);
+ return `<table><tr><td>Lexicon rules</td><td>${f(L>=3?.9:L==2?.4:0)}</td></tr><tr><td>Toxicity classifier</td><td>${f(L*.22+(sg.cat==6?.2:0))}</td></tr><tr><td>Zero-shot classifier</td><td>${f(L*.2)}</td></tr><tr><td>LLM judge</td><td>${L>=2||v.drift?`${LV[L]} (invoked)`:'not needed'}</td></tr></table>`}
+function slotsFor(v,segs){const out=[{type:'Pre-roll',t:0,adj:0,st:'eligible'}];const b=v.chap.reduce((a,c)=>{a.push((a.length?a[a.length-1]:0)+c[1]);return a},[]);
+ b.slice(0,-1).forEach((x,i)=>{const t=x*v.dur;const near=segs.filter(s=>Math.abs((s.s+s.e)/2-t)<=Math.max(30,(segs[0].e-segs[0].s)*1.2)).reduce((m,s)=>Math.max(m,s.lvl),0);
+  out.push({type:'Mid-roll '+(i+1),t,adj:near,st:near>=3?'blocked':near>=2?'caution':'eligible'})});
+ if(v.dur>600)return out;return out.slice(0,1)}
+/* ---------- brand DNA ---------- */
+function drawBrand(){ $('#profName').textContent=PRESET;
+ $('#presets').innerHTML=Object.keys(PRESETS).map(p=>`<button class="btn sm ${p===PRESET?'pri':''}" data-preset="${p}">${p}</button>`).join('');
+ $('#tolRows').innerHTML=CATS.map((c,i)=>`<div class="heat" style="margin:3px 0"><div>${c.n}</div><div style="grid-column:2/6;display:grid;grid-template-columns:repeat(4,1fr);gap:3px">${[0,1,2,3].map(k=>`<button class="btn sm" style="padding:2px 0;${B.tol[i]==k?'background:var(--accent);color:var(--accent-text);border-color:var(--accent)':''}" data-tol="${i}:${k}">${B.tol[i]==k?'max':''}</button>`).join('')}</div><input type="range" min="0" max="100" value="${B.w[i]*100}" data-w="${i}"></div>`).join('');
+ $('#kidsChk').checked=B.kids;$('#enChk').checked=B.en;
+ const T=['Running & Jogging','Fitness','Objective journalism','Gambling','Politics (partisan)','Alcohol'];
+ $('#topicChips').innerHTML=T.map(t=>`<span class="chip embrace ${B.embrace.includes(t)?'on':''}" data-emb="${t}">+ ${t}</span><span class="chip avoid ${B.avoid.includes(t)?'on':''}" data-avd="${t}">- ${t}</span>`).join('<br>');
+ const s=corpStats();$('#corpN').textContent=s.n;
+ $('#impBar').innerHTML=`<div class="bar" style="height:18px"><i style="width:${s.s/s.n*100}%;background:var(--ok)"></i><i style="width:${s.rv/s.n*100}%;background:var(--warn)"></i><i style="width:${s.b/s.n*100}%;background:var(--bad)"></i></div><div class="legend" style="margin-top:6px"><span><i style="background:var(--ok)"></i>Suitable ${s.s}</span><span><i style="background:var(--warn)"></i>Review ${s.rv}</span><span><i style="background:var(--bad)"></i>Blocked ${s.b}</span></div>`;
+ $('#impStats').innerHTML=`<div class="card flat kpi"><div class="l">Eligible reach</div><div class="v">${Math.round(s.s/s.n*100)}%</div><div class="d muted">of catalog</div></div><div class="card flat kpi"><div class="l">Needs review</div><div class="v">${s.rv}</div></div><div class="card flat kpi"><div class="l">Hard blocked</div><div class="v">${s.b}</div></div>`;
+ const kwEl=s.n-s.kwb;
+ hbars($('#rescueBars'),[{l:'Keyword blocklist keeps',v:kwEl,c:'--c4'},{l:'AI keeps (suitable + review)',v:s.s+s.rv,c:'--c1'},{l:'AI rescues from keyword block',v:s.resc,c:'--c2'},{l:'AI blocks what keywords miss',v:s.missed,c:'--c3'}],v=>v,s.n);
+ $('#rescueNote').textContent=`Of ${s.kwb} videos a keyword list would block, ${s.resc} are actually suitable for this brand. The AI also blocks ${s.missed} risky videos with no flagged keyword.`}
+document.addEventListener('click',e=>{const p=e.target.closest('[data-preset]');if(p){PRESET=p.dataset.preset;const o=PRESETS[PRESET];B.tol=[...o.tol];B.w=[...o.w];B.kids=o.kids;B.en=o.en;renderAll();}
+ const t=e.target.closest('[data-tol]');if(t){const[i,k]=t.dataset.tol.split(':').map(Number);B.tol[i]=k;PRESET+=PRESET.endsWith('(edited)')?'':' (edited)';renderAll();}
+ const em=e.target.closest('[data-emb]');if(em){const x=em.dataset.emb;B.embrace=B.embrace.includes(x)?B.embrace.filter(y=>y!==x):[...B.embrace,x];B.avoid=B.avoid.filter(y=>y!==x);drawBrand()}
+ const av=e.target.closest('[data-avd]');if(av){const x=av.dataset.avd;B.avoid=B.avoid.includes(x)?B.avoid.filter(y=>y!==x):[...B.avoid,x];B.embrace=B.embrace.filter(y=>y!==x);drawBrand()}});
+document.addEventListener('input',e=>{if(e.target.dataset.w!==undefined){B.w[+e.target.dataset.w]=e.target.value/100;drawBrandStats()}});
+function drawBrandStats(){const keep=$('#tolRows').innerHTML;drawBrand();}
+$('#kidsChk').onchange=e=>{B.kids=e.target.checked;renderAll()};$('#enChk').onchange=e=>{B.en=e.target.checked;renderAll()};
+$('#saveProf').onclick=()=>{$('#saveMsg').textContent='Saved. Scores will refresh on all screens.';setTimeout(()=>$('#saveMsg').textContent='',2500)};
+
+/* ---------- review ---------- */
+function drawReview(){const rows=V.map(v=>({v,e:vEval(v)})).filter(({e})=>e.verdict==='Review'||e.override);
+ $('#revEmpty').style.display=rows.length?'none':'block';
+ $('#revTable').innerHTML=rows.length?`<tr><th>Video</th><th>Why it needs review</th><th>Evidence</th><th>Score</th><th>Decision</th></tr>`+rows.map(({v,e})=>{const sp=(v.spikes||[])[0];return`<tr><td><b>${v.t}</b><div class="small muted">${v.ch}</div></td><td>${e.reasons.join('; ')}</td><td class="small">${sp?`"${sp.quote}"`:'No explicit span; score driven by category tolerance'}</td><td>${e.score}</td><td>${e.override?`<span class="badge info">${e.override}</span> <button class="btn sm" data-ov="${v.id}:">Undo</button>`:`<input type="text" placeholder="Note (optional)" style="width:130px"> <button class="btn sm ok" data-ov="${v.id}:approved">Approve</button> <button class="btn sm bad" data-ov="${v.id}:blocked">Block</button>`}</td></tr>`}).join(''):''}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-ov]');if(o){const[id,d]=o.dataset.ov.split(':');if(d)OVR[id]=d;else delete OVR[id];renderAll()}});
+
+/* ---------- new campaign ---------- */
+let STEP=0;const CATLIST=['Running & Jogging','Fitness','Athletic Shoes','Health & Wellness','Outdoor Recreation','Personal Finance','Esports'],TONES=['Motivating','Expert','Joyful','Humorous','Calm'];
+let selCats=['Running & Jogging','Athletic Shoes'],selTones=['Motivating','Expert'],OBJ='Consideration';
+function drawNew(){$$('.pane').forEach((p,i)=>p.classList.toggle('on',i===STEP));$$('#stepper div').forEach((d,i)=>d.classList.toggle('on',i===STEP));
+ $('#prevStep').style.visibility=STEP?'visible':'hidden';$('#nextStep').style.display=STEP<2?'inline-block':'none';$('#genRec').style.display=STEP==2?'inline-block':'none';
+ $('#catChips').innerHTML=CATLIST.map(c=>`<span class="chip ${selCats.includes(c)?'on':''}" data-cat="${c}">${c}</span>`).join('');
+ $('#toneChips').innerHTML=TONES.map(c=>`<span class="chip ${selTones.includes(c)?'on':''}" data-tone="${c}">${c}</span>`).join('');
+ const ex=+$('#exRange').value;$('#exTxt').textContent=ex+'%';
+ const elig=Math.round(5000*(0.18+selCats.length*.06)*(1-ex/200)),imp=elig*340;
+ $('#forecast').innerHTML=`<div class="grid g2"><div class="card flat kpi"><div class="l">Suitable and relevant videos</div><div class="v">${elig.toLocaleString()}</div></div><div class="card flat kpi"><div class="l">Est. monthly impressions</div><div class="v">${fmtM(imp)}</div></div></div>
+ <div style="margin-top:10px"><h3>Where the inventory comes from</h3></div>`;
+ hbars($('#forecast').appendChild(document.createElement('div')),selCats.map((c,i)=>({l:c,v:Math.round(elig/selCats.length*(1.2-i*.15))})),v=>v.toLocaleString());
+ $('#forecast').insertAdjacentHTML('beforeend',`<div class="small muted" style="margin-top:8px">Forecast is illustrative. It excludes Blocked videos and the held-for-review set for the selected brand profile.</div>`)}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(c){const x=c.dataset.cat;selCats=selCats.includes(x)?selCats.filter(y=>y!==x):[...selCats,x];drawNew()}
+ const t=e.target.closest('[data-tone]');if(t){const x=t.dataset.tone;selTones=selTones.includes(x)?selTones.filter(y=>y!==x):[...selTones,x];drawNew()}});
+$('#nextStep').onclick=()=>{STEP=Math.min(2,STEP+1);drawNew()};$('#prevStep').onclick=()=>{STEP=Math.max(0,STEP-1);drawNew()};$('#exRange').oninput=drawNew;
+$$('#stepper div').forEach((d,i)=>d.onclick=()=>{STEP=i;drawNew()});
+const OBJHELP={Awareness:'Optimizes for qualified reach at the lowest effective cost (TrueCPM).',Consideration:'Optimizes for click-through rate and watch engagement.',Conversion:'Optimizes for conversion rate and return on ad spend.'};
+$$('#objSeg button').forEach(b=>b.onclick=()=>{$$('#objSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');OBJ=b.textContent;$('#objHelp').textContent=OBJHELP[OBJ]});
+
+/* ---------- workspace ---------- */
+const CAND={1:{rel:.91,b:[.93,1,.85,.9,1],p:[1.05,.96,.9]},2:{rel:.88,b:[.9,1,.9,.8,1],p:[.92,1.18,1.25]},13:{rel:.52,b:[.55,.4,.4,.7,1],p:[1.1,.88,.8],ex:true},7:{rel:.35,b:[.4,.1,.3,.6,1],p:[1,.85,.78]},4:{rel:.41,b:[.45,.3,.3,.5,1],p:[.98,1.02,1.05],ex:true},3:{rel:.22,b:[.3,.1,.2,.2,1],p:[.85,.9,.88]},5:{rel:.18,b:[.2,.1,.1,.3,1],p:[1,1,1]},9:{rel:.37,b:[.4,.3,.3,.4,1],p:[1.05,1,.95]},12:{rel:.15,b:[.2,.1,.1,.2,1],p:[1,1,1]},11:{rel:.12,b:[.1,.1,.1,.2,1],p:[1,1,1]}};
+let WOBJ=1,WSEL=1;
+function wsRows(){return Object.keys(CAND).map(id=>{const v=V.find(x=>x.id==id),e=vEval(v),c=CAND[id],perf=c.p[WOBJ];
+  const gate=e.verdict==='Suitable'?e.score/100:0;return{v,e,c,perf,gate,final:gate*c.rel*perf}})}
+function drawWorkspace(){const rows=wsRows(),ok=rows.filter(r=>r.gate>0).sort((a,b)=>b.final-a.final),ex=rows.filter(r=>r.gate==0);
+ const tot=ok.slice(0,6).reduce((a,r)=>a+r.final,0)||1;
+ if(!ok.find(r=>r.v.id===WSEL)&&ok[0])WSEL=ok[0].v.id;
+ $('#wsTable').innerHTML=`<tr><th>#</th><th>Video</th><th>Factors</th><th>Final</th><th>Daily $</th><th></th></tr>`+ok.map((r,i)=>`<tr class="click ${r.v.id===WSEL?'sel':''}" data-wsel="${r.v.id}"><td>${i+1}</td><td><b>${r.v.t}</b><div class="small muted">${r.v.iab[0].split(' > ').pop()}</div></td><td><div class="wf" title="suitability ${r.e.score}, relevance ${r.c.rel}, performance ${r.perf}"><i style="width:${r.gate*60}px;background:var(--c2)"></i><i style="width:${r.c.rel*60}px;background:var(--c1)"></i><i style="width:${Math.min(r.perf,1.3)/1.3*60}px;background:var(--c3)"></i></div></td><td><b>${r.final.toFixed(2)}</b></td><td>${i<6?'$'+Math.round(400*r.final/tot):'-'}</td><td>${r.c.ex?'<span class="badge info">Exploration</span>':''}</td></tr>`).join('');
+ $('#wsExcl').innerHTML=`<tr><th>Video</th><th>Status</th><th>Reason</th></tr>`+ex.map(r=>`<tr><td>${r.v.t}</td><td>${pill(r.e.verdict)}</td><td class="small muted">${r.e.verdict==='Review'?'Held for human review: ':''}${r.e.reasons.join('; ')}</td></tr>`).join('');
+ const s=rows.find(r=>r.v.id===WSEL);
+ if(s){const nm=['Semantic match','IAB topic overlap','Keyword and entity','Tone and intent','Language'];
+  $('#wsWhy').innerHTML=`<h2>Why this pick</h2><div><b>${s.v.t}</b></div><div class="small muted" style="margin:2px 0 8px">Final ${s.final.toFixed(2)} = suitability ${(s.gate).toFixed(2)} x relevance ${s.c.rel.toFixed(2)} x performance ${s.perf.toFixed(2)}</div>`;
+  const d=document.createElement('div');$('#wsWhy').appendChild(d);hbars(d,nm.map((n,i)=>({l:n,v:s.c.b[i]})),v=>v.toFixed(2),1);
+  $('#wsWhy').insertAdjacentHTML('beforeend',`<h3 style="margin-top:8px">Reasons</h3><ul style="margin:0 0 6px;padding-left:18px"><li>Matches ${s.v.iab[0].replace(' > ',' / ')}</li><li>${OBJ_NAMES[WOBJ]} prior ${s.perf>=1?'above':'below'} cluster average (${s.perf.toFixed(2)}x)</li></ul>${s.c.ex?'<div class="badge info">Chosen to learn: new cluster, limited data</div>':'<div class="badge ok">Chosen to exploit: proven performance</div>'}<h3 style="margin-top:8px">Risks</h3><div class="small">${s.v.r.some(x=>x>0)?s.v.r.map((l,i)=>l?`${CATS[i].s}: ${LV[l]}`:'').filter(Boolean).join('; '):'No sensitive content detected'}</div>`)}
+ $('#wsActions').innerHTML=`<div class="card flat"><b>Shift $1,200 from cluster "Esports recaps" to "Marathon training"</b><div class="small muted">Projected +9% CTR, suitability unchanged. Saturation: cluster at 62% of curve.</div><div class="row" style="margin-top:8px"><button class="btn sm pri">Approve action</button><button class="btn sm" data-ask="move">Ask Copilot</button></div></div>
+ <div class="card flat" style="margin-top:8px"><b>Pause "Stand-up specials" until reviewed</b><div class="small muted">Profanity at the tolerance limit; 14 videos waiting in the review queue.</div><div class="row" style="margin-top:8px"><button class="btn sm" data-go="review">Open queue</button></div></div>`}
+const OBJ_NAMES=['Awareness (TrueCPM)','Consideration (CTR)','Conversion (ROAS)'];
+document.addEventListener('click',e=>{const r=e.target.closest('[data-wsel]');if(r){WSEL=+r.dataset.wsel;drawWorkspace()}});
+$$('#wsObj button').forEach((b,i)=>b.onclick=()=>{$$('#wsObj button').forEach(x=>x.classList.remove('on'));b.classList.add('on');WOBJ=i;drawWorkspace()});
+const EXP={CSV:()=>'video_id,title,slot,final_score,daily_usd\n'+wsRows().filter(r=>r.gate>0).sort((a,b)=>b.final-a.final).slice(0,6).map(r=>`${r.v.id},"${r.v.t}",preroll,${r.final.toFixed(2)},`).join('\n'),
+ 'OpenRTB 2.6':()=>JSON.stringify({ext:{note:'illustrative'},site:{content:{data:[{name:'ctx-suitability',ext:{segtax:7,cids:['<IAB node ids>']}}]}},bcat:['<blocked category ids>'],cattax:7},null,2),
+ 'VAST / VMAP':()=>'<vmap:VMAP version="1.0">\n  <vmap:AdBreak timeOffset="start" breakType="linear"/>\n  <vmap:AdBreak timeOffset="00:07:30" breakType="linear"/>\n</vmap:VMAP>'};
+let EF='CSV';function drawExp(){$('#expPre').textContent=EXP[EF]();$$('#expFmt button').forEach(b=>b.classList.toggle('on',b.textContent===EF))}
+$('#exportBtn').onclick=()=>{$('#exportModal').classList.add('on');drawExp()};$('#expClose').onclick=()=>$('#exportModal').classList.remove('on');
+$$('#expFmt button').forEach(b=>b.onclick=()=>{EF=b.textContent;drawExp()});
+
+/* ---------- uplift ---------- */
+const UP=(()=>{const R=rng(42),N=60,ai=[],kw=[],rd=[];let a=0,k=0,r=0;for(let d=0;d<N;d++){const x=1-Math.exp(-(d+1)/12);
+ a=1.7+1.0*x+(R()-.5)*.05;k=1.8+.12*x+(R()-.5)*.05;r=1.55+(R()-.5)*.05;ai.push(a);kw.push(k);rd.push(r)}return{ai,kw,rd}})();
+function drawUplift(days,day){day=day||days;const sl=a=>a.slice(0,day);
+ lineChart($('#upChart'),[{d:sl(UP.rd),c:'--c4'},{d:sl(UP.kw),c:'--c3'},{d:sl(UP.ai),c:'--c1'}],{min:1.4,max:2.9,xl:['Day 1','Day '+Math.round(day/2),'Day '+day],fmt:v=>v.toFixed(1)+'%'});
+ const a=UP.ai[day-1],k=UP.kw[day-1],r=UP.rd[day-1];$('#upDay').textContent=`Day ${day} of ${days}`;
+ $('#upRes').innerHTML=`<table><tr><th>Strategy</th><th>CTR</th><th>Lift vs random</th></tr><tr><td>AI contextual + bandit</td><td><b>${a.toFixed(2)}%</b></td><td class="up">+${((a/r-1)*100).toFixed(0)}%</td></tr><tr><td>Keyword / category</td><td>${k.toFixed(2)}%</td><td>+${((k/r-1)*100).toFixed(0)}%</td></tr><tr><td>Random</td><td>${r.toFixed(2)}%</td><td>-</td></tr></table><div class="small muted" style="margin-top:8px">Simulated world, identical for all three strategies. Unsafe placements lower conversion in the simulator, so safety has a measurable cost.</div>`;
+ const arms=[['Marathon training',.031,.8],['Shoe reviews',.036,.9],['Recovery & fueling',.027,.6],['Eco documentaries',.021,.4],['Esports recaps',.025,.5]];
+ const w=day/60;$('#upBandit').innerHTML=arms.map(x=>{const half=.012*(1-.8*Math.min(1,w*x[2]*1.6))+.002,lo=x[1]-half,hi=x[1]+half;return`<div class="hb" style="grid-template-columns:150px 1fr 90px"><span>${x[0]}</span><div class="bar" style="position:relative"><i style="position:absolute;left:${lo/.05*100}%;width:${(hi-lo)/.05*100}%;background:var(--c1);opacity:.85"></i></div><span class="small">${(lo*100).toFixed(1)}-${(hi*100).toFixed(1)}%</span></div>`}).join('')+`<div class="small muted">Intervals narrow as impressions accumulate; wide bars are where the optimizer is still exploring.</div>`;
+ $('#upOpe').innerHTML=`<table><tr><th>Estimator</th><th>Estimated lift</th></tr><tr><td>Inverse propensity scoring</td><td>+${(((a/k)-1)*100*.92).toFixed(1)}%</td></tr><tr><td>Doubly robust</td><td>+${(((a/k)-1)*100*.97).toFixed(1)}%</td></tr><tr><td>Exploration share</td><td>${Math.max(5,15-day/6).toFixed(0)}%</td></tr></table><div class="small muted" style="margin-top:6px">Selection propensity is logged for every recommendation, which makes this check possible.</div>`}
+let upT=null;$('#upRun').onclick=()=>{const d=+$('#upDays').value;let i=1;clearInterval(upT);upT=setInterval(()=>{drawUplift(d,i);if(++i>d)clearInterval(upT)},90)};
+$('#upDays').onchange=()=>drawUplift(+$('#upDays').value);
+
+/* ---------- perf ---------- */
+const PERF={
+ 'IAB category':{CTR:[['Running & Jogging',3.4],['Fitness',2.9],['Personal Finance',2.6],['Food & Drink',2.0],['Tech News',2.12],['Esports',1.8]],CVR:[['Running & Jogging',1.4],['Personal Finance',1.1],['Fitness',.9],['Food & Drink',.7],['Tech News',.6],['Esports',.5]],TrueCPM:[['Esports',14.2],['Tech News',13.1],['Food & Drink',11.9],['Personal Finance',11.4],['Fitness',10.2],['Running & Jogging',9.6]]},
+ 'Sentiment':{CTR:[['Positive',2.9],['Neutral',2.2],['Negative',1.4]],CVR:[['Positive',1.0],['Neutral',.7],['Negative',.3]],TrueCPM:[['Negative',15.1],['Neutral',12.2],['Positive',10.8]]},
+ 'Suitability band':{CTR:[['90-100',3.0],['75-89',2.4],['50-74 (approved after review)',1.9]],CVR:[['90-100',1.1],['75-89',.8],['50-74 (approved after review)',.5]],TrueCPM:[['50-74 (approved after review)',14.0],['75-89',11.6],['90-100',10.4]]},
+ 'Channel':{CTR:[['Creator video',2.8],['Publisher video',2.4],['CTV',1.9]],CVR:[['Creator video',.9],['Publisher video',.8],['CTV',.6]],TrueCPM:[['CTV',17.0],['Publisher video',11.5],['Creator video',9.9]]}};
+let PD='IAB category',PM='CTR';
+function drawPerf(){const d=PERF[PD][PM];hbars($('#perfBars'),d.map(x=>({l:x[0],v:x[1]})),v=>PM==='TrueCPM'?'$'+v.toFixed(1):v.toFixed(2)+'%',PM==='TrueCPM'?18:PM==='CVR'?1.6:4)}
+$$('#perfDim button').forEach(b=>b.onclick=()=>{$$('#perfDim button').forEach(x=>x.classList.remove('on'));b.classList.add('on');PD=b.textContent;drawPerf()});
+$$('#perfMet button').forEach(b=>b.onclick=()=>{$$('#perfMet button').forEach(x=>x.classList.remove('on'));b.classList.add('on');PM=b.textContent;drawPerf()});
+
+/* ---------- gov ---------- */
+hbars($('#evalBars'),[['IAB topic macro-F1',.81],['Top-3 topic hit rate',.93],['Floor and High recall',.95],['Quote verification rate',.99],['Assistant numeric accuracy',.98],['Golden questions passed',.91]].map(x=>({l:x[0],v:x[1],c:'--c2'})),v=>v.toFixed(2),1);
+const HW={'lightweight-cpu':'Laptop, no GPU. Small judge model; captions only; metadata plus transcript pipeline.','standard-gpu':'Workstation, 8-16 GB VRAM. Mid-size judge, full classifiers, optional local speech-to-text.','deep-multimodal-gpu':'Server, 24 GB+ VRAM. Largest judge model plus shot detection, OCR and visual tags.'};
+function drawHW(t){$('#hwHelp').textContent=HW[t]} $$('#hwSeg button').forEach(b=>b.onclick=()=>{$$('#hwSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');drawHW(b.textContent)});drawHW('standard-gpu');
+
+/* ---------- copilot ---------- */
+const PROMPTS=[['Why did CTR drop in Tech News?','drop'],['Why was Street Fight blocked?','blocked'],['Where should I move $5,000?','move'],['Draft a trail-sock campaign','draft']];
+$('#cpPrompts').innerHTML=PROMPTS.map(p=>`<span class="chip" data-ask="${p[1]}">${p[0]}</span>`).join('');
+const ANS={
+ drop:{q:'Why did CTR drop in Tech News?',tr:['Routing: KPI diagnosis','Querying mart_campaign_kpis_daily','Checking anomalies table','Verifying numbers'],
+  a:`<b>Tech News CTR fell from a 7-day mean of 2.84% to 2.12% on Nov 18</b> (z = -2.3).<ul style="margin:6px 0 0;padding-left:18px"><li>Two high-volume videos were replaced by lower-relevance ones after a review-queue block.</li><li>Impressions were flat (+1%), so the drop is relevance, not delivery.</li></ul>Suggested: re-run matching with the review decisions applied.`,chart:[2.9,2.85,2.8,2.84,2.12,2.2],src:'SELECT ... FROM mart_campaign_kpis_daily WHERE category = "Tech News"'},
+ blocked:{q:'Why was Street Fight Compilation blocked for RunFast?',tr:['Routing: explain decision','Loading safety assessment and evidence','Verifying quotes'],
+  a:`<b>Blocked: High violence and High crime/harm</b> (tolerance is Medium or lower).<br>Evidence at 3:10-3:55: <i>"Watch this guy get knocked out cold on camera."</i> Verified verbatim in the transcript.<br>A keyword list would also block it, but for a different reason; the AI cites the actual treatment.`,src:'safety_assessments + video_segments (segment 6-8)'},
+ move:{q:'Where should I move $5,000 without relaxing our alcohol block?',tr:['Routing: optimization','Calling OptimizationService.propose_reallocation','Checking suitability gate and channel cap','Verifying numbers'],
+  a:`Proposal (needs your approval):<ul style="margin:6px 0;padding-left:18px"><li>Move <b>$3,200</b> to "Marathon training" (projected CTR +9%).</li><li>Move <b>$1,800</b> to "Shoe reviews" (conversion prior highest).</li></ul>Alcohol tolerance and every other guardrail are unchanged. No channel exceeds the 15% cap.`,approve:true,src:'OptimizationService.propose_reallocation(budget=5000)'},
+ draft:{q:'Draft a campaign for a trail-running sock launch',tr:['Routing: brief to campaign','Extracting objective, topics, tone','Running forecast','Preparing proposal for approval'],
+  a:`Draft ready:<ul style="margin:6px 0;padding-left:18px"><li>Objective: Consideration</li><li>Topics: Trail Running, Outdoor Recreation, Hiking</li><li>Tone: Motivating, Expert</li><li>Forecast: 1,420 suitable videos, about 480K monthly impressions</li></ul>Nothing is created until you confirm.`,approve:true,src:'Brief parser + forecast service'}};
+function addMsg(html,cls){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=cls==='u'?`<span>${html}</span>`:`<div class="bubble">${html}</div>`;$('#cpBody').appendChild(d);$('#cpBody').scrollTop=1e6;return d}
+function ask(key,text){const A=ANS[key];addMsg(text||(A?A.q:key),'u');
+ if(!A){addMsg('That is outside what I can help with here. I can answer questions about campaign performance, brand safety decisions, and optimization.','a');return}
+ const m=addMsg('<div class="trace"></div>','a');const tr=m.querySelector('.trace');let i=0;
+ const t=setInterval(()=>{if(i<A.tr.length){tr.innerHTML+=`<div><span class="ok">&#10003;</span> ${A.tr[i++]}</div>`;$('#cpBody').scrollTop=1e6}else{clearInterval(t);
+  let h=tr.outerHTML+A.a;if(A.chart){const w=A.chart.map(v=>`<i style="display:inline-block;width:12%;margin-right:2%;height:${v*14}px;background:var(--c1);vertical-align:bottom;border-radius:2px"></i>`).join('');h+=`<div style="margin-top:8px;height:50px;display:flex;align-items:flex-end"><span>${w}</span></div><div class="small muted">CTR %, last 6 days</div>`}
+  if(A.approve)h+=`<div class="card flat" style="margin-top:8px"><div class="row"><button class="btn sm pri">Approve</button><button class="btn sm">Edit</button><button class="btn sm">Dismiss</button></div></div>`;
+  h+=`<details><summary>Sources and verified query</summary><pre>${A.src}\nAll numbers above match tool output.</pre></details>`;m.querySelector('.bubble').innerHTML=h;$('#cpBody').scrollTop=1e6}},520)}
+function send(){const t=$('#cpIn').value.trim();if(!t)return;$('#cpIn').value='';const l=t.toLowerCase();
+ ask(/ctr|drop|fell/.test(l)?'drop':/block|why was/.test(l)?'blocked':/move|budget|realloc/.test(l)?'move':/draft|campaign/.test(l)?'draft':'x',t)}
+$('#cpSend').onclick=send;$('#cpIn').onkeydown=e=>{if(e.key==='Enter')send()};
+
+/* ---------- render ---------- */
+function renderAll(){drawBrand();drawCatalog();drawReview();drawInspector();drawWorkspace()}
+function drawAll(){drawHub();drawNew();renderAll();drawPerf();drawUplift(30)}
+drawAll();
+const initial=location.hash.replace('#','');show(TITLES[initial]?initial:'start');
+</script>
+</body>
+</html>

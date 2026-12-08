@@ -1,0 +1,10 @@
+CLICKABLE PROTOTYPE
+===================
+1. Extract the whole zip first (right-click > Extract All). Do not open it from inside the zip.
+2. Double-click Clickable-prototype.html. It opens in your browser (Chrome or Edge works best).
+3. Click 'Take the 2-min tour' on the home page for a guided walk-through.
+4. Use the moon icon (top right) to switch between light and dark.
+5. Click the Assistant button to try the AI assistant (pre-written answers).
+
+Everything in it is sample data. Campaign numbers are labelled 'simulated'.
+No internet is needed.

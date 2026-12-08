@@ -1,0 +1,30 @@
+AI AD PLATFORM: RESEARCH PACK - START HERE
+==========================================
+
+Nothing is built yet. This pack is for review and decisions.
+
+1. Extract the whole zip first (right-click > Extract All).
+2. Double-click 00_START-HERE.html (opens in your browser).
+
+If you only have 5 minutes:
+  - Open 02_Try-the-prototype/Clickable-prototype.html and press 'Take the 2-min tour'.
+
+If you have 20 minutes, read in this order:
+  - 01_Read-the-reports/Individual-reports/1-The-big-picture.md
+  - 01_Read-the-reports/Individual-reports/2-What-exists-and-the-data-we-can-use.md (sections 1 and 4)
+  - 01_Read-the-reports/Individual-reports/6-Plan-timeline-and-decisions.md
+
+Everything in one searchable page:
+  - 01_Read-the-reports/All-reports-searchable.html
+
+Folders:
+  01_Read-the-reports/All-reports-searchable.html  - All reports in one page with search. Best place to read.
+  01_Read-the-reports/All-reports-single-file.md  - The same reports as one plain text file.
+  01_Read-the-reports/Individual-reports/  - Each report as a separate file.
+  02_Try-the-prototype/Clickable-prototype.html  - The app preview you can click through (sample data).
+  02_Try-the-prototype/Screenshots/  - Pictures of each screen, if you do not want to open the app.
+  03_Data-files/  - Ontology data files for engineers.
+  04_Technical-deep-dives/  - Long technical versions of each report.
+  05_Extras-for-Cursor-users/  - Cursor-only visual summaries (optional).
+
+Campaign numbers are simulated. The prototype uses sample data.

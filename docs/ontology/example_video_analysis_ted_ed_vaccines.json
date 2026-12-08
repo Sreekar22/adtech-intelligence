@@ -1,0 +1,792 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "video_intelligence_analysis",
+  "analysis_metadata": {
+    "analysis_id": "example-ted-ed-vaccine-001",
+    "analyzed_at": "2026-11-24",
+    "analyzer": "Illustrative multimodal classification example",
+    "pipeline_version": "example-1.0",
+    "ontology_version": "1.0.0",
+    "analysis_status": "partially_assessed",
+    "coverage": {
+      "modules_assessed": [
+        "identity_and_source",
+        "topic_and_subject",
+        "content_format_and_purpose",
+        "visual_nature_and_style",
+        "knowledge_and_education",
+        "language_from_title_and_description"
+      ],
+      "modules_not_assessed": [
+        "full_transcript",
+        "frame_by_frame_visual_analysis",
+        "audio_analysis",
+        "brand_safety_full_scan",
+        "platform_analytics",
+        "campaign_specific_suitability"
+      ],
+      "limitations": [
+        "This example is grounded in publicly surfaced YouTube title, channel, publication date, view/like counts, and description.",
+        "No full transcript or frame-by-frame inspection was performed for this example; unverified details are marked unknown or not assessed.",
+        "The visual style is identified from the publisher description stating that the animation is by Cinematic; exact technique requires frame inspection.",
+        "Health-related subject classification describes the educational topic, not the health status of any person."
+      ]
+    }
+  },
+  "video": {
+    "identity_and_source": {
+      "video_id": "rb7TVW77ZCs",
+      "canonical_id": "youtube:rb7TVW77ZCs",
+      "platform_id": "rb7TVW77ZCs",
+      "asset_id": null,
+      "url": "https://www.youtube.com/watch?v=rb7TVW77ZCs",
+      "platform": "YouTube",
+      "source_type": "public_video",
+      "content_hash": null,
+      "title": "How do vaccines work? - Kelwalin Dhanasarnsombut",
+      "alternate_titles": [],
+      "description": "Learn the science behind how vaccines trigger an immune response and teach our bodies to recognize dangerous pathogens. The description also introduces Edward Jenner's early smallpox vaccination example and identifies Kelwalin Dhanasarnsombut as the lesson author.",
+      "publisher": "TED-Ed",
+      "creator": {
+        "name": "Kelwalin Dhanasarnsombut",
+        "id": null,
+        "channel_name": "TED-Ed",
+        "channel_id": null,
+        "channel_description": null,
+        "verified": true,
+        "creator_niche": [
+          "educational videos",
+          "science education"
+        ]
+      },
+      "publication": {
+        "published_at": "2015-01-12",
+        "uploaded_at": null,
+        "updated_at": null,
+        "recorded_at": null,
+        "ingested_at": null
+      },
+      "platform_metadata": {
+        "category": null,
+        "tags": [],
+        "hashtags": [],
+        "playlist": [],
+        "series": "TED-Ed lessons",
+        "season": null,
+        "episode": null
+      },
+      "geography": {
+        "declared_location": null,
+        "recording_location": null,
+        "country": null,
+        "region": null,
+        "city": null,
+        "scope": "general educational audience"
+      },
+      "rights": {
+        "copyright_owner": null,
+        "license": null,
+        "commercial_use_allowed": null,
+        "territories": [],
+        "attribution_required": null,
+        "expiry_date": null
+      },
+      "relationships": {
+        "duplicate_ids": [],
+        "related_video_ids": [],
+        "parent_video_id": null
+      }
+    },
+    "technical_media": {
+      "duration_seconds": null,
+      "width": null,
+      "height": null,
+      "aspect_ratio": null,
+      "orientation": null,
+      "resolution": null,
+      "container": null,
+      "video_codec": null,
+      "audio_codec": null,
+      "bitrate": null,
+      "frame_rate": null,
+      "color_space": null,
+      "hdr": null,
+      "audio_sample_rate": null,
+      "audio_channels": null,
+      "quality_diagnostics": {
+        "blur": null,
+        "pixelation": null,
+        "compression_artifacts": null,
+        "dropped_frames": null,
+        "audio_clipping": null,
+        "audio_video_sync_issue": null
+      }
+    }
+  },
+  "extraction": {
+    "text": {
+      "title_text": "How do vaccines work?",
+      "description_text": "Learn the science behind how vaccines trigger an immune response and teach our bodies to recognize dangerous pathogens.",
+      "transcript": null,
+      "transcript_language": "English (inferred from title and description; audio not independently checked)",
+      "transcript_source": null,
+      "captions_available": null,
+      "subtitles": [],
+      "ocr_spans": [],
+      "hashtags": [],
+      "keywords": [
+        "vaccines",
+        "immune response",
+        "pathogens",
+        "smallpox",
+        "Edward Jenner"
+      ],
+      "key_phrases": [
+        "how vaccines work",
+        "immune response",
+        "recognize dangerous pathogens"
+      ],
+      "named_entities": [
+        {
+          "name": "Edward Jenner",
+          "type": "person",
+          "evidence": "Video description"
+        },
+        {
+          "name": "TED-Ed",
+          "type": "publisher",
+          "evidence": "YouTube channel metadata"
+        },
+        {
+          "name": "Kelwalin Dhanasarnsombut",
+          "type": "person",
+          "evidence": "Title and description"
+        }
+      ],
+      "questions": [
+        "How do vaccines work?"
+      ],
+      "answers": [],
+      "instructions": [],
+      "disclaimers": [],
+      "quotes": [],
+      "numerical_claims": [],
+      "urls": [],
+      "transcript_quality": {
+        "completeness": null,
+        "alignment_confidence": null,
+        "unintelligible_spans": [],
+        "overlapping_speech": null
+      }
+    },
+    "audio": {
+      "languages": [],
+      "speakers": [],
+      "speaker_turns": [],
+      "speech_events": [],
+      "music_events": [],
+      "sound_events": [],
+      "ambient_events": [],
+      "silence_spans": [],
+      "audio_quality": {
+        "noise_level": null,
+        "speech_clarity": null,
+        "loudness_lufs": null,
+        "clipping": null,
+        "sync_quality": null
+      }
+    },
+    "visual": {
+      "scenes": [],
+      "shots": [],
+      "frames_sampled": [],
+      "objects": [],
+      "people_observations": [],
+      "animals": [],
+      "actions": [],
+      "environments": [],
+      "products": [],
+      "brands_and_logos": [],
+      "on_screen_text": [],
+      "graphics": [],
+      "visual_events": []
+    }
+  },
+  "classification": {
+    "topic_and_subject": {
+      "primary_category": "Education",
+      "secondary_categories": [
+        "Science",
+        "Biology",
+        "Immunology",
+        "Health education"
+      ],
+      "topic_hierarchy": [
+        "Education",
+        "Science education",
+        "Biology",
+        "Immunology",
+        "Vaccination"
+      ],
+      "topics": [
+        "vaccine mechanism",
+        "immune response",
+        "pathogens",
+        "immune recognition",
+        "history of vaccination"
+      ],
+      "subtopics": [
+        "antibodies",
+        "immune system",
+        "smallpox vaccination history"
+      ],
+      "main_subject": [
+        "how vaccines work"
+      ],
+      "supporting_subjects": [
+        "immune system",
+        "Edward Jenner",
+        "smallpox"
+      ],
+      "entities": [
+        "vaccines",
+        "immune response",
+        "pathogens",
+        "Edward Jenner"
+      ],
+      "topic_confidence": 0.98,
+      "topic_concentration": null,
+      "topic_diversity": null,
+      "evergreen_or_trending": "evergreen educational topic"
+    },
+    "industry_and_perspective": {
+      "industries": [
+        "Education",
+        "Healthcare education",
+        "Science communication"
+      ],
+      "subindustries": [
+        "educational media",
+        "public science communication"
+      ],
+      "perspectives": [
+        "scientific",
+        "educational",
+        "historical"
+      ],
+      "business_models": [],
+      "market_context": [],
+      "commercial_sectors_relevant": [
+        "education technology",
+        "science learning"
+      ]
+    },
+    "content_format_and_purpose": {
+      "primary_format": "educational explainer",
+      "secondary_formats": [
+        "animated lesson"
+      ],
+      "content_purpose": [
+        "inform",
+        "educate",
+        "explain"
+      ],
+      "communication_intents": [
+        "explain a biological process",
+        "build scientific understanding"
+      ],
+      "intended_viewer_outcomes": [
+        "understand the basic mechanism of vaccination"
+      ],
+      "content_type": "educational science video",
+      "format_confidence": 0.95
+    },
+    "visual_nature_and_style": {
+      "dominant_rendering_style": "animation",
+      "secondary_rendering_styles": [],
+      "realism_level": "not assessed",
+      "animation_types": [
+        "animated educational visuals; exact subtype not verified"
+      ],
+      "synthetic_visual_likelihood": null,
+      "mixed_media_components": []
+    },
+    "production_and_capture": {
+      "capture_methods": [],
+      "production_style": [
+        "professionally produced educational animation (inferred from publisher description)"
+      ],
+      "editing_methods": [],
+      "production_polish": null,
+      "stock_footage_likelihood": null,
+      "UGC_likelihood": null,
+      "AI_production_indicators": []
+    },
+    "cinematography": {
+      "shot_types": [],
+      "viewpoints": [],
+      "camera_movements": [],
+      "temporal_capture_effects": [],
+      "shot_scale_distribution": {}
+    },
+    "audio_and_narration": {
+      "presentation_mode": [
+        "not assessed"
+      ],
+      "voice_types": [],
+      "music_types": [],
+      "sound_design": [],
+      "speech_music_ratio": null,
+      "silence_ratio": null
+    },
+    "editing_and_pacing": {
+      "editing_style": [],
+      "pacing": null,
+      "cut_frequency": null,
+      "transition_frequency": null,
+      "average_shot_length_seconds": null
+    },
+    "storytelling_and_structure": {
+      "narrative_styles": [
+        "explanatory"
+      ],
+      "information_structures": [
+        "question-led explanation"
+      ],
+      "sections": [],
+      "opening_hook": "question-led title",
+      "conclusion_type": null,
+      "topic_cohesion": null
+    },
+    "sentiment_emotion_and_tone": {
+      "overall_sentiment": null,
+      "emotions": [],
+      "tone_labels": [
+        "educational / explanatory (inferred)"
+      ],
+      "speaker_emotions": [],
+      "emotional_progression": []
+    },
+    "stance_and_viewpoints": {
+      "stances": [],
+      "stance_targets": [],
+      "agreement_disagreement_patterns": [],
+      "viewpoint_diversity": null,
+      "stance_changes": []
+    },
+    "language_and_linguistics": {
+      "primary_language": "English (metadata-based inference)",
+      "secondary_languages": [],
+      "dialects": [],
+      "code_switching": null,
+      "register": "educational (inferred)",
+      "vocabulary_complexity": null,
+      "reading_level": null,
+      "technical_terminology": [
+        "immune response",
+        "pathogens",
+        "vaccines"
+      ]
+    },
+    "knowledge_and_education": {
+      "knowledge_types": [
+        "scientific",
+        "biological",
+        "historical"
+      ],
+      "depth_level": "general educational explainer (estimated; verify transcript)",
+      "assumed_prior_knowledge": [],
+      "learning_objectives": [
+        "understand how vaccines stimulate an immune response"
+      ],
+      "skills_taught": [],
+      "concepts": [
+        "vaccination",
+        "immune response",
+        "pathogen recognition"
+      ],
+      "practical_applicability": "general scientific literacy",
+      "knowledge_novelty": "established scientific knowledge"
+    },
+    "claims_evidence_and_argumentation": {
+      "claims": [],
+      "evidence_sources": [],
+      "argument_patterns": [
+        "explanatory cause-and-effect (inferred from stated topic)"
+      ],
+      "unsupported_claims": [],
+      "contradictions": [],
+      "fact_check_status": "not assessed"
+    },
+    "contextual_and_situational": {
+      "contexts": [
+        "scientific",
+        "educational",
+        "historical"
+      ],
+      "geographic_scope": "general",
+      "historical_period": "includes historical reference to Edward Jenner",
+      "cultural_references": [],
+      "event_references": [],
+      "context_dependencies": []
+    },
+    "creator_and_channel": {
+      "creator_niche": [
+        "science education"
+      ],
+      "expertise_signals": [
+        "lesson credited to an identified author"
+      ],
+      "authority_signals": [
+        "TED-Ed verified publisher channel"
+      ],
+      "channel_topic_distribution": [],
+      "sponsorship_history": [],
+      "creator_video_topic_match": "consistent with educational science publisher"
+    },
+    "audience_and_targeting": {
+      "intended_audience_segments": [
+        "students",
+        "general science learners",
+        "educators"
+      ],
+      "interest_clusters": [
+        "biology",
+        "science",
+        "health education"
+      ],
+      "professional_contexts": [
+        "education"
+      ],
+      "B2B_or_B2C": "primarily B2C educational audience",
+      "beginner_or_advanced": "general audience / beginner-friendly likely",
+      "geographic_relevance": [
+        "broad international relevance"
+      ],
+      "audience_affinity": [
+        "science learning"
+      ],
+      "audience_overlap_estimates": []
+    },
+    "brand_safety_and_risk": {
+      "risk_categories": [],
+      "risk_events": [],
+      "risk_severity": null,
+      "risk_frequency": null,
+      "baseline_brand_safety_score": null,
+      "contextual_mitigations": [],
+      "human_review_required": true
+    },
+    "brand_suitability": {
+      "campaign_specific": true,
+      "advertiser_id": null,
+      "campaign_id": null,
+      "brand_category_fit": [
+        "education technology",
+        "science learning resources"
+      ],
+      "campaign_objective_fit": null,
+      "inclusion_matches": [],
+      "exclusion_matches": [],
+      "conflicts": [],
+      "suitability_score": null,
+      "explanation": "Cannot assign a definitive campaign suitability score without advertiser rules and full content review."
+    },
+    "commercial_and_advertising": {
+      "brand_mentions": [],
+      "logo_appearances": [],
+      "product_appearances": [],
+      "sponsorships": [],
+      "affiliate_signals": [],
+      "promotional_codes": [],
+      "purchase_intent_signals": [],
+      "commercial_intent": [],
+      "competitor_mentions": [],
+      "existing_ad_placements": [],
+      "ad_opportunities": [],
+      "commercial_message_density": null
+    },
+    "viewer_journey_and_CTA": {
+      "funnel_stages": [
+        "awareness",
+        "learning"
+      ],
+      "problem_awareness": null,
+      "solution_awareness": null,
+      "purchase_objections": [],
+      "calls_to_action": [],
+      "expected_viewer_behaviors": [
+        "learn / understand"
+      ]
+    },
+    "freshness_and_event_lifecycle": {
+      "freshness_type": "evergreen educational content",
+      "reference_dates": [
+        "2015-01-12 publication date"
+      ],
+      "validity_period": null,
+      "expiry_date": null,
+      "update_frequency_required": "low to moderate; review if scientific guidance changes",
+      "event_lifecycle_stages": [],
+      "time_to_obsolescence_estimate": "low for basic mechanism; medical guidance should be checked against current authoritative sources"
+    },
+    "social_interaction_and_group_dynamics": {
+      "interaction_types": [],
+      "participants": [],
+      "speaker_turn_distribution": [],
+      "dominant_speaker": null,
+      "interruptions": [],
+      "agreement_patterns": [],
+      "disagreement_patterns": [],
+      "consensus_signals": []
+    },
+    "accessibility_and_inclusivity": {
+      "captions": null,
+      "subtitles": [],
+      "transcript_available": null,
+      "audio_description": null,
+      "sign_language": null,
+      "readability": null,
+      "sensory_accessibility_flags": []
+    },
+    "privacy_and_personal_information": {
+      "exposure_events": [],
+      "PII_categories_detected": [],
+      "confidential_information_detected": [],
+      "redaction_recommended": null
+    },
+    "cultural_representation_and_sensitivity": {
+      "cultural_references": [],
+      "representation_attributes": [],
+      "stereotype_indicators": [],
+      "discriminatory_framing_flags": [],
+      "review_required": null
+    },
+    "information_density_and_complexity": {
+      "information_density": null,
+      "concept_density": null,
+      "data_density": null,
+      "terminology_density": null,
+      "cognitive_load_estimate": null,
+      "claims_per_minute": null,
+      "concepts_per_minute": null,
+      "topic_changes_per_minute": null,
+      "information_overload": null
+    },
+    "originality_and_contribution": {
+      "content_origin": "publisher-produced lesson; exact source-footage provenance not assessed",
+      "intellectual_contribution_types": [
+        "educational explanation",
+        "scientific communication"
+      ],
+      "novelty_estimate": null,
+      "source_overlap": null,
+      "transformative_contribution": null
+    },
+    "entity_relationships_and_spatial": {
+      "entities": [
+        "vaccines",
+        "immune response",
+        "pathogens",
+        "Edward Jenner"
+      ],
+      "relationships": [
+        {
+          "subject": "vaccines",
+          "predicate": "trigger",
+          "object": "immune response",
+          "basis": "video description"
+        },
+        {
+          "subject": "immune response",
+          "predicate": "helps_recognize",
+          "object": "dangerous pathogens",
+          "basis": "video description"
+        }
+      ],
+      "interaction_graph": [],
+      "spatial_relations": [],
+      "co_occurrence_patterns": []
+    },
+    "uncertainty_and_prediction": {
+      "predictions": [],
+      "scenarios": [],
+      "risk_communications": [],
+      "uncertainty_level": null,
+      "prediction_horizon": null
+    },
+    "external_references": {
+      "sources": [
+        {
+          "source_name": "YouTube video listing",
+          "source_type": "platform_metadata",
+          "source_url": "https://www.youtube.com/watch?v=rb7TVW77ZCs"
+        }
+      ],
+      "source_diversity": null,
+      "citation_density": null,
+      "external_context_dependency": null
+    },
+    "competitive_advertising_environment": {
+      "brand_count": null,
+      "competitor_count": null,
+      "category_conflicts": [],
+      "sponsor_saturation": null,
+      "adjacency_opportunities": [],
+      "adjacency_conflicts": []
+    },
+    "reliability_and_interpretability": {
+      "cross_modal_agreement": null,
+      "metadata_consistency": "title and description are topically consistent",
+      "ambiguity_level": "low for broad topic; detailed scene-level labels unassessed",
+      "unclassified_segments": [],
+      "evidence_traceability": "metadata-level evidence available",
+      "classification_confidence": 0.93,
+      "limitations": [
+        "No transcript or frame-level review"
+      ],
+      "review_flags": [
+        "Verify animation subtype and audio characteristics from the actual media"
+      ]
+    },
+    "out_of_the_box_signals": {
+      "title_content_mismatch": null,
+      "thumbnail_content_mismatch": null,
+      "opening_hook_strength": null,
+      "retention_devices": [],
+      "sponsorship_transparency": null,
+      "actionability": [
+        "build scientific understanding"
+      ],
+      "market_signals": [],
+      "sustainability_claims": [],
+      "safety_instruction_quality": null,
+      "distribution_restrictions": []
+    }
+  },
+  "metrics": {
+    "platform_performance": {
+      "views": 3521396,
+      "unique_viewers": null,
+      "likes": 45000,
+      "dislikes": null,
+      "comments": null,
+      "shares": null,
+      "saves": null,
+      "watch_time_seconds": null,
+      "average_view_duration_seconds": null,
+      "retention_curve": [],
+      "completion_rate": null,
+      "CTR": null,
+      "engagement_rate": null,
+      "view_velocity": null,
+      "replay_rate": null,
+      "skip_rate": null,
+      "measurement_window": "Values as surfaced in the YouTube search result; capture timestamp not independently normalized",
+      "source": "YouTube listing surfaced by web search"
+    },
+    "derived_intelligence_scores": {
+      "content_affinity": null,
+      "contextual_adjacency": null,
+      "semantic_similarity": null,
+      "topic_concentration": null,
+      "commercial_relevance": null,
+      "audience_overlap": null,
+      "content_differentiation": null,
+      "knowledge_transfer_potential": null,
+      "behavioral_influence_potential": null,
+      "brand_association_potential": null,
+      "contextual_sensitivity": null,
+      "content_longevity": null,
+      "interpretive_ambiguity": null,
+      "emotional_intensity_variation": null
+    },
+    "score_metadata": {
+      "scale": null,
+      "model_version": null,
+      "calibration_date": null,
+      "confidence": null,
+      "limitations": [
+        "No derived scores assigned without a calibrated scoring model."
+      ]
+    }
+  },
+  "temporal_annotations": {
+    "scenes": [],
+    "shots": [],
+    "topic_segments": [],
+    "speaker_turns": [],
+    "claims": [],
+    "risk_events": [],
+    "brand_occurrences": [],
+    "product_occurrences": [],
+    "CTA_events": [],
+    "ad_opportunities": []
+  },
+  "campaign_evaluations": [],
+  "knowledge_graph": {
+    "nodes": [
+      {
+        "id": "vaccines",
+        "type": "concept"
+      },
+      {
+        "id": "immune_response",
+        "type": "concept"
+      },
+      {
+        "id": "pathogens",
+        "type": "concept"
+      },
+      {
+        "id": "edward_jenner",
+        "type": "person"
+      }
+    ],
+    "edges": [
+      {
+        "source": "vaccines",
+        "relation": "trigger",
+        "target": "immune_response"
+      },
+      {
+        "source": "immune_response",
+        "relation": "helps_recognize",
+        "target": "pathogens"
+      }
+    ]
+  },
+  "quality_and_governance": {
+    "provenance": [
+      {
+        "field_group": "title_creator_publication_engagement_description",
+        "source": "YouTube search result",
+        "reference": "turn424634youtube0",
+        "status": "externally_sourced"
+      },
+      {
+        "field_group": "topic_and_learning_intent",
+        "source": "YouTube title and description",
+        "reference": "turn424634youtube0",
+        "status": "inferred_from_metadata"
+      }
+    ],
+    "human_review": {
+      "required": true,
+      "status": "pending",
+      "notes": [
+        "Review complete video before assigning safety, detailed visual, audio, or campaign suitability labels."
+      ]
+    },
+    "privacy_review": {
+      "required": null,
+      "status": "not_assessed",
+      "notes": []
+    },
+    "policy_checks": [],
+    "known_limitations": [
+      "This is an illustrative partial processing example, not a full forensic analysis of the video."
+    ],
+    "audit_trail": []
+  }
+}

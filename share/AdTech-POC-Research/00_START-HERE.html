@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start here: AI Ad Platform research pack</title>
+<style>
+:root{--bg:#faf8f6;--fg:#1d1b20;--muted:#6a6670;--card:#fff;--line:#e8e3df;--accent:#6c4bff}
+@media (prefers-color-scheme:dark){:root{--bg:#141317;--fg:#f1eff4;--muted:#a19dab;--card:#1d1b22;--line:#2d2a33;--accent:#a591ff}}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px 22px 80px}
+h1{font-size:34px;margin:0 0 6px;letter-spacing:-.02em} h2{font-size:22px;margin:42px 0 12px}
+p.lead{color:var(--muted);font-size:18px;margin:0 0 24px}
+a{color:var(--accent)} code{background:var(--line);padding:1px 6px;border-radius:5px;font-size:13px}
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.path{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.path b{display:block;font-size:20px} .path small{color:var(--muted)}
+.path ol{margin:10px 0 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top} th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+ul.f li{margin:8px 0}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure img{width:100%;display:block} figcaption{padding:8px 10px;font-size:13px;color:var(--muted)}
+.note{background:var(--card);border-left:4px solid var(--accent);padding:12px 16px;border-radius:8px;margin:18px 0}
+@media (max-width:760px){.paths,.gal{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>AI Ad Platform: research pack</h1>
+<p class="lead">Everything we researched, designed and planned for the AdTech Intelligence POC, in plain words. Nothing is built yet. This pack is for review and decisions.</p>
+
+<h2>What is this project?</h2>
+<p>Companies pay to show video ads. The big question is <b>which video should the ad appear next to?</b> Today that is decided by tracking people (fading away) or by blocking scary words (too blunt). Our idea: <b>understand what a video is really about, check it is safe for one specific brand, pick the best videos for a campaign, and learn from results.</b> Free open-source tools only, running on our own computer.</p>
+
+<h2>Choose how much time you have</h2>
+<div class="paths">
+ <div class="path"><b>5 minutes</b><small>Just the idea</small><ol>
+  <li>Read "Key findings" below</li>
+  <li>Open the <a href="02_Try-the-prototype/Clickable-prototype.html">clickable prototype</a> and press "Take the 2-min tour"</li></ol></div>
+ <div class="path"><b>20 minutes</b><small>Idea, evidence and plan</small><ol>
+  <li><a href="01_Read-the-reports/Individual-reports/1-The-big-picture.md">1. The big picture</a></li>
+  <li>Skim <a href="01_Read-the-reports/Individual-reports/2-What-exists-and-the-data-we-can-use.md">2. What already exists</a> (sections 1 and 4)</li>
+  <li><a href="01_Read-the-reports/Individual-reports/6-Plan-timeline-and-decisions.md">6. Plan and decisions</a></li></ol></div>
+ <div class="path"><b>1 hour</b><small>The whole picture</small><ol>
+  <li>Open <a href="01_Read-the-reports/All-reports-searchable.html">All-reports-searchable.html</a></li>
+  <li>Read reports 1 to 6 in order</li>
+  <li>Click through the prototype</li></ol></div>
+</div>
+
+<h2>Key findings (the short version)</h2>
+<ul class="f"><li><b>Keyword blocking is too blunt.</b> Industry studies found about 4 in 10 to 5 in 10 harmless news pages get wrongly blocked. Understanding meaning instead rescues them.</li><li><b>Nobody has built the whole thing for free.</b> We reviewed about 50 open-source projects, 13 reports, 7 papers and 16 products. We reuse the parts and build the brain.</li><li><b>Safe and suitable are different.</b> &#x27;Safe&#x27; is the same for every brand. &#x27;Suitable&#x27; follows one brand&#x27;s own rules and updates instantly when they change a slider.</li><li><b>Every flag comes with proof.</b> A risk flag must carry an exact quote and time from the video. Nothing &#x27;not yet checked&#x27; is ever treated as safe.</li><li><b>Reading text gets us most of the way.</b> Research shows text-only checks reach about 97% of what picture-and-sound checks do, so the POC starts with transcripts. Pictures can come later.</li><li><b>There is no public data linking videos to ad results.</b> So campaign numbers come from a clearly labelled simulator. Free datasets cover everything else; 3 risk areas we label ourselves.</li><li><b>A video has 42 separate qualities.</b> Topic, viewpoint, format, purpose and more are kept apart. Anything we cannot check is shown as &#x27;not checked&#x27;, never assumed fine.</li><li><b>It is affordable and private.</b> Free open-source tools only, running on our own computer. No paid AI, no tracking of viewers. About 8 weeks with 2 engineers.</li></ul>
+
+<h2>The reports, in reading order</h2>
+<table><tr><th>Report</th><th>What it covers</th><th>Reading time</th><th>Best for</th></tr>
+<tr><td><a href="01_Read-the-reports/Individual-reports/1-The-big-picture.md">1. The big picture</a></td><td>What we are building, why it matters, who uses it.</td><td>5 min</td><td>Everyone</td></tr>
+<tr><td><a href="01_Read-the-reports/Individual-reports/2-What-exists-and-the-data-we-can-use.md">2. What already exists, and the data we can use</a></td><td>Existing tools, reports, papers, and free datasets for every feature.</td><td>15 min</td><td>Everyone</td></tr>
+<tr><td><a href="01_Read-the-reports/Individual-reports/3-Tools-models-and-data.md">3. Tools, models and data</a></td><td>The free tools and models we plan to use, and how strong a computer is needed.</td><td>4 min</td><td>Tech-curious</td></tr>
+<tr><td><a href="01_Read-the-reports/Individual-reports/4-How-it-is-built.md">4. How the system is built</a></td><td>The design: how a video is studied, scored, matched and explained.</td><td>9 min</td><td>Tech-curious</td></tr>
+<tr><td><a href="01_Read-the-reports/Individual-reports/5-What-a-video-can-tell-us.md">5. Everything a video can tell us</a></td><td>The 42 areas of video understanding and what we will and will not do.</td><td>5 min</td><td>Tech-curious</td></tr>
+<tr><td><a href="01_Read-the-reports/Individual-reports/6-Plan-timeline-and-decisions.md">6. Plan, timeline and risks</a></td><td>8-week plan, quality targets, risks, and the decisions we need.</td><td>6 min</td><td>Decision makers</td></tr>
+</table>
+<p style="color:var(--muted);font-size:14px">Reading times are rough (about 200 words a minute). Links open the .md files in a text editor; the searchable page is easier to read.</p>
+
+<h2>What is in this pack</h2>
+<table><tr><th>Where</th><th>What it is</th><th>How to open</th></tr>
+<tr><td><a href="01_Read-the-reports/All-reports-searchable.html"><code>01_Read-the-reports/All-reports-searchable.html</code></a></td><td>All reports in one page with search. Best place to read.</td><td>Double-click</td></tr>
+<tr><td><a href="01_Read-the-reports/All-reports-single-file.md"><code>01_Read-the-reports/All-reports-single-file.md</code></a></td><td>The same reports as one plain text file.</td><td>Any text editor</td></tr>
+<tr><td><a href="01_Read-the-reports/Individual-reports/"><code>01_Read-the-reports/Individual-reports/</code></a></td><td>Each report as a separate file.</td><td>Any text editor</td></tr>
+<tr><td><a href="02_Try-the-prototype/Clickable-prototype.html"><code>02_Try-the-prototype/Clickable-prototype.html</code></a></td><td>The app preview you can click through (sample data).</td><td>Double-click</td></tr>
+<tr><td><a href="02_Try-the-prototype/Screenshots/"><code>02_Try-the-prototype/Screenshots/</code></a></td><td>Pictures of each screen, if you do not want to open the app.</td><td>Image viewer</td></tr>
+<tr><td><a href="03_Data-files/"><code>03_Data-files/</code></a></td><td>Ontology data files for engineers.</td><td>Skip if non-technical</td></tr>
+<tr><td><a href="04_Technical-deep-dives/"><code>04_Technical-deep-dives/</code></a></td><td>Long technical versions of each report.</td><td>Only for detail</td></tr>
+<tr><td><a href="05_Extras-for-Cursor-users/"><code>05_Extras-for-Cursor-users/</code></a></td><td>Cursor-only visual summaries (optional).</td><td>Skip</td></tr>
+</table>
+<div class="note"><b>Tip:</b> extract the whole zip before opening anything (right-click, Extract All). The prototype and links only work from the extracted folder.</div>
+
+<h2>Screens in the prototype</h2>
+<div class="gal"><figure><a href="02_Try-the-prototype/Screenshots/hub.png"><img loading="lazy" src="02_Try-the-prototype/Screenshots/hub.png" alt="Home hub: key numbers, alerts and tips"></a><figcaption>Home hub: key numbers, alerts and tips</figcaption></figure><figure><a href="02_Try-the-prototype/Screenshots/explore.png"><img loading="lazy" src="02_Try-the-prototype/Screenshots/explore.png" alt="Content Explorer: browse videos, filter by topic and viewpoint"></a><figcaption>Content Explorer: browse videos, filter by topic and viewpoint</figcaption></figure><figure><a href="02_Try-the-prototype/Screenshots/video.png"><img loading="lazy" src="02_Try-the-prototype/Screenshots/video.png" alt="One video: timeline, risk map, ad spots (title does not match speech)"></a><figcaption>One video: timeline, risk map, ad spots (title does not match speech)</figcaption></figure><figure><a href="02_Try-the-prototype/Screenshots/video-ipl.png"><img loading="lazy" src="02_Try-the-prototype/Screenshots/video-ipl.png" alt="One video: &#x27;Content DNA&#x27; card showing what we know and do not know"></a><figcaption>One video: &#x27;Content DNA&#x27; card showing what we know and do not know</figcaption></figure><figure><a href="02_Try-the-prototype/Screenshots/ingest.png"><img loading="lazy" src="02_Try-the-prototype/Screenshots/ingest.png" alt="Add Videos: watch each video get studied step by step"></a><figcaption>Add Videos: watch each video get studied step by step</figcaption></figure><figure><a href="02_Try-the-prototype/Screenshots/brand.png"><img loading="lazy" src="02_Try-the-prototype/Screenshots/brand.png" alt="Brand DNA: set what a brand accepts and avoids"></a><figcaption>Brand DNA: set what a brand accepts and avoids</figcaption></figure><figure><a href="02_Try-the-prototype/Screenshots/campaigns.png"><img loading="lazy" src="02_Try-the-prototype/Screenshots/campaigns.png" alt="Campaign list"></a><figcaption>Campaign list</figcaption></figure><figure><a href="02_Try-the-prototype/Screenshots/campaign.png"><img loading="lazy" src="02_Try-the-prototype/Screenshots/campaign.png" alt="Campaign workspace: ranked picks with reasons and budget advice"></a><figcaption>Campaign workspace: ranked picks with reasons and budget advice</figcaption></figure><figure><a href="02_Try-the-prototype/Screenshots/uplift.png"><img loading="lazy" src="02_Try-the-prototype/Screenshots/uplift.png" alt="Test Lab: proves the system learns, using practice data"></a><figcaption>Test Lab: proves the system learns, using practice data</figcaption></figure><figure><a href="02_Try-the-prototype/Screenshots/review.png"><img loading="lazy" src="02_Try-the-prototype/Screenshots/review.png" alt="Review Queue: borderline videos for a person to decide"></a><figcaption>Review Queue: borderline videos for a person to decide</figcaption></figure><figure><a href="02_Try-the-prototype/Screenshots/gov.png"><img loading="lazy" src="02_Try-the-prototype/Screenshots/gov.png" alt="Trust and Checks: models in use, accuracy, safety rules"></a><figcaption>Trust and Checks: models in use, accuracy, safety rules</figcaption></figure><figure><a href="02_Try-the-prototype/Screenshots/guide.png"><img loading="lazy" src="02_Try-the-prototype/Screenshots/guide.png" alt="Guide: how to use the prototype"></a><figcaption>Guide: how to use the prototype</figcaption></figure></div>
+
+<h2>Decisions we need from you</h2>
+<p>If we hear nothing, the default is used.</p>
+<ol><li><b>Computer:</b> What graphics card is available, if any (default: 8-12 GB card)</li><li><b>Video source:</b> Datasets cleared for AI (default) or YouTube scraping (needs a legal check)</li><li><b>Languages:</b> English first, then 1-2 more (default), or many from the start</li><li><b>Team and time:</b> 2 engineers, 8 weeks (default)</li><li><b>Demo audience:</b> Business people (default) or technical reviewers</li><li><b>Models with usage terms:</b> Allowed but optional (default), or fully open only</li><li><b>Project name:</b> Currently &#x27;adtech-intelligence-poc&#x27;</li></ol>
+
+<h2>Please remember</h2>
+<ul>
+<li>Campaign numbers in the prototype are <b>simulated</b>. No public data links video content to real ad results.</li>
+<li>The prototype shows sample data with pre-written assistant answers. It is a design preview, not working software.</li>
+<li>Questions or feedback are welcome on any page. Even "this part is unclear" helps.</li>
+</ul>
+</main></body></html>

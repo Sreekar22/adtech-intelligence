@@ -1,0 +1,9 @@
+TECHNICAL DEEP DIVES
+====================
+Longer, more detailed versions of the reports (tables, formulas, API lists, tool names).
+Read the plain versions in 01_Read-the-reports first. Come here only for detail.
+
+Matching plain versions: 00-background-research = report 1, 00b-existing-landscape-catalog = report 2,
+01-research = report 3, 02-architecture = report 4, 04-ontology-integration = report 5, 03-plan-and-timeline = report 6.
+Paths inside these files such as 'docs/...' refer to the original project folder and may not exist in this pack.
+The older prototype mock-up was left out because the current prototype replaces it.

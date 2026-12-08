@@ -1,0 +1,2549 @@
+{
+  "ontology": {
+    "name": "Comprehensive Video Intelligence and AdTech Classification Ontology",
+    "version": "1.0.0",
+    "purpose": "A modular, extensible taxonomy for extracting, classifying, scoring, and reasoning about video content for discovery, contextual advertising, brand safety, campaign suitability, audience understanding, and analytics.",
+    "design_principles": [
+      "Separate observable facts, model-inferred attributes, external platform metrics, and derived scores.",
+      "Use multi-label classification rather than forcing every video into one mutually exclusive category.",
+      "Support video-level, scene-level, segment-level, frame-level, and timestamp-level annotations.",
+      "Allow multiple simultaneous values across independent dimensions.",
+      "Attach confidence, evidence, provenance, and timestamps to important classifications.",
+      "Do not infer sensitive personal attributes about identifiable people.",
+      "Treat advertiser suitability as campaign-specific and distinct from baseline brand safety.",
+      "Support unknown, not_applicable, unavailable, and not_assessed states."
+    ],
+    "value_conventions": {
+      "classification": "Use controlled vocabulary where possible; permit additional free-text labels with ontology identifiers.",
+      "confidence": "Numeric value from 0.0 to 1.0.",
+      "timestamps": "Seconds from the beginning of the video, represented as start_seconds and end_seconds.",
+      "scores": "Document scale, direction, model version, and calibration; do not assume all scores share the same scale.",
+      "evidence": "Store a concise supporting observation, transcript span, frame reference, audio event, metadata field, or external source.",
+      "null_handling": "Use null for unknown values; use status fields to distinguish unknown from not applicable."
+    },
+    "annotation_scopes": [
+      "video",
+      "scene",
+      "shot",
+      "segment",
+      "frame",
+      "audio_event",
+      "transcript_span",
+      "entity_occurrence",
+      "claim",
+      "brand_occurrence",
+      "ad_opportunity"
+    ]
+  },
+  "modules": {
+    "01_video_identity_and_source_metadata": {
+      "purpose": "Identify the asset and capture source/platform-provided metadata.",
+      "fields": {
+        "identifiers": [
+          "video_id",
+          "canonical_id",
+          "platform_id",
+          "asset_id",
+          "parent_video_id",
+          "version_id",
+          "content_hash",
+          "perceptual_hash"
+        ],
+        "source": [
+          "source_platform",
+          "source_url",
+          "canonical_url",
+          "ingestion_source",
+          "publisher",
+          "distribution_channel",
+          "content_origin"
+        ],
+        "title_and_description": [
+          "title",
+          "alternate_titles",
+          "description",
+          "short_description",
+          "long_description",
+          "chapter_titles"
+        ],
+        "creator_and_channel": [
+          "creator_name",
+          "creator_id",
+          "channel_name",
+          "channel_id",
+          "channel_description",
+          "channel_category",
+          "verified_status",
+          "publisher_name"
+        ],
+        "publication": [
+          "upload_datetime",
+          "publish_datetime",
+          "last_updated_datetime",
+          "recorded_datetime",
+          "ingestion_datetime",
+          "scheduled_publish_datetime"
+        ],
+        "classification_metadata": [
+          "platform_category",
+          "platform_tags",
+          "creator_tags",
+          "hashtags",
+          "playlist_names",
+          "series_name",
+          "season_number",
+          "episode_number"
+        ],
+        "geographic_metadata": [
+          "declared_location",
+          "recording_location",
+          "country",
+          "region",
+          "city",
+          "location_precision",
+          "geographic_scope"
+        ],
+        "rights_and_licensing": [
+          "copyright_owner",
+          "license_type",
+          "usage_rights",
+          "territorial_rights",
+          "commercial_use_allowed",
+          "attribution_required",
+          "embargo_date",
+          "expiration_date"
+        ],
+        "relationships": [
+          "playlist_memberships",
+          "series_membership",
+          "channel_membership",
+          "duplicate_asset_ids",
+          "related_video_ids",
+          "source_references"
+        ]
+      },
+      "controlled_values": {
+        "content_origin": [
+          "original_upload",
+          "repost",
+          "reupload",
+          "syndicated",
+          "licensed",
+          "user_generated",
+          "archival",
+          "unknown"
+        ],
+        "source_platform_type": [
+          "video_sharing",
+          "social_network",
+          "streaming_service",
+          "news_publisher",
+          "broadcast",
+          "internal_library",
+          "website",
+          "other"
+        ]
+      }
+    },
+    "02_media_technical_properties": {
+      "purpose": "Describe the media file's technical characteristics.",
+      "attributes": {
+        "duration": [
+          "duration_seconds",
+          "duration_bucket",
+          "is_live",
+          "is_looping",
+          "is_complete",
+          "truncation_detected"
+        ],
+        "dimensions": [
+          "width_pixels",
+          "height_pixels",
+          "aspect_ratio",
+          "orientation",
+          "resolution_label",
+          "pixel_aspect_ratio"
+        ],
+        "encoding": [
+          "container_format",
+          "video_codec",
+          "audio_codec",
+          "bitrate",
+          "frame_rate",
+          "variable_frame_rate",
+          "color_depth",
+          "chroma_subsampling"
+        ],
+        "visual_signal": [
+          "color_space",
+          "hdr_type",
+          "dynamic_range",
+          "interlaced_or_progressive",
+          "rotation_metadata"
+        ],
+        "audio_signal": [
+          "sample_rate",
+          "audio_channels",
+          "audio_bitrate",
+          "loudness_lufs",
+          "peak_dbfs"
+        ],
+        "quality_diagnostics": [
+          "video_corruption",
+          "dropped_frames",
+          "compression_artifacts",
+          "blurriness",
+          "pixelation",
+          "audio_clipping",
+          "audio_dropout",
+          "sync_offset"
+        ]
+      },
+      "controlled_values": {
+        "orientation": [
+          "portrait",
+          "landscape",
+          "square",
+          "ultrawide",
+          "360_degree",
+          "unknown"
+        ],
+        "resolution_label": [
+          "SD",
+          "HD",
+          "Full_HD",
+          "2K",
+          "4K",
+          "8K",
+          "other",
+          "unknown"
+        ],
+        "dynamic_range": [
+          "SDR",
+          "HDR10",
+          "HDR10_plus",
+          "Dolby_Vision",
+          "HLG",
+          "unknown"
+        ]
+      }
+    },
+    "03_text_and_transcript_intelligence": {
+      "purpose": "Extract and interpret all text associated with the video.",
+      "extraction_sources": {
+        "platform_text": [
+          "title",
+          "description",
+          "tags",
+          "hashtags",
+          "chapter_markers",
+          "pinned_comment",
+          "creator_caption"
+        ],
+        "speech_text": [
+          "automatic_speech_recognition_transcript",
+          "human_transcript",
+          "closed_captions",
+          "open_captions",
+          "subtitles",
+          "translated_transcript"
+        ],
+        "visual_text": [
+          "OCR_text",
+          "title_cards",
+          "lower_thirds",
+          "text_overlays",
+          "signage",
+          "labels",
+          "slides",
+          "charts_text",
+          "embedded_urls",
+          "watermarks"
+        ],
+        "document_text": [
+          "referenced_document_text",
+          "on_screen_document_text",
+          "presentation_slides"
+        ]
+      },
+      "linguistic_features": [
+        "primary_language",
+        "secondary_languages",
+        "language_switching",
+        "code_switching",
+        "dialect",
+        "accent",
+        "slang",
+        "idioms",
+        "formal_or_informal_register",
+        "vocabulary_complexity",
+        "reading_level",
+        "technical_terminology",
+        "speech_clarity",
+        "grammar_patterns"
+      ],
+      "text_analytics": [
+        "keywords",
+        "key_phrases",
+        "n_grams",
+        "named_entities",
+        "entity_types",
+        "topics",
+        "subtopics",
+        "questions",
+        "answers",
+        "instructions",
+        "calls_to_action",
+        "disclaimers",
+        "sponsorship_disclosures",
+        "quotes",
+        "numerical_claims",
+        "dates",
+        "prices",
+        "units",
+        "URLs",
+        "contact_details"
+      ],
+      "transcript_quality": [
+        "transcript_completeness",
+        "word_error_estimate",
+        "speaker_attribution_confidence",
+        "timestamp_alignment_quality",
+        "overlapping_speech",
+        "unintelligible_spans"
+      ]
+    },
+    "04_visual_content_and_scene_understanding": {
+      "purpose": "Understand objects, people, actions, environments, scenes, and visual evidence.",
+      "visual_entities": [
+        "people_count",
+        "animal_species",
+        "objects",
+        "products",
+        "brands",
+        "logos",
+        "vehicles",
+        "weapons",
+        "food_items",
+        "buildings",
+        "plants",
+        "documents",
+        "screens",
+        "symbols",
+        "artifacts"
+      ],
+      "people_observations": [
+        "visible_person_count",
+        "on_screen_roles",
+        "speaker_on_screen",
+        "uniform_or_costume",
+        "clothing_category",
+        "pose",
+        "gesture",
+        "facial_expression_observable",
+        "person_visibility",
+        "crowd_presence"
+      ],
+      "actions_and_events": [
+        "action_recognition",
+        "activity_type",
+        "event_type",
+        "object_interaction",
+        "human_object_interaction",
+        "animal_behavior",
+        "sports_action",
+        "demonstration_action",
+        "scene_event_sequence"
+      ],
+      "environment": [
+        "indoor_or_outdoor",
+        "setting_type",
+        "urban_or_rural",
+        "natural_environment",
+        "weather_visible",
+        "lighting_condition",
+        "time_of_day_appearance",
+        "background_context",
+        "environmental_conditions"
+      ],
+      "visual_composition": [
+        "dominant_colors",
+        "color_palette",
+        "contrast",
+        "brightness",
+        "visual_complexity",
+        "subject_prominence",
+        "object_count",
+        "spatial_layout",
+        "foreground_background_relationship",
+        "visual_clutter"
+      ],
+      "graphics_and_visual_elements": [
+        "charts",
+        "graphs",
+        "infographics",
+        "diagrams",
+        "maps",
+        "captions",
+        "subtitles",
+        "logos",
+        "watermarks",
+        "animated_overlays",
+        "visual_effects"
+      ],
+      "visual_scene_metrics": [
+        "scene_count",
+        "shot_count",
+        "average_shot_length",
+        "scene_change_rate",
+        "object_detection_confidence",
+        "face_detection_confidence",
+        "OCR_confidence",
+        "event_detection_confidence"
+      ]
+    },
+    "05_visual_style_rendering_and_media_nature": {
+      "purpose": "Classify how the imagery is rendered or visually represented.",
+      "primary_styles": [
+        "live_action",
+        "photorealistic",
+        "realistic_documentary_footage",
+        "2D_animation",
+        "3D_animation",
+        "CGI",
+        "hyperrealistic_CGI",
+        "anime",
+        "motion_graphics",
+        "whiteboard_animation",
+        "stop_motion",
+        "claymation",
+        "hand_drawn",
+        "vector_animation",
+        "pixel_art",
+        "game_rendered",
+        "virtual_environment",
+        "AI_generated_visuals",
+        "abstract_visuals",
+        "mixed_media",
+        "collage",
+        "screen_recording",
+        "slideshow",
+        "presentation_slides"
+      ],
+      "secondary_attributes": [
+        "stylization_level",
+        "realism_level",
+        "rendering_method",
+        "animation_presence",
+        "live_action_CGI_mix",
+        "synthetic_visual_likelihood",
+        "visual_consistency",
+        "art_direction",
+        "visual_theme"
+      ],
+      "note": "A video may contain multiple styles; annotate the dominant style and timestamped secondary styles."
+    },
+    "06_content_format_and_presentation_mode": {
+      "purpose": "Describe the recognizable format in which the content is delivered.",
+      "formats": {
+        "podcast": [
+          "solo_podcast",
+          "interview_podcast",
+          "panel_podcast",
+          "video_podcast",
+          "remote_podcast",
+          "roundtable",
+          "podcast_highlight"
+        ],
+        "cinematic": [
+          "short_film",
+          "movie_scene",
+          "movie_trailer",
+          "cinematic_montage",
+          "cinematic_storytelling",
+          "teaser"
+        ],
+        "music": [
+          "music_video",
+          "live_performance",
+          "concert",
+          "lyric_video",
+          "instrumental_performance",
+          "dance_performance",
+          "music_visualizer"
+        ],
+        "education": [
+          "lecture",
+          "explainer",
+          "tutorial",
+          "demonstration",
+          "online_course",
+          "lesson",
+          "how_to",
+          "training_video"
+        ],
+        "information": [
+          "news_report",
+          "news_analysis",
+          "commentary",
+          "review",
+          "interview",
+          "debate",
+          "discussion",
+          "panel_analysis"
+        ],
+        "entertainment": [
+          "comedy",
+          "sketch",
+          "parody",
+          "reaction",
+          "challenge",
+          "prank",
+          "vlog",
+          "variety_show",
+          "reality_content"
+        ],
+        "commercial": [
+          "advertisement",
+          "product_showcase",
+          "product_review",
+          "brand_promotion",
+          "testimonial",
+          "sponsored_content",
+          "product_demo"
+        ],
+        "sports": [
+          "match_footage",
+          "highlights",
+          "commentary",
+          "sports_analysis",
+          "training_footage",
+          "press_conference",
+          "post_match_interview"
+        ],
+        "gaming": [
+          "gameplay",
+          "walkthrough",
+          "livestream",
+          "esports_broadcast",
+          "game_review",
+          "speedrun"
+        ],
+        "social": [
+          "short_reel",
+          "short_video",
+          "story",
+          "meme",
+          "compilation",
+          "duet",
+          "stitch",
+          "reaction_clip"
+        ],
+        "other": [
+          "webinar",
+          "conference_talk",
+          "town_hall",
+          "unboxing",
+          "case_study",
+          "customer_story",
+          "event_coverage",
+          "public_service_announcement"
+        ]
+      },
+      "format_attributes": [
+        "primary_format",
+        "secondary_formats",
+        "format_confidence",
+        "format_change_by_segment"
+      ]
+    },
+    "07_production_capture_and_editing": {
+      "purpose": "Capture production workflow and editorial construction.",
+      "capture_methods": [
+        "studio_recorded",
+        "professionally_filmed",
+        "self_recorded",
+        "smartphone_recorded",
+        "webcam_recorded",
+        "screen_recorded",
+        "CCTV",
+        "drone",
+        "action_camera",
+        "dashcam",
+        "livestreamed",
+        "remote_recording",
+        "multi_camera",
+        "single_camera",
+        "green_screen",
+        "virtual_production",
+        "AI_generated",
+        "stock_footage_compilation",
+        "UGC",
+        "archival_footage",
+        "news_agency_footage"
+      ],
+      "editing_methods": [
+        "fast_paced",
+        "slow_paced",
+        "jump_cuts",
+        "smooth_transitions",
+        "montage",
+        "split_screen",
+        "picture_in_picture",
+        "reaction_overlays",
+        "meme_editing",
+        "text_heavy",
+        "subtitle_driven",
+        "B_roll_integration",
+        "green_screen_overlays",
+        "VFX",
+        "CGI_integration",
+        "color_grading",
+        "minimal_editing",
+        "stylized_editing",
+        "looping",
+        "seamless_loop"
+      ],
+      "production_metrics": [
+        "cut_frequency",
+        "transition_frequency",
+        "B_roll_ratio",
+        "overlay_coverage",
+        "camera_count_estimate",
+        "production_polish_score",
+        "editing_intensity_score"
+      ]
+    },
+    "08_cinematography_and_camera_language": {
+      "purpose": "Describe shot scale, camera movement, viewpoint, and framing.",
+      "shot_types": [
+        "extreme_close_up",
+        "close_up",
+        "medium_close_up",
+        "medium_shot",
+        "medium_wide",
+        "wide_shot",
+        "extreme_wide",
+        "aerial",
+        "over_the_shoulder",
+        "two_shot",
+        "group_shot",
+        "insert_shot",
+        "establishing_shot"
+      ],
+      "viewpoints": [
+        "first_person_POV",
+        "third_person",
+        "eye_level",
+        "high_angle",
+        "low_angle",
+        "top_down",
+        "birds_eye",
+        "worms_eye"
+      ],
+      "camera_movements": [
+        "static",
+        "pan",
+        "tilt",
+        "zoom",
+        "dolly",
+        "tracking",
+        "handheld",
+        "steadicam",
+        "crane",
+        "drone_movement",
+        "orbit",
+        "whip_pan"
+      ],
+      "temporal_capture": [
+        "slow_motion",
+        "time_lapse",
+        "hyperlapse",
+        "real_time",
+        "variable_speed"
+      ],
+      "metrics": [
+        "shot_scale_distribution",
+        "camera_motion_frequency",
+        "POV_duration",
+        "average_camera_movement"
+      ]
+    },
+    "09_audio_and_speech_intelligence": {
+      "purpose": "Extract audio events and characterize spoken and non-spoken sound.",
+      "speech": [
+        "spoken_language",
+        "speaker_count",
+        "speaker_diarization",
+        "speaker_turns",
+        "voiceover",
+        "on_camera_speech",
+        "dialogue",
+        "monologue",
+        "conversation",
+        "interview_speech",
+        "AI_text_to_speech",
+        "dubbing",
+        "voice_sync"
+      ],
+      "voice_attributes": [
+        "speech_rate",
+        "volume",
+        "pitch_range",
+        "voice_quality",
+        "speech_clarity",
+        "prosody",
+        "pause_frequency",
+        "overlap_frequency",
+        "emotion_in_voice"
+      ],
+      "non_speech_audio": [
+        "background_music",
+        "music_genre",
+        "music_mood",
+        "instruments",
+        "sound_effects",
+        "ambient_sound",
+        "environmental_sound",
+        "animal_sound",
+        "traffic",
+        "applause",
+        "laughter",
+        "crying",
+        "screaming",
+        "silence",
+        "ASMR",
+        "instrumental_audio"
+      ],
+      "audio_quality": [
+        "background_noise",
+        "signal_to_noise_ratio",
+        "speech_to_music_ratio",
+        "clipping",
+        "distortion",
+        "loudness",
+        "dynamic_range",
+        "audio_video_sync"
+      ],
+      "metrics": [
+        "speech_duration_ratio",
+        "music_duration_ratio",
+        "silence_ratio",
+        "speaker_turn_count",
+        "sound_event_count",
+        "audio_event_confidence"
+      ]
+    },
+    "10_topic_taxonomy_and_subject_matter": {
+      "purpose": "Classify what the video is about using a hierarchical, multi-label subject taxonomy.",
+      "top_level_categories": {
+        "sports": [
+          "cricket",
+          "football_soccer",
+          "basketball",
+          "tennis",
+          "athletics",
+          "motorsport",
+          "esports",
+          "sports_business",
+          "sports_economics",
+          "sports_analytics",
+          "sports_training",
+          "sports_news"
+        ],
+        "food_and_cooking": [
+          "recipes",
+          "baking",
+          "cuisine",
+          "restaurant_reviews",
+          "food_science",
+          "nutrition",
+          "food_business"
+        ],
+        "nature_and_wildlife": [
+          "wildlife",
+          "animals",
+          "birds",
+          "marine_life",
+          "forests",
+          "ecosystems",
+          "conservation",
+          "natural_phenomena"
+        ],
+        "technology": [
+          "AI",
+          "machine_learning",
+          "programming",
+          "software",
+          "hardware",
+          "gadgets",
+          "cybersecurity",
+          "cloud",
+          "robotics",
+          "consumer_technology"
+        ],
+        "education": [
+          "science_education",
+          "mathematics",
+          "history_education",
+          "language_learning",
+          "professional_learning",
+          "study_skills"
+        ],
+        "entertainment": [
+          "comedy",
+          "movies",
+          "television",
+          "music",
+          "celebrity",
+          "pop_culture",
+          "variety"
+        ],
+        "gaming": [
+          "gameplay",
+          "game_reviews",
+          "walkthroughs",
+          "esports",
+          "game_development"
+        ],
+        "travel": [
+          "destinations",
+          "tourism",
+          "hotels",
+          "adventure",
+          "travel_guides",
+          "local_experiences"
+        ],
+        "lifestyle": [
+          "daily_routines",
+          "fashion",
+          "beauty",
+          "home_lifestyle",
+          "personal_development"
+        ],
+        "health_and_fitness": [
+          "exercise",
+          "fitness",
+          "nutrition",
+          "wellness",
+          "sports_health",
+          "health_education"
+        ],
+        "business": [
+          "entrepreneurship",
+          "startups",
+          "leadership",
+          "management",
+          "operations",
+          "strategy",
+          "business_models",
+          "sports_business",
+          "media_business"
+        ],
+        "finance": [
+          "investing",
+          "banking",
+          "personal_finance",
+          "markets",
+          "insurance",
+          "financial_education",
+          "sports_economics"
+        ],
+        "politics_and_government": [
+          "elections",
+          "government",
+          "public_policy",
+          "international_relations",
+          "civic_affairs"
+        ],
+        "news_and_current_affairs": [
+          "breaking_news",
+          "world_news",
+          "local_news",
+          "business_news",
+          "sports_news",
+          "technology_news"
+        ],
+        "science": [
+          "physics",
+          "biology",
+          "chemistry",
+          "astronomy",
+          "earth_science",
+          "research"
+        ],
+        "automotive": [
+          "cars",
+          "motorcycles",
+          "vehicle_reviews",
+          "mobility",
+          "automotive_industry"
+        ],
+        "DIY_and_crafts": [
+          "repairs",
+          "construction",
+          "handmade",
+          "crafts",
+          "home_improvement"
+        ],
+        "art_and_design": [
+          "painting",
+          "photography",
+          "architecture",
+          "graphic_design",
+          "industrial_design"
+        ],
+        "religion_and_spirituality": [
+          "religious_education",
+          "rituals",
+          "spiritual_practice",
+          "comparative_religion"
+        ],
+        "family_and_parenting": [
+          "parenting",
+          "relationships",
+          "family_life",
+          "child_development"
+        ],
+        "real_estate": [
+          "property_tours",
+          "housing",
+          "architecture",
+          "property_investment"
+        ],
+        "history": [
+          "historical_events",
+          "biographies",
+          "civilizations",
+          "heritage"
+        ],
+        "environment": [
+          "climate_change",
+          "sustainability",
+          "pollution",
+          "renewable_energy",
+          "environmental_policy"
+        ],
+        "pets": [
+          "pet_care",
+          "training",
+          "animal_health",
+          "pet_products"
+        ],
+        "professional_and_corporate": [
+          "interviews",
+          "webinars",
+          "corporate_training",
+          "industry_events",
+          "workplace_practices"
+        ],
+        "social_issues": [
+          "public_health",
+          "inequality",
+          "education_access",
+          "labor",
+          "community_issues"
+        ],
+        "law_and_legal": [
+          "legal_education",
+          "court_cases",
+          "regulation",
+          "compliance",
+          "rights"
+        ],
+        "fashion_and_beauty": [
+          "skincare",
+          "makeup",
+          "personal_style",
+          "fashion_industry"
+        ],
+        "home_and_garden": [
+          "interior_design",
+          "gardening",
+          "cleaning",
+          "home_appliances"
+        ],
+        "transport_and_infrastructure": [
+          "public_transport",
+          "aviation",
+          "railways",
+          "roads",
+          "urban_planning"
+        ],
+        "other": [
+          "ASMR",
+          "memes",
+          "general_discussion",
+          "multi_topic",
+          "unknown"
+        ]
+      },
+      "topic_attributes": [
+        "primary_topic",
+        "secondary_topics",
+        "topic_hierarchy_path",
+        "topic_confidence",
+        "topic_relevance",
+        "topic_diversity",
+        "topic_concentration",
+        "topic_specificity",
+        "main_subject",
+        "supporting_subjects",
+        "subject_matter_expertise",
+        "evergreen_or_trending"
+      ]
+    },
+    "11_industry_perspective_and_business_context": {
+      "purpose": "Separate the subject being discussed from the perspective or industry lens used.",
+      "perspectives": [
+        "business",
+        "financial",
+        "economic",
+        "technical",
+        "scientific",
+        "historical",
+        "political",
+        "legal",
+        "ethical",
+        "cultural",
+        "social",
+        "consumer",
+        "operational",
+        "strategic",
+        "educational",
+        "entertainment",
+        "investigative"
+      ],
+      "industry_categories": [
+        "advertising",
+        "media_and_broadcasting",
+        "sports",
+        "entertainment",
+        "technology",
+        "financial_services",
+        "retail",
+        "consumer_goods",
+        "automotive",
+        "travel_and_hospitality",
+        "food_and_beverage",
+        "healthcare",
+        "education",
+        "real_estate",
+        "telecommunications",
+        "energy",
+        "manufacturing",
+        "logistics",
+        "government",
+        "nonprofit"
+      ],
+      "attributes": [
+        "industry_relevance",
+        "industry_subsector",
+        "business_model_discussed",
+        "revenue_model",
+        "cost_structure",
+        "market_dynamics",
+        "competitive_landscape",
+        "ownership_model",
+        "sponsorship_economics",
+        "broadcasting_rights",
+        "monetization_model"
+      ]
+    },
+    "12_content_purpose_and_communication_intent": {
+      "purpose": "Identify the creator's communicative goal and intended effect.",
+      "intent_labels": [
+        "inform",
+        "educate",
+        "explain",
+        "entertain",
+        "persuade",
+        "convince",
+        "influence_opinion",
+        "change_attitude",
+        "raise_awareness",
+        "provoke_debate",
+        "generate_curiosity",
+        "create_urgency",
+        "build_trust",
+        "establish_authority",
+        "inspire",
+        "motivate",
+        "mobilize",
+        "recruit",
+        "normalize_behavior",
+        "criticize",
+        "defend",
+        "satirize",
+        "expose_wrongdoing",
+        "sell",
+        "warn",
+        "reassure",
+        "document",
+        "review",
+        "compare",
+        "instruct",
+        "request_support"
+      ],
+      "attributes": [
+        "primary_intent",
+        "secondary_intents",
+        "intended_viewer_outcome",
+        "explicit_or_implicit_intent",
+        "persuasive_intensity",
+        "urgency_level",
+        "communication_target"
+      ]
+    },
+    "13_knowledge_and_learning_characteristics": {
+      "purpose": "Describe knowledge level, educational value, and learning requirements.",
+      "knowledge_types": [
+        "theoretical",
+        "practical",
+        "procedural",
+        "conceptual",
+        "historical",
+        "technical",
+        "professional",
+        "research_based",
+        "industry_specific",
+        "general_awareness",
+        "strategic"
+      ],
+      "depth_levels": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "expert",
+        "mixed",
+        "unknown"
+      ],
+      "attributes": [
+        "assumed_prior_knowledge",
+        "prerequisites",
+        "learning_objectives",
+        "skills_taught",
+        "concept_count",
+        "concept_interdependencies",
+        "knowledge_novelty",
+        "practical_applicability",
+        "instructional_clarity",
+        "learning_outcome",
+        "knowledge_transfer_potential"
+      ]
+    },
+    "14_claims_evidence_and_argumentation": {
+      "purpose": "Extract claims and evaluate how statements are supported, without automatically treating them as true.",
+      "claim_types": [
+        "fact_claim",
+        "opinion",
+        "hypothesis",
+        "prediction",
+        "speculation",
+        "assumption",
+        "allegation",
+        "personal_experience",
+        "expert_opinion",
+        "statistical_claim",
+        "scientific_claim",
+        "financial_claim",
+        "legal_claim",
+        "historical_claim",
+        "unverified_claim",
+        "contradictory_claim"
+      ],
+      "evidence_types": [
+        "statistics",
+        "research_paper",
+        "official_report",
+        "government_data",
+        "news_reference",
+        "expert_interview",
+        "case_study",
+        "anecdote",
+        "demonstration",
+        "visual_evidence",
+        "documentary_evidence",
+        "citation",
+        "no_identifiable_evidence"
+      ],
+      "argument_patterns": [
+        "cause_and_effect",
+        "problem_solution",
+        "claim_counterclaim",
+        "comparison_contrast",
+        "pros_cons",
+        "supporting_argument",
+        "rebuttal",
+        "deduction",
+        "analogy",
+        "hypothetical_scenario",
+        "appeal_to_authority",
+        "appeal_to_emotion"
+      ],
+      "claim_fields": [
+        "claim_text",
+        "claim_type",
+        "claim_timestamp",
+        "speaker",
+        "entities_involved",
+        "evidence_links",
+        "supporting_or_opposing_evidence",
+        "verifiability",
+        "fact_check_status",
+        "confidence",
+        "review_status"
+      ],
+      "metrics": [
+        "claims_per_minute",
+        "evidence_density",
+        "citation_density",
+        "unsupported_claim_ratio",
+        "contradiction_count"
+      ]
+    },
+    "15_stance_opinion_and_viewpoint": {
+      "purpose": "Represent the position expressed toward a subject, separately from emotional sentiment.",
+      "stance_labels": [
+        "supportive",
+        "opposed",
+        "neutral_observational",
+        "critical",
+        "defensive",
+        "advocacy",
+        "skeptical",
+        "cynical",
+        "optimistic",
+        "pessimistic",
+        "conditional_support",
+        "mixed",
+        "unclear"
+      ],
+      "attributes": [
+        "speaker_stance",
+        "participant_stances",
+        "stance_target",
+        "stance_strength",
+        "conviction_level",
+        "agreement_disagreement",
+        "counterposition_presence",
+        "stance_change_over_time",
+        "viewpoint_diversity",
+        "framing"
+      ],
+      "guardrails": [
+        "Do not infer a person's political identity, religion, or other sensitive identity from isolated statements.",
+        "Classify expressed positions about the content or issue, not the identity of the speaker."
+      ]
+    },
+    "16_sentiment_emotion_and_tone": {
+      "purpose": "Describe expressed emotional tone, distinguishing speaker emotion from overall content tone.",
+      "sentiments": [
+        "positive",
+        "negative",
+        "neutral",
+        "mixed"
+      ],
+      "emotions": [
+        "happiness",
+        "sadness",
+        "anger",
+        "fear",
+        "surprise",
+        "disgust",
+        "excitement",
+        "inspiration",
+        "motivation",
+        "humor",
+        "sarcasm",
+        "frustration",
+        "relaxation",
+        "nostalgia",
+        "empathy",
+        "optimism",
+        "pessimism"
+      ],
+      "tones": [
+        "analytical",
+        "informative",
+        "promotional",
+        "aggressive",
+        "persuasive",
+        "controversial",
+        "reassuring",
+        "urgent",
+        "calm",
+        "dramatic",
+        "playful",
+        "formal",
+        "conversational"
+      ],
+      "attributes": [
+        "speaker_emotion",
+        "overall_video_tone",
+        "emotion_intensity",
+        "emotion_distribution",
+        "emotional_progression",
+        "sarcasm_likelihood",
+        "irony_likelihood"
+      ]
+    },
+    "17_contextual_and_situational_intelligence": {
+      "purpose": "Resolve the real-world context in which the content is situated.",
+      "contexts": [
+        "historical",
+        "cultural",
+        "geographic",
+        "social",
+        "political",
+        "religious",
+        "economic",
+        "environmental",
+        "professional",
+        "educational",
+        "seasonal",
+        "event_based",
+        "festive",
+        "local",
+        "regional",
+        "national",
+        "global",
+        "fictional",
+        "hypothetical"
+      ],
+      "attributes": [
+        "context_dependencies",
+        "real_world_event_references",
+        "historical_period",
+        "geographic_scope",
+        "cultural_references",
+        "current_affairs_relevance",
+        "local_global_relevance",
+        "situational_assumptions",
+        "context_completeness"
+      ]
+    },
+    "18_creator_channel_and_publisher_intelligence": {
+      "purpose": "Characterize the publishing source without assuming every video matches the channel's usual niche.",
+      "attributes": [
+        "creator_category",
+        "creator_niche",
+        "creator_expertise_signals",
+        "creator_authority_signals",
+        "creator_credibility_signals",
+        "verification_status",
+        "channel_specialization",
+        "historical_topic_distribution",
+        "publishing_frequency",
+        "sponsorship_frequency",
+        "brand_partnership_history",
+        "public_reputation_signals",
+        "content_consistency",
+        "audience_profile_if_available"
+      ],
+      "metrics": [
+        "channel_topic_entropy",
+        "publishing_cadence",
+        "creator_topic_consistency",
+        "sponsorship_density"
+      ],
+      "guardrail": "Use creator/channel information as contextual evidence, not as a substitute for classifying the individual video."
+    },
+    "19_audience_and_targeting_intelligence": {
+      "purpose": "Infer the likely intended or contextually relevant audience from content, not identify actual viewers unless platform data is lawfully available.",
+      "segments": [
+        "students",
+        "professionals",
+        "business_decision_makers",
+        "consumers",
+        "sports_enthusiasts",
+        "technology_enthusiasts",
+        "gamers",
+        "travelers",
+        "parents",
+        "investors",
+        "hobbyists",
+        "industry_specialists",
+        "general_audience",
+        "niche_audience"
+      ],
+      "attributes": [
+        "intended_audience",
+        "interest_clusters",
+        "professional_context",
+        "beginner_or_advanced_audience",
+        "B2B_or_B2C",
+        "geographic_relevance",
+        "language_preference",
+        "contextual_audience_segments",
+        "audience_affinity",
+        "audience_overlap_estimate"
+      ],
+      "guardrails": [
+        "Do not infer sensitive traits such as race, religion, health status, sexual orientation, or political affiliation.",
+        "Distinguish intended audience from measured audience demographics."
+      ]
+    },
+    "20_language_and_linguistic_intelligence": {
+      "purpose": "Characterize language use and linguistic accessibility.",
+      "attributes": [
+        "primary_language",
+        "secondary_languages",
+        "multilingual_content",
+        "code_switching",
+        "regional_dialect",
+        "accent",
+        "slang",
+        "formal_informal",
+        "vocabulary_complexity",
+        "reading_level",
+        "speech_clarity",
+        "translation_availability",
+        "subtitle_languages",
+        "cultural_references",
+        "idioms",
+        "technical_terminology",
+        "profanity_frequency"
+      ]
+    },
+    "21_brand_safety_and_content_risk": {
+      "purpose": "Identify potentially harmful or advertiser-sensitive content and localize it in time.",
+      "risk_categories": {
+        "violence": [
+          "physical_violence",
+          "graphic_violence",
+          "fighting",
+          "blood",
+          "injury"
+        ],
+        "adult_and_sexual": [
+          "nudity",
+          "sexual_references",
+          "suggestive_content"
+        ],
+        "language": [
+          "profanity",
+          "vulgarity",
+          "abusive_language"
+        ],
+        "hate_and_harassment": [
+          "hate_speech",
+          "discrimination",
+          "bullying",
+          "threats",
+          "intimidation"
+        ],
+        "substances": [
+          "drug_use",
+          "drug_promotion",
+          "alcohol_consumption",
+          "tobacco",
+          "smoking",
+          "vaping"
+        ],
+        "gambling": [
+          "betting",
+          "casino",
+          "gambling_promotion"
+        ],
+        "self_harm": [
+          "self_harm_reference",
+          "suicide_reference"
+        ],
+        "dangerous_acts": [
+          "dangerous_stunts",
+          "risky_challenges",
+          "unsafe_instructions"
+        ],
+        "misinformation": [
+          "false_claims",
+          "misleading_information",
+          "conspiracy_claims",
+          "medical_misinformation",
+          "financial_misinformation"
+        ],
+        "sensitive_events": [
+          "tragedy",
+          "accident",
+          "disaster",
+          "death",
+          "war",
+          "terrorism"
+        ],
+        "weapons": [
+          "firearms",
+          "explosives",
+          "weapon_use"
+        ],
+        "regulated_topics": [
+          "medical_claims",
+          "financial_risk",
+          "fraud",
+          "scams",
+          "illegal_activity"
+        ],
+        "other": [
+          "political_sensitivity",
+          "religious_sensitivity",
+          "child_safety_concern",
+          "copyright_concern"
+        ]
+      },
+      "risk_attributes": [
+        "risk_presence",
+        "risk_category",
+        "severity",
+        "frequency",
+        "duration_seconds",
+        "timestamp_ranges",
+        "context",
+        "explicitness",
+        "visual_or_audio_or_text_evidence",
+        "confidence",
+        "mitigating_context"
+      ],
+      "scores": [
+        "baseline_brand_safety_score",
+        "risk_severity_score",
+        "risk_frequency_score",
+        "risk_duration_score"
+      ],
+      "note": "Do not equate mention of a sensitive topic with endorsement or unsafe content; interpret context."
+    },
+    "22_brand_suitability_and_campaign_alignment": {
+      "purpose": "Evaluate fit for a specific advertiser, brand, product, campaign, and placement policy.",
+      "attributes": [
+        "brand_category_fit",
+        "campaign_objective_fit",
+        "topic_alignment",
+        "tone_alignment",
+        "audience_alignment",
+        "geographic_alignment",
+        "language_alignment",
+        "contextual_adjacency",
+        "competitor_conflict",
+        "exclusivity_conflict",
+        "sponsorship_conflict",
+        "sensitive_context_mismatch",
+        "placement_opportunity",
+        "campaign_constraints"
+      ],
+      "scores": [
+        "campaign_relevance_score",
+        "brand_suitability_score",
+        "contextual_alignment_score",
+        "placement_conflict_score"
+      ],
+      "required_inputs": [
+        "advertiser_profile",
+        "campaign_objective",
+        "product_category",
+        "target_geographies",
+        "target_languages",
+        "inclusion_rules",
+        "exclusion_rules",
+        "competitor_list",
+        "sensitivity_preferences"
+      ],
+      "note": "Suitability is campaign-specific; a video can be safe generally but unsuitable for a particular advertiser."
+    },
+    "23_commercial_and_advertising_intelligence": {
+      "purpose": "Identify commercial signals, monetization, sponsorship, product and placement opportunities.",
+      "attributes": [
+        "brand_mentions",
+        "logo_appearances",
+        "product_appearances",
+        "product_demonstrations",
+        "product_reviews",
+        "recommendations",
+        "sponsored_content",
+        "paid_partnership_disclosure",
+        "affiliate_links",
+        "promo_codes",
+        "discount_offers",
+        "purchase_intent_language",
+        "commercial_intent",
+        "competitor_mentions",
+        "competitor_products",
+        "existing_ad_placements",
+        "product_category_relevance",
+        "brand_affinity",
+        "purchase_funnel_stage",
+        "advertising_clutter",
+        "sponsorship_conflicts",
+        "potential_ad_timestamps",
+        "visual_ad_opportunities",
+        "contextual_ad_opportunities"
+      ],
+      "metrics": [
+        "brand_mention_count",
+        "brand_screen_time",
+        "logo_screen_time",
+        "product_screen_time",
+        "commercial_message_ratio",
+        "brand_clutter_score",
+        "sponsor_density",
+        "ad_opportunity_count"
+      ]
+    },
+    "24_viewer_journey_and_purchase_funnel": {
+      "purpose": "Estimate the decision-making stage addressed by the content.",
+      "stages": {
+        "awareness": [
+          "problem_introduction",
+          "category_introduction",
+          "brand_awareness"
+        ],
+        "interest": [
+          "benefit_explanation",
+          "solution_exploration"
+        ],
+        "consideration": [
+          "comparison",
+          "alternatives",
+          "feature_analysis"
+        ],
+        "evaluation": [
+          "reviews",
+          "testimonials",
+          "demonstrations",
+          "case_studies"
+        ],
+        "conversion": [
+          "purchase_prompt",
+          "offer",
+          "lead_generation",
+          "sign_up"
+        ],
+        "retention": [
+          "usage_tips",
+          "support",
+          "onboarding",
+          "advanced_usage"
+        ],
+        "advocacy": [
+          "referrals",
+          "recommendations",
+          "community_promotion"
+        ]
+      },
+      "attributes": [
+        "dominant_funnel_stage",
+        "secondary_funnel_stages",
+        "problem_awareness",
+        "solution_awareness",
+        "brand_awareness",
+        "product_awareness",
+        "purchase_objections",
+        "purchase_readiness_cues",
+        "loyalty_reinforcement",
+        "cross_sell_opportunity"
+      ],
+      "note": "These are content-based estimates, not proof of a viewer's actual purchase stage or behavior."
+    },
+    "25_call_to_action_and_expected_behavior": {
+      "purpose": "Extract explicit and implicit actions requested of viewers.",
+      "action_types": [
+        "purchase",
+        "visit_website",
+        "download_app",
+        "subscribe_service",
+        "register_event",
+        "contact_business",
+        "donate",
+        "share",
+        "follow",
+        "like",
+        "comment",
+        "vote",
+        "participate",
+        "learn_skill",
+        "change_behavior",
+        "support_cause",
+        "invest",
+        "avoid_product",
+        "attend_event",
+        "join_community",
+        "no_explicit_action"
+      ],
+      "attributes": [
+        "CTA_text",
+        "CTA_type",
+        "CTA_timestamp",
+        "CTA_count",
+        "CTA_urgency",
+        "CTA_prominence",
+        "CTA_destination",
+        "explicit_or_implicit",
+        "speaker_associated_with_CTA"
+      ]
+    },
+    "26_temporal_freshness_and_event_lifecycle": {
+      "purpose": "Determine time sensitivity and the lifecycle stage of referenced events or information.",
+      "freshness_types": [
+        "breaking",
+        "real_time",
+        "recent",
+        "time_sensitive",
+        "seasonal",
+        "event_dependent",
+        "periodic",
+        "evergreen",
+        "historical",
+        "retrospective",
+        "future_prediction",
+        "expired",
+        "potentially_outdated"
+      ],
+      "event_lifecycle": [
+        "pre_event_preparation",
+        "announcement",
+        "promotion",
+        "registration",
+        "anticipation",
+        "live_coverage",
+        "participation",
+        "highlights",
+        "post_event_analysis",
+        "recap",
+        "results",
+        "controversy",
+        "aftermath",
+        "scheduled",
+        "ongoing",
+        "completed",
+        "cancelled",
+        "recurring",
+        "hypothetical"
+      ],
+      "attributes": [
+        "reference_date",
+        "event_date",
+        "validity_period",
+        "expiry_date",
+        "update_frequency_required",
+        "event_dependency",
+        "recency_sensitivity",
+        "time_to_obsolescence_estimate"
+      ]
+    },
+    "27_social_interaction_and_group_dynamics": {
+      "purpose": "Describe interaction patterns among participants.",
+      "interaction_types": [
+        "individual_expression",
+        "one_to_one",
+        "group_discussion",
+        "panel",
+        "host_guest",
+        "interview",
+        "debate",
+        "collaboration",
+        "competition",
+        "conflict",
+        "teamwork",
+        "teacher_student",
+        "customer_business",
+        "community_interaction",
+        "audience_participation",
+        "crowd_interaction"
+      ],
+      "attributes": [
+        "participant_count",
+        "speaker_turn_distribution",
+        "dominant_speaker",
+        "interruptions",
+        "agreement_patterns",
+        "disagreement_patterns",
+        "question_answer_exchanges",
+        "consensus_formation",
+        "interaction_balance",
+        "power_dynamic_observable"
+      ]
+    },
+    "28_accessibility_and_inclusivity": {
+      "purpose": "Assess accessibility features and barriers.",
+      "attributes": [
+        "closed_captions_available",
+        "open_captions_available",
+        "subtitle_languages",
+        "subtitle_accuracy",
+        "audio_description_available",
+        "sign_language_interpretation",
+        "multiple_audio_tracks",
+        "transcript_available",
+        "on_screen_text_readability",
+        "text_contrast",
+        "speech_intelligibility",
+        "visual_instruction_accessibility",
+        "spoken_instruction_accessibility",
+        "flashing_effects",
+        "rapid_transitions",
+        "sensory_intensity"
+      ]
+    },
+    "29_privacy_and_personal_information_exposure": {
+      "purpose": "Detect exposed personal, confidential, or sensitive information for privacy review.",
+      "exposure_types": [
+        "person_name",
+        "phone_number",
+        "email_address",
+        "residential_address",
+        "financial_account_detail",
+        "identity_document",
+        "vehicle_registration",
+        "medical_information",
+        "employment_information",
+        "private_conversation",
+        "confidential_business_information",
+        "internal_document",
+        "credential_or_secret",
+        "precise_location",
+        "child_personal_information",
+        "identifiable_face"
+      ],
+      "attributes": [
+        "exposure_timestamp",
+        "exposure_duration",
+        "exposure_severity",
+        "public_or_private",
+        "consent_indicator",
+        "redaction_recommended",
+        "review_required"
+      ],
+      "guardrail": "Treat detection as a privacy-review signal; do not unnecessarily reproduce exposed personal data in downstream outputs."
+    },
+    "30_cultural_representation_and_social_sensitivity": {
+      "purpose": "Analyze representation and framing without assigning sensitive identities to individuals.",
+      "attributes": [
+        "cultural_references",
+        "cultural_symbols",
+        "traditional_practices",
+        "gender_representation",
+        "socioeconomic_representation",
+        "regional_representation",
+        "national_identity_references",
+        "disability_representation",
+        "generational_representation",
+        "community_representation",
+        "historical_representation",
+        "stereotype_indicators",
+        "appropriation_concerns",
+        "discriminatory_framing",
+        "misrepresentation_concerns",
+        "representation_balance"
+      ]
+    },
+    "31_information_density_and_cognitive_complexity": {
+      "purpose": "Estimate information load and processing difficulty.",
+      "attributes": [
+        "information_density",
+        "concept_density",
+        "data_density",
+        "terminology_density",
+        "visual_information_density",
+        "speech_information_density",
+        "repetition",
+        "redundancy",
+        "conceptual_complexity",
+        "cognitive_load_estimate",
+        "processing_difficulty",
+        "explanation_clarity",
+        "information_fragmentation",
+        "context_dependency",
+        "implicit_information",
+        "information_overload"
+      ],
+      "metrics": [
+        "unique_concepts_per_minute",
+        "claims_per_minute",
+        "technical_terms_per_minute",
+        "topic_changes_per_minute",
+        "speech_rate",
+        "information_to_entertainment_ratio"
+      ]
+    },
+    "32_originality_and_intellectual_contribution": {
+      "purpose": "Estimate the intellectual contribution of the content, distinct from whether the footage itself is original.",
+      "types": [
+        "original_ideas",
+        "original_research",
+        "original_analysis",
+        "original_commentary",
+        "derivative_commentary",
+        "content_aggregation",
+        "news_repackaging",
+        "compilation",
+        "remix",
+        "reaction",
+        "adaptation",
+        "parody",
+        "educational_reinterpretation",
+        "recycled_content",
+        "repeated_information",
+        "novel_discovery",
+        "new_perspective",
+        "unique_insight"
+      ],
+      "attributes": [
+        "originality_level",
+        "novelty_estimate",
+        "source_overlap",
+        "idea_overlap",
+        "transformative_contribution",
+        "attribution_quality"
+      ]
+    },
+    "33_spatial_and_relational_intelligence": {
+      "purpose": "Model relationships and interactions among entities and places.",
+      "relationship_types": [
+        "person_person",
+        "person_object",
+        "person_brand",
+        "brand_product",
+        "company_industry",
+        "team_player",
+        "organization_event",
+        "product_use_case",
+        "competitor",
+        "ownership",
+        "sponsorship",
+        "partnership",
+        "supply_chain",
+        "customer_provider",
+        "cause_effect"
+      ],
+      "attributes": [
+        "entity_interaction_graph",
+        "relationship_direction",
+        "relationship_strength",
+        "entity_proximity",
+        "co_occurrence",
+        "interaction_frequency",
+        "spatial_arrangement",
+        "entity_prominence",
+        "location_relationship",
+        "relationship_evidence"
+      ]
+    },
+    "34_content_structure_and_information_organization": {
+      "purpose": "Describe the logical organization of information independently from visual editing.",
+      "structures": [
+        "single_subject",
+        "multi_subject",
+        "sequential_explanation",
+        "modular_information",
+        "topic_branching",
+        "comparative_presentation",
+        "question_driven",
+        "FAQ_based",
+        "data_driven",
+        "evidence_first",
+        "conclusion_first",
+        "chronological_argument",
+        "thematic_organization",
+        "layered_explanation",
+        "reference_based",
+        "multi_perspective",
+        "recurring_themes",
+        "tangential_discussion"
+      ],
+      "attributes": [
+        "section_hierarchy",
+        "topic_dependency",
+        "logical_flow",
+        "argument_sequence",
+        "topic_cohesion",
+        "digression_rate",
+        "structural_completeness"
+      ]
+    },
+    "35_uncertainty_prediction_and_risk_communication": {
+      "purpose": "Capture how uncertainty, forecasts, and risk are expressed.",
+      "types": [
+        "certain_statement",
+        "probabilistic_statement",
+        "conditional_prediction",
+        "speculative_forecast",
+        "scenario_planning",
+        "best_case",
+        "worst_case",
+        "risk_warning",
+        "opportunity_identification",
+        "uncertainty_acknowledgement",
+        "confidence_qualification",
+        "contradictory_forecast",
+        "unresolved_question",
+        "unknown_outcome",
+        "contingency_planning"
+      ],
+      "attributes": [
+        "uncertainty_level",
+        "prediction_horizon",
+        "conditions",
+        "stated_confidence",
+        "risk_severity_discussed",
+        "scenario_count",
+        "forecast_verifiability"
+      ]
+    },
+    "36_external_references_and_source_dependency": {
+      "purpose": "Identify external materials and the extent to which the video depends on them.",
+      "source_types": [
+        "official_document",
+        "website",
+        "news_article",
+        "research_paper",
+        "book",
+        "social_media_post",
+        "government_publication",
+        "third_party_statistics",
+        "external_video",
+        "embedded_content",
+        "direct_quotation",
+        "hyperlink"
+      ],
+      "attributes": [
+        "source_name",
+        "source_url",
+        "source_type",
+        "source_timestamp",
+        "primary_or_secondary_source",
+        "source_attribution",
+        "citation_density",
+        "source_diversity",
+        "independent_comprehensibility",
+        "external_context_dependency"
+      ]
+    },
+    "37_competitive_and_advertising_environment": {
+      "purpose": "Understand commercial clutter, category competition, and adjacency constraints.",
+      "attributes": [
+        "brand_count",
+        "competitor_count",
+        "brand_category_concentration",
+        "competitor_comparison_frequency",
+        "endorsement_exclusivity",
+        "category_conflicts",
+        "sponsor_dominance",
+        "commercial_message_density",
+        "brand_mention_to_content_ratio",
+        "product_category_overlap",
+        "ad_adjacency_opportunities",
+        "ad_adjacency_conflicts",
+        "brand_clutter",
+        "sponsorship_saturation",
+        "existing_commercial_commitments"
+      ]
+    },
+    "38_reliability_interpretability_and_model_confidence": {
+      "purpose": "Describe how well the system can interpret the asset and support its conclusions.",
+      "attributes": [
+        "transcript_completeness",
+        "visual_evidence_availability",
+        "audio_analysis_quality",
+        "cross_modal_agreement",
+        "metadata_consistency",
+        "speaker_attribution_confidence",
+        "entity_identification_confidence",
+        "topic_classification_confidence",
+        "ambiguous_content_ratio",
+        "unclassified_segment_ratio",
+        "contradictory_signal_count",
+        "missing_information",
+        "classification_uncertainty",
+        "evidence_traceability",
+        "human_review_required"
+      ],
+      "quality_states": [
+        "high_confidence",
+        "medium_confidence",
+        "low_confidence",
+        "insufficient_evidence",
+        "conflicting_evidence",
+        "not_assessed"
+      ]
+    },
+    "39_platform_engagement_and_performance_metrics": {
+      "purpose": "Capture platform-provided performance data; these metrics are not generally inferable from the media file alone.",
+      "metrics": [
+        "views",
+        "unique_viewers",
+        "likes",
+        "dislikes_if_available",
+        "comments",
+        "shares",
+        "saves",
+        "subscribers_gained",
+        "watch_time",
+        "average_view_duration",
+        "audience_retention",
+        "completion_rate",
+        "click_through_rate",
+        "engagement_rate",
+        "view_velocity",
+        "replay_rate",
+        "skip_rate",
+        "drop_off_points",
+        "comment_sentiment",
+        "audience_interaction",
+        "virality_score",
+        "trending_status"
+      ],
+      "metadata": [
+        "metric_value",
+        "measurement_window",
+        "collection_datetime",
+        "platform",
+        "metric_definition",
+        "data_source",
+        "availability_status"
+      ]
+    },
+    "40_temporal_scene_and_segment_structure": {
+      "purpose": "Represent what happens when, at multiple granularities.",
+      "segments": [
+        "opening_hook",
+        "introduction",
+        "main_content",
+        "supporting_section",
+        "conclusion",
+        "call_to_action",
+        "scene",
+        "shot",
+        "topic_segment",
+        "speaker_turn",
+        "brand_appearance",
+        "product_appearance",
+        "risk_occurrence",
+        "ad_break",
+        "event"
+      ],
+      "attributes": [
+        "start_seconds",
+        "end_seconds",
+        "segment_label",
+        "segment_summary",
+        "scene_transition",
+        "shot_change",
+        "topic_change",
+        "emotional_change",
+        "risk_timestamp",
+        "brand_timestamp",
+        "product_timestamp",
+        "ad_placement_timestamp",
+        "temporal_order"
+      ],
+      "metrics": [
+        "scene_duration",
+        "shot_duration",
+        "topic_duration",
+        "topic_transition_rate",
+        "risk_duration",
+        "brand_screen_time",
+        "event_frequency"
+      ]
+    },
+    "41_derived_contextual_and_commercial_scores": {
+      "purpose": "Provide higher-level derived signals. Scores must be modelled, calibrated, and explainable.",
+      "scores": {
+        "content_affinity": "How naturally the content aligns with a topic, industry, product, or audience interest.",
+        "contextual_adjacency": "How appropriate an ad placement is next to a specific segment.",
+        "semantic_distance": "Semantic relatedness between videos, topics, entities, or campaigns.",
+        "topic_concentration": "Degree to which the video focuses on a small number of topics.",
+        "commercial_relevance": "Relevance to a commercial sector or product category.",
+        "audience_overlap": "Estimated overlap between intended content audience and campaign audience.",
+        "content_differentiation": "How distinct the content is from comparable content.",
+        "knowledge_transfer_potential": "Potential usefulness for teaching or knowledge transfer.",
+        "behavioral_influence_potential": "Potential to influence viewer decisions, based on content signals.",
+        "brand_association_potential": "Strength of natural association between content and a brand category.",
+        "contextual_sensitivity": "How strongly suitability depends on precise context.",
+        "content_longevity": "Estimated duration of ongoing relevance.",
+        "interpretive_ambiguity": "Degree to which multiple interpretations are plausible.",
+        "emotional_intensity_variation": "Variation in emotional intensity throughout the video."
+      },
+      "score_requirements": [
+        "score_value",
+        "score_scale",
+        "model_version",
+        "calibration_date",
+        "confidence",
+        "supporting_evidence",
+        "intended_use",
+        "limitations"
+      ]
+    },
+    "42_out_of_the_box_additional_signals": {
+      "purpose": "Optional advanced signals that may add value for discovery, monetization, moderation, and campaign optimization.",
+      "signals": {
+        "content_intent_mismatch": [
+          "title_transcript_mismatch",
+          "thumbnail_content_mismatch",
+          "description_video_mismatch",
+          "promised_vs_delivered_content"
+        ],
+        "attention_design": [
+          "opening_hook_strength",
+          "curiosity_gap",
+          "pattern_interrupts",
+          "retention_devices",
+          "cliffhanger_presence",
+          "payoff_frequency",
+          "sensationalism_indicators"
+        ],
+        "narrative_trust_signals": [
+          "transparent_sourcing",
+          "conflict_of_interest_disclosure",
+          "sponsorship_transparency",
+          "correction_or_retraction",
+          "balanced_presentation"
+        ],
+        "commercial_readiness": [
+          "product_problem_fit",
+          "product_usage_context",
+          "category_purchase_trigger",
+          "brand_receptivity_cues",
+          "commercial_intent_strength"
+        ],
+        "contextual_exclusion": [
+          "tragedy_adjacent_segment",
+          "serious_news_adjacent_segment",
+          "children_present_segment",
+          "sensitive_event_adjacency",
+          "competitor_exclusivity_window"
+        ],
+        "content_reuse_and_network": [
+          "near_duplicate_video",
+          "reused_segment",
+          "cross_platform_duplicate",
+          "same_event_cluster",
+          "same_story_cluster",
+          "creator_content_cluster"
+        ],
+        "information_actionability": [
+          "actionable_recommendations",
+          "specific_steps",
+          "resource_list",
+          "decision_framework",
+          "implementation_guidance"
+        ],
+        "audience_value": [
+          "entertainment_value",
+          "utility_value",
+          "inspiration_value",
+          "community_value",
+          "decision_support_value"
+        ],
+        "market_signals": [
+          "emerging_category",
+          "new_product_category",
+          "market_disruption_reference",
+          "consumer_pain_point",
+          "unmet_need",
+          "industry_trend_signal"
+        ],
+        "sustainability_and_ethics": [
+          "environmental_claim",
+          "ethical_claim",
+          "social_impact_claim",
+          "greenwashing_risk",
+          "ethical_tradeoff_discussion"
+        ],
+        "safety_instruction_quality": [
+          "safety_disclaimer_present",
+          "protective_equipment_shown",
+          "risk_context_explained",
+          "unsafe_instruction_likelihood"
+        ],
+        "local_context": [
+          "local_business_reference",
+          "local_event_reference",
+          "local_product_availability_reference",
+          "local_regulatory_context"
+        ],
+        "content_access_and_distribution": [
+          "age_gate_indicator",
+          "region_restriction_indicator",
+          "subscription_required",
+          "paywall_reference",
+          "embedding_restriction"
+        ],
+        "creator_commercial_relationship": [
+          "paid_partnership",
+          "gifted_product",
+          "affiliate_relationship",
+          "owned_product_promotion",
+          "undisclosed_promotion_suspected"
+        ]
+      }
+    }
+  },
+  "cross_cutting_data_model": {
+    "classification_record": {
+      "module_id": "string",
+      "dimension": "string",
+      "label": "string",
+      "ontology_path": [
+        "string"
+      ],
+      "value": "string|number|boolean|object|array|null",
+      "scope": "video|scene|shot|segment|frame|audio_event|transcript_span|entity_occurrence|claim|brand_occurrence|ad_opportunity",
+      "start_seconds": "number|null",
+      "end_seconds": "number|null",
+      "confidence": "number|null",
+      "evidence": [
+        {
+          "evidence_type": "transcript|frame|audio|metadata|platform_data|external_source|model_inference",
+          "reference": "string",
+          "observation": "string",
+          "start_seconds": "number|null",
+          "end_seconds": "number|null"
+        }
+      ],
+      "provenance": {
+        "source_type": "direct_observation|platform_metadata|external_data|model_inference|human_annotation|derived_metric",
+        "source_name": "string|null",
+        "model_name": "string|null",
+        "model_version": "string|null",
+        "created_at": "ISO-8601 datetime|null",
+        "reviewed_by_human": "boolean"
+      },
+      "status": "observed|inferred|externally_sourced|derived|unknown|not_applicable|unavailable|not_assessed|requires_review"
+    },
+    "entity_record": {
+      "entity_id": "string",
+      "canonical_name": "string",
+      "entity_type": "person|organization|brand|product|team|event|place|concept|other",
+      "aliases": [
+        "string"
+      ],
+      "mentions": [
+        "timestamped occurrence references"
+      ],
+      "relationships": [
+        "typed relationship records"
+      ],
+      "confidence": "number"
+    },
+    "scene_record": {
+      "scene_id": "string",
+      "start_seconds": "number",
+      "end_seconds": "number",
+      "summary": "string",
+      "topics": [
+        "classification references"
+      ],
+      "entities": [
+        "entity references"
+      ],
+      "visual_style": [
+        "labels"
+      ],
+      "actions": [
+        "labels"
+      ],
+      "audio_events": [
+        "labels"
+      ],
+      "risk_annotations": [
+        "classification references"
+      ],
+      "brand_occurrences": [
+        "classification references"
+      ],
+      "ad_opportunities": [
+        "classification references"
+      ]
+    },
+    "claim_record": {
+      "claim_id": "string",
+      "claim_text": "string",
+      "speaker_id": "string|null",
+      "start_seconds": "number",
+      "end_seconds": "number",
+      "claim_type": "string",
+      "entities": [
+        "entity references"
+      ],
+      "evidence": [
+        "evidence records"
+      ],
+      "verification_status": "unverified|supported|partially_supported|disputed|contradicted|not_verifiable|not_assessed"
+    },
+    "campaign_suitability_record": {
+      "campaign_id": "string",
+      "advertiser_id": "string",
+      "product_category": "string",
+      "objective": "string",
+      "inclusion_matches": [
+        "string"
+      ],
+      "exclusion_matches": [
+        "string"
+      ],
+      "safety_result": "pass|review|fail|unknown",
+      "suitability_score": "number|null",
+      "explanation": "string",
+      "supporting_segments": [
+        "scene or segment references"
+      ],
+      "conflicts": [
+        "string"
+      ],
+      "model_version": "string"
+    }
+  },
+  "recommended_pipeline": [
+    {
+      "step": 1,
+      "name": "Asset ingestion",
+      "outputs": [
+        "identity",
+        "technical_metadata",
+        "source_provenance"
+      ]
+    },
+    {
+      "step": 2,
+      "name": "Media decomposition",
+      "outputs": [
+        "audio_track",
+        "sampled_frames",
+        "scenes",
+        "shots"
+      ]
+    },
+    {
+      "step": 3,
+      "name": "Extraction",
+      "outputs": [
+        "transcript",
+        "OCR",
+        "objects",
+        "actions",
+        "audio_events",
+        "entities"
+      ]
+    },
+    {
+      "step": 4,
+      "name": "Semantic interpretation",
+      "outputs": [
+        "topics",
+        "perspective",
+        "intent",
+        "claims",
+        "stance",
+        "context"
+      ]
+    },
+    {
+      "step": 5,
+      "name": "Independent taxonomy classification",
+      "outputs": [
+        "format",
+        "visual_style",
+        "production_style",
+        "industry",
+        "audience",
+        "language"
+      ]
+    },
+    {
+      "step": 6,
+      "name": "Temporal grounding",
+      "outputs": [
+        "timestamped_topics",
+        "timestamped_entities",
+        "timestamped_risks",
+        "timestamped_brands"
+      ]
+    },
+    {
+      "step": 7,
+      "name": "Safety and privacy analysis",
+      "outputs": [
+        "risk_annotations",
+        "privacy_annotations",
+        "review_flags"
+      ]
+    },
+    {
+      "step": 8,
+      "name": "Commercial analysis",
+      "outputs": [
+        "brand_signals",
+        "product_signals",
+        "CTA",
+        "funnel_stage",
+        "ad_opportunities"
+      ]
+    },
+    {
+      "step": 9,
+      "name": "Campaign-specific evaluation",
+      "outputs": [
+        "brand_suitability",
+        "contextual_adjacency",
+        "campaign_match_explanation"
+      ]
+    },
+    {
+      "step": 10,
+      "name": "Confidence, evidence and quality checks",
+      "outputs": [
+        "confidence",
+        "provenance",
+        "evidence",
+        "human_review_flags"
+      ]
+    },
+    {
+      "step": 11,
+      "name": "Indexing and analytics",
+      "outputs": [
+        "searchable_taxonomy",
+        "embeddings",
+        "knowledge_graph",
+        "metrics"
+      ]
+    }
+  ],
+  "implementation_guidance": {
+    "do_not_collapse_dimensions": [
+      "Topic is not the same as industry or perspective.",
+      "Content format is not the same as visual rendering style.",
+      "Sentiment is not the same as stance or persuasion intent.",
+      "Brand safety is not the same as campaign-specific brand suitability.",
+      "Creator niche is not the same as an individual video's subject.",
+      "Video-level classification is not sufficient for scene-level ad placement.",
+      "Platform engagement metrics are not directly extractable from the video file.",
+      "Observed facts must be distinguished from inferred audience or intent."
+    ],
+    "recommended_annotation_strategy": [
+      "Use multi-label values for independent dimensions.",
+      "Store hierarchical taxonomy paths and canonical IDs.",
+      "Keep timestamps for transient content, claims, brands, products, and risks.",
+      "Use confidence thresholds and human review for high-impact decisions.",
+      "Maintain separate models or policies for content understanding, safety, and campaign suitability.",
+      "Version the ontology and model outputs so historical classifications remain interpretable."
+    ],
+    "suggested_status_values": [
+      "observed",
+      "inferred",
+      "externally_sourced",
+      "derived",
+      "unknown",
+      "not_applicable",
+      "unavailable",
+      "not_assessed",
+      "requires_review"
+    ],
+    "important_limitations": [
+      "Some attributes require platform APIs or creator-provided data.",
+      "Some claims require external fact-checking and cannot be verified from the video alone.",
+      "Audience demographics should not be inferred as facts from content.",
+      "Visual and audio classifiers can be uncertain; preserve evidence and confidence.",
+      "Brand suitability must be evaluated against a specific campaign brief and advertiser policy."
+    ]
+  }
+}

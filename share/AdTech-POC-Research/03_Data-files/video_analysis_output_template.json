@@ -1,0 +1,543 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "video_intelligence_analysis",
+  "analysis_metadata": {
+    "analysis_id": null,
+    "analyzed_at": null,
+    "analyzer": null,
+    "pipeline_version": null,
+    "ontology_version": "1.0.0",
+    "analysis_status": "not_assessed",
+    "coverage": {
+      "modules_assessed": [],
+      "modules_not_assessed": [],
+      "limitations": []
+    }
+  },
+  "video": {
+    "identity_and_source": {
+      "video_id": null,
+      "canonical_id": null,
+      "platform_id": null,
+      "asset_id": null,
+      "url": null,
+      "platform": null,
+      "source_type": null,
+      "content_hash": null,
+      "title": null,
+      "alternate_titles": [],
+      "description": null,
+      "publisher": null,
+      "creator": {
+        "name": null,
+        "id": null,
+        "channel_name": null,
+        "channel_id": null,
+        "channel_description": null,
+        "verified": null,
+        "creator_niche": []
+      },
+      "publication": {
+        "published_at": null,
+        "uploaded_at": null,
+        "updated_at": null,
+        "recorded_at": null,
+        "ingested_at": null
+      },
+      "platform_metadata": {
+        "category": null,
+        "tags": [],
+        "hashtags": [],
+        "playlist": [],
+        "series": null,
+        "season": null,
+        "episode": null
+      },
+      "geography": {
+        "declared_location": null,
+        "recording_location": null,
+        "country": null,
+        "region": null,
+        "city": null,
+        "scope": null
+      },
+      "rights": {
+        "copyright_owner": null,
+        "license": null,
+        "commercial_use_allowed": null,
+        "territories": [],
+        "attribution_required": null,
+        "expiry_date": null
+      },
+      "relationships": {
+        "duplicate_ids": [],
+        "related_video_ids": [],
+        "parent_video_id": null
+      }
+    },
+    "technical_media": {
+      "duration_seconds": null,
+      "width": null,
+      "height": null,
+      "aspect_ratio": null,
+      "orientation": null,
+      "resolution": null,
+      "container": null,
+      "video_codec": null,
+      "audio_codec": null,
+      "bitrate": null,
+      "frame_rate": null,
+      "color_space": null,
+      "hdr": null,
+      "audio_sample_rate": null,
+      "audio_channels": null,
+      "quality_diagnostics": {
+        "blur": null,
+        "pixelation": null,
+        "compression_artifacts": null,
+        "dropped_frames": null,
+        "audio_clipping": null,
+        "audio_video_sync_issue": null
+      }
+    }
+  },
+  "extraction": {
+    "text": {
+      "title_text": null,
+      "description_text": null,
+      "transcript": null,
+      "transcript_language": null,
+      "transcript_source": null,
+      "captions_available": null,
+      "subtitles": [],
+      "ocr_spans": [],
+      "hashtags": [],
+      "keywords": [],
+      "key_phrases": [],
+      "named_entities": [],
+      "questions": [],
+      "answers": [],
+      "instructions": [],
+      "disclaimers": [],
+      "quotes": [],
+      "numerical_claims": [],
+      "urls": [],
+      "transcript_quality": {
+        "completeness": null,
+        "alignment_confidence": null,
+        "unintelligible_spans": [],
+        "overlapping_speech": null
+      }
+    },
+    "audio": {
+      "languages": [],
+      "speakers": [],
+      "speaker_turns": [],
+      "speech_events": [],
+      "music_events": [],
+      "sound_events": [],
+      "ambient_events": [],
+      "silence_spans": [],
+      "audio_quality": {
+        "noise_level": null,
+        "speech_clarity": null,
+        "loudness_lufs": null,
+        "clipping": null,
+        "sync_quality": null
+      }
+    },
+    "visual": {
+      "scenes": [],
+      "shots": [],
+      "frames_sampled": [],
+      "objects": [],
+      "people_observations": [],
+      "animals": [],
+      "actions": [],
+      "environments": [],
+      "products": [],
+      "brands_and_logos": [],
+      "on_screen_text": [],
+      "graphics": [],
+      "visual_events": []
+    }
+  },
+  "classification": {
+    "topic_and_subject": {
+      "primary_category": null,
+      "secondary_categories": [],
+      "topic_hierarchy": [],
+      "topics": [],
+      "subtopics": [],
+      "main_subject": [],
+      "supporting_subjects": [],
+      "entities": [],
+      "topic_confidence": null,
+      "topic_concentration": null,
+      "topic_diversity": null,
+      "evergreen_or_trending": null
+    },
+    "industry_and_perspective": {
+      "industries": [],
+      "subindustries": [],
+      "perspectives": [],
+      "business_models": [],
+      "market_context": [],
+      "commercial_sectors_relevant": []
+    },
+    "content_format_and_purpose": {
+      "primary_format": null,
+      "secondary_formats": [],
+      "content_purpose": [],
+      "communication_intents": [],
+      "intended_viewer_outcomes": [],
+      "content_type": null,
+      "format_confidence": null
+    },
+    "visual_nature_and_style": {
+      "dominant_rendering_style": null,
+      "secondary_rendering_styles": [],
+      "realism_level": null,
+      "animation_types": [],
+      "synthetic_visual_likelihood": null,
+      "mixed_media_components": []
+    },
+    "production_and_capture": {
+      "capture_methods": [],
+      "production_style": [],
+      "editing_methods": [],
+      "production_polish": null,
+      "stock_footage_likelihood": null,
+      "UGC_likelihood": null,
+      "AI_production_indicators": []
+    },
+    "cinematography": {
+      "shot_types": [],
+      "viewpoints": [],
+      "camera_movements": [],
+      "temporal_capture_effects": [],
+      "shot_scale_distribution": {}
+    },
+    "audio_and_narration": {
+      "presentation_mode": [],
+      "voice_types": [],
+      "music_types": [],
+      "sound_design": [],
+      "speech_music_ratio": null,
+      "silence_ratio": null
+    },
+    "editing_and_pacing": {
+      "editing_style": [],
+      "pacing": null,
+      "cut_frequency": null,
+      "transition_frequency": null,
+      "average_shot_length_seconds": null
+    },
+    "storytelling_and_structure": {
+      "narrative_styles": [],
+      "information_structures": [],
+      "sections": [],
+      "opening_hook": null,
+      "conclusion_type": null,
+      "topic_cohesion": null
+    },
+    "sentiment_emotion_and_tone": {
+      "overall_sentiment": null,
+      "emotions": [],
+      "tone_labels": [],
+      "speaker_emotions": [],
+      "emotional_progression": []
+    },
+    "stance_and_viewpoints": {
+      "stances": [],
+      "stance_targets": [],
+      "agreement_disagreement_patterns": [],
+      "viewpoint_diversity": null,
+      "stance_changes": []
+    },
+    "language_and_linguistics": {
+      "primary_language": null,
+      "secondary_languages": [],
+      "dialects": [],
+      "code_switching": null,
+      "register": null,
+      "vocabulary_complexity": null,
+      "reading_level": null,
+      "technical_terminology": []
+    },
+    "knowledge_and_education": {
+      "knowledge_types": [],
+      "depth_level": null,
+      "assumed_prior_knowledge": [],
+      "learning_objectives": [],
+      "skills_taught": [],
+      "concepts": [],
+      "practical_applicability": null,
+      "knowledge_novelty": null
+    },
+    "claims_evidence_and_argumentation": {
+      "claims": [],
+      "evidence_sources": [],
+      "argument_patterns": [],
+      "unsupported_claims": [],
+      "contradictions": [],
+      "fact_check_status": null
+    },
+    "contextual_and_situational": {
+      "contexts": [],
+      "geographic_scope": null,
+      "historical_period": null,
+      "cultural_references": [],
+      "event_references": [],
+      "context_dependencies": []
+    },
+    "creator_and_channel": {
+      "creator_niche": [],
+      "expertise_signals": [],
+      "authority_signals": [],
+      "channel_topic_distribution": [],
+      "sponsorship_history": [],
+      "creator_video_topic_match": null
+    },
+    "audience_and_targeting": {
+      "intended_audience_segments": [],
+      "interest_clusters": [],
+      "professional_contexts": [],
+      "B2B_or_B2C": null,
+      "beginner_or_advanced": null,
+      "geographic_relevance": [],
+      "audience_affinity": [],
+      "audience_overlap_estimates": []
+    },
+    "brand_safety_and_risk": {
+      "risk_categories": [],
+      "risk_events": [],
+      "risk_severity": null,
+      "risk_frequency": null,
+      "baseline_brand_safety_score": null,
+      "contextual_mitigations": [],
+      "human_review_required": null
+    },
+    "brand_suitability": {
+      "campaign_specific": true,
+      "advertiser_id": null,
+      "campaign_id": null,
+      "brand_category_fit": [],
+      "campaign_objective_fit": null,
+      "inclusion_matches": [],
+      "exclusion_matches": [],
+      "conflicts": [],
+      "suitability_score": null,
+      "explanation": null
+    },
+    "commercial_and_advertising": {
+      "brand_mentions": [],
+      "logo_appearances": [],
+      "product_appearances": [],
+      "sponsorships": [],
+      "affiliate_signals": [],
+      "promotional_codes": [],
+      "purchase_intent_signals": [],
+      "commercial_intent": [],
+      "competitor_mentions": [],
+      "existing_ad_placements": [],
+      "ad_opportunities": [],
+      "commercial_message_density": null
+    },
+    "viewer_journey_and_CTA": {
+      "funnel_stages": [],
+      "problem_awareness": null,
+      "solution_awareness": null,
+      "purchase_objections": [],
+      "calls_to_action": [],
+      "expected_viewer_behaviors": []
+    },
+    "freshness_and_event_lifecycle": {
+      "freshness_type": null,
+      "reference_dates": [],
+      "validity_period": null,
+      "expiry_date": null,
+      "update_frequency_required": null,
+      "event_lifecycle_stages": [],
+      "time_to_obsolescence_estimate": null
+    },
+    "social_interaction_and_group_dynamics": {
+      "interaction_types": [],
+      "participants": [],
+      "speaker_turn_distribution": [],
+      "dominant_speaker": null,
+      "interruptions": [],
+      "agreement_patterns": [],
+      "disagreement_patterns": [],
+      "consensus_signals": []
+    },
+    "accessibility_and_inclusivity": {
+      "captions": null,
+      "subtitles": [],
+      "transcript_available": null,
+      "audio_description": null,
+      "sign_language": null,
+      "readability": null,
+      "sensory_accessibility_flags": []
+    },
+    "privacy_and_personal_information": {
+      "exposure_events": [],
+      "PII_categories_detected": [],
+      "confidential_information_detected": [],
+      "redaction_recommended": null
+    },
+    "cultural_representation_and_sensitivity": {
+      "cultural_references": [],
+      "representation_attributes": [],
+      "stereotype_indicators": [],
+      "discriminatory_framing_flags": [],
+      "review_required": null
+    },
+    "information_density_and_complexity": {
+      "information_density": null,
+      "concept_density": null,
+      "data_density": null,
+      "terminology_density": null,
+      "cognitive_load_estimate": null,
+      "claims_per_minute": null,
+      "concepts_per_minute": null,
+      "topic_changes_per_minute": null,
+      "information_overload": null
+    },
+    "originality_and_contribution": {
+      "content_origin": null,
+      "intellectual_contribution_types": [],
+      "novelty_estimate": null,
+      "source_overlap": null,
+      "transformative_contribution": null
+    },
+    "entity_relationships_and_spatial": {
+      "entities": [],
+      "relationships": [],
+      "interaction_graph": [],
+      "spatial_relations": [],
+      "co_occurrence_patterns": []
+    },
+    "uncertainty_and_prediction": {
+      "predictions": [],
+      "scenarios": [],
+      "risk_communications": [],
+      "uncertainty_level": null,
+      "prediction_horizon": null
+    },
+    "external_references": {
+      "sources": [],
+      "source_diversity": null,
+      "citation_density": null,
+      "external_context_dependency": null
+    },
+    "competitive_advertising_environment": {
+      "brand_count": null,
+      "competitor_count": null,
+      "category_conflicts": [],
+      "sponsor_saturation": null,
+      "adjacency_opportunities": [],
+      "adjacency_conflicts": []
+    },
+    "reliability_and_interpretability": {
+      "cross_modal_agreement": null,
+      "metadata_consistency": null,
+      "ambiguity_level": null,
+      "unclassified_segments": [],
+      "evidence_traceability": null,
+      "classification_confidence": null,
+      "limitations": [],
+      "review_flags": []
+    },
+    "out_of_the_box_signals": {
+      "title_content_mismatch": null,
+      "thumbnail_content_mismatch": null,
+      "opening_hook_strength": null,
+      "retention_devices": [],
+      "sponsorship_transparency": null,
+      "actionability": [],
+      "market_signals": [],
+      "sustainability_claims": [],
+      "safety_instruction_quality": null,
+      "distribution_restrictions": []
+    }
+  },
+  "metrics": {
+    "platform_performance": {
+      "views": null,
+      "unique_viewers": null,
+      "likes": null,
+      "dislikes": null,
+      "comments": null,
+      "shares": null,
+      "saves": null,
+      "watch_time_seconds": null,
+      "average_view_duration_seconds": null,
+      "retention_curve": [],
+      "completion_rate": null,
+      "CTR": null,
+      "engagement_rate": null,
+      "view_velocity": null,
+      "replay_rate": null,
+      "skip_rate": null,
+      "measurement_window": null,
+      "source": null
+    },
+    "derived_intelligence_scores": {
+      "content_affinity": null,
+      "contextual_adjacency": null,
+      "semantic_similarity": null,
+      "topic_concentration": null,
+      "commercial_relevance": null,
+      "audience_overlap": null,
+      "content_differentiation": null,
+      "knowledge_transfer_potential": null,
+      "behavioral_influence_potential": null,
+      "brand_association_potential": null,
+      "contextual_sensitivity": null,
+      "content_longevity": null,
+      "interpretive_ambiguity": null,
+      "emotional_intensity_variation": null
+    },
+    "score_metadata": {
+      "scale": null,
+      "model_version": null,
+      "calibration_date": null,
+      "confidence": null,
+      "limitations": []
+    }
+  },
+  "temporal_annotations": {
+    "scenes": [],
+    "shots": [],
+    "topic_segments": [],
+    "speaker_turns": [],
+    "claims": [],
+    "risk_events": [],
+    "brand_occurrences": [],
+    "product_occurrences": [],
+    "CTA_events": [],
+    "ad_opportunities": []
+  },
+  "campaign_evaluations": [],
+  "knowledge_graph": {
+    "nodes": [],
+    "edges": []
+  },
+  "quality_and_governance": {
+    "provenance": [],
+    "human_review": {
+      "required": null,
+      "status": "not_assessed",
+      "notes": []
+    },
+    "privacy_review": {
+      "required": null,
+      "status": "not_assessed",
+      "notes": []
+    },
+    "policy_checks": [],
+    "known_limitations": [],
+    "audit_trail": []
+  }
+}
