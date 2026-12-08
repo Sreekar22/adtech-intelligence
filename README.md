@@ -38,6 +38,4 @@ The detailed technical versions of all of these are kept in [`docs/technical-ref
 | **CTR** | Click-through rate: clicks divided by views |
 | **POC** | Proof of concept: a small first version to prove the idea |
 
-## Important note
 
-No public data connects video content to real ad results. All campaign numbers in this project come from a simulator and are labelled **simulated**. See the "one big finding" in the research page.
