@@ -1,6 +1,6 @@
 # AI-Powered AdTech Intelligence & Campaign Optimization Platform (POC)
 
-A platform that **watches the meaning of videos** , checks whether they are **safe for a brand**, and **recommends the best videos for an ad campaign**. It uses only free, open-source tools. 
+A platform that **watches the meaning of videos** , checks whether they are **safe for a brand**, and **recommends the best videos for an ad campaign**.
 
 ## What we plan to use
 
