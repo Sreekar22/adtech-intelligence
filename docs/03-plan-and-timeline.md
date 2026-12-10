@@ -15,12 +15,12 @@ We build **thin working slices**, each ending with something you can see, not la
 | Phase | Weeks | Goal | Done when |
 |---|---|---|---|
 | **0. Foundation** | 1 | Project set up, everything starts with one command, database ready, topic list loaded, a way to measure accuracy | The whole system starts and the AI answers |
-| **1. Understand videos** | 2-3 | Load 5-10 thousand videos, find language, topic, mood and keywords. Add the "qualities" (viewpoint, format, purpose, buying stage, freshness). Explorer screen with filters | We measure topic accuracy on about 150 hand-labelled videos |
-| **2. Safety and brand fit** | 4-5 | Safety checks with exact quotes, brand profiles, scores and verdicts, competitor checks, reliability rating, review queue | We report accuracy per risk area; the screen shows "why" |
-| **3. Matching and optimising** | 5-6 | Campaign matching, simulator, learning, budget rules | Our picks beat random and category-only picks in the simulation |
-| **4. Dashboard** | 6-7 | Key numbers, trends, campaign screens | Every needed number visible with filters; "simulated" badge shown; pages open in under 2 seconds |
-| **5. AI assistant** | 7 | Chat that answers questions, explains picks, suggests budget moves, checks its own numbers | It passes a list of test questions |
-| **6. Polish and demo** | 8 | Final accuracy report, speed tuning, demo script, bug fixing | A new machine is running in under 30 minutes |
+| **1. Understand videos** | 1 | Load 5-10 thousand videos, find language, topic, mood and keywords. Add the "qualities" (viewpoint, format, purpose, buying stage, freshness). Explorer screen with filters | We measure topic accuracy on about 150 hand-labelled videos |
+| **2. Safety and brand fit** | 1-2 | Safety checks with exact quotes, brand profiles, scores and verdicts, competitor checks, reliability rating, review queue | We report accuracy per risk area; the screen shows "why" |
+| **3. Matching and optimising** | 2 | Campaign matching, simulator, learning, budget rules | Our picks beat random and category-only picks in the simulation |
+| **4. Dashboard** | 2 | Key numbers, trends, campaign screens | Every needed number visible with filters; "simulated" badge shown; pages open in under 2 seconds |
+| **5. AI assistant** | 2-3 | Chat that answers questions, explains picks, suggests budget moves, checks its own numbers | It passes a list of test questions |
+| **6. Polish and demo** | 2-3 | Final accuracy report, speed tuning, demo script, bug fixing | A new machine is running in under 30 minutes |
 
 Phases 3 and 4 overlap. Hand-labelling (our test answers) runs in the background from week 1.
 
@@ -88,14 +88,8 @@ If there is no answer, the **bold** default is used.
 
 1. **Computer:** graphics card size, or none. Default: **8-12 GB card**.
 2. **Video source:** **datasets cleared for AI** or YouTube scraping (needs a legal check).
-3. **Languages:** **English first, then 1-2 more**, or many from the start.
-4. **Team and time:** **2 engineers, 8 weeks**.
-5. **Demo audience:** **business people (polish and clear explanations first)** or technical reviewers (numbers and design first).
-6. **Models with usage terms** (Llama Guard 3, Gemma): **allowed but optional**, or strictly fully open only.
-7. **Project name:** currently `adtech-intelligence-poc`.
+3. **Languages:** **English first, then 1-2 more**.
+4. **Demo audience:** **business people** or technical reviewers (numbers and design first).
+5. **Models with usage terms** (Llama Guard 3, Gemma): **allowed but optional**, or strictly fully open only.
+6. **Project name:** currently `adtech-intelligence-poc`.
 
-## 8. Next steps (after your go-ahead)
-
-1. Confirm the decisions above.
-2. Phase 0: set up the project, Docker, database and model downloads.
-3. Start the labelling guide so people can begin labelling in week 1.
