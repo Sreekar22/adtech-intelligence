@@ -10,6 +10,16 @@ A platform that **watches the meaning of videos** (through their text), checks w
 - **Database:** PostgreSQL with pgvector
 - **Packaging:** Docker
 
+## Quick Guide to the Shared Package
+
+- README.md – Project overview and recommended reading order.
+- docs/ – Background research, existing solutions, technology evaluation, architecture and ontology integration.
+- docs/ontology/ – 42-dimension video intelligence ontology, JSON output template, and processed TED-Ed video example.
+- design/ui-prototype/ – Clickable UI prototype covering dashboard, video explorer, Brand DNA, campaigns, test lab, review, trust, and AI assistant.
+- scripts/ – Scripts to generate reports and the shareable package.
+- share/AdTech-POC-Research.zip – Complete research package, including reports, prototype, datasets, technical deep dives, and visual summaries.
+- docs/technical-reference/ – Earlier technical reports and prototype versions for reference.
+
 ## Read these in order
 
 0. [The big picture: what we are building and why](docs/00-background-research.md)
